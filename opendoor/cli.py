@@ -1,0 +1,78 @@
+"""Command line for Open Door: validate, make-packet, summary."""
+
+import argparse
+import json
+import sys
+
+from . import __version__
+from .bundle import make_packet
+from .packet import PacketError, load_packet
+from .summary import summarise
+from .validate import render, validate
+
+MALFORMED = 2
+
+
+def cmd_validate(args):
+    packet = load_packet(args.packet)
+    result = validate(packet, args.docs)
+    if args.json:
+        json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
+        print()
+    else:
+        print(render(packet, result), end="")
+
+
+def cmd_make_packet(args):
+    packet = make_packet(args.bundle, args.assertions, args.out)
+    print(
+        f"Wrote {args.out}/packet.json ({len(packet['assertions'])} assertions) and "
+        f"{len(packet['documents'])} document files in {args.out}/docs."
+    )
+
+
+def cmd_summary(args):
+    print(summarise(load_packet(args.packet)), end="")
+
+
+def build_parser():
+    parser = argparse.ArgumentParser(
+        prog="opendoor",
+        description="Check the structure of a claim packet. Never judges whether a claim is true.",
+    )
+    parser.add_argument("--version", action="version", version=f"opendoor {__version__}")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    check = commands.add_parser("validate", help="check that every assertion can be traced")
+    check.add_argument("packet", help="the packet (a JSON file)")
+    check.add_argument("--docs", metavar="DIR",
+                       help="folder holding the documents, to check hashes and quoted words")
+    check.add_argument("--json", action="store_true", help="print the result as JSON")
+    check.set_defaults(run=cmd_validate)
+
+    make = commands.add_parser("make-packet", help="build a packet from a CheckSlip sample bundle")
+    make.add_argument("--bundle", required=True, help="a CheckSlip bundle, e.g. checkslip/sample/CS-0001.md")
+    make.add_argument("--assertions", required=True, help="hand-written assertions file (JSON)")
+    make.add_argument("--out", required=True, help="folder to write packet.json and docs/ into")
+    make.set_defaults(run=cmd_make_packet)
+
+    summary = commands.add_parser("summary", help="describe a packet in one paragraph")
+    summary.add_argument("packet")
+    summary.set_defaults(run=cmd_summary)
+    return parser
+
+
+def main(argv=None):
+    """Exit status: 0 whenever the packet could be checked, whatever was found; 2 if malformed."""
+    args = build_parser().parse_args(argv)
+    try:
+        args.run(args)
+    except PacketError as error:
+        print("opendoor: this is not a well-formed packet:", file=sys.stderr)
+        for problem in error.problems:
+            print(f"  - {problem}", file=sys.stderr)
+        return MALFORMED
+    except OSError as error:
+        print(f"opendoor: {error}", file=sys.stderr)
+        return MALFORMED
+    return 0

@@ -1,0 +1,11 @@
+SYNTHETIC. NOT A REAL FILING. CheckSlip sample bundle CS-0002: Index (bundle pages as numbered: unnumbered).
+
+Sl. | Document | Pages
+1 | List of dates | 1
+2 | Writ petition with verification | 2–6
+3 | Affidavit | 7–8
+4 | Annexure A: Retirement order dated 31.05.2025 | 9
+5 | Annexure B: Pension Payment Order No. BLM/PEN/6071 dated 18.07.2025 | 10–11
+6 | Annexure C: Representation dated 02.03.2026 | 12–13
+7 | Vakalatnama | 14
+

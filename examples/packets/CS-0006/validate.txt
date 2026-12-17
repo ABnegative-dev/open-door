@@ -1,0 +1,11 @@
+Open Door packet check (claim packet draft 0.1)
+Packet: commercial_original_suit for hc-navapura/principal-seat, filer filer-cs-0006, 9 assertions, 8 documents.
+
+Traceability: 8 of 9 assertions can be followed to the page they cite (89%).
+
+Quote not found on that page: 1
+  - Assertion a2 cites page 1 of 'annexure-a' (Annexure A) for the words "Rs. 3,75,000". Those words are not there.
+
+Nothing found under: can't be traced; points somewhere that doesn't exist; internally inconsistent.
+
+This is a check of structure only. It does not read the documents for meaning, does not apply the forum's rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide.

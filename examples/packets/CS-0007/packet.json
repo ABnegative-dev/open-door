@@ -1,0 +1,278 @@
+{
+  "packet_version": "0.1",
+  "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0007. The court, the parties and every fact are invented.",
+  "filer": {
+    "id": "filer-cs-0007",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person_with_ai_assistance",
+    "tool": "a general-purpose AI assistant"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "writ_petition",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Quash the order dated 27.10.2026 (Annexure D).",
+    "Direct the respondent to renew Permit No. NVP/AR/15508.",
+    "Allow the petitioner to ply the vehicle until the petition is decided."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The petitioner drives an auto-rickshaw in Navapura city under Permit No. NVP/AR/15508, which was valid until 30.09.2026.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "valid until 30.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "date",
+      "statement": "On 04.09.2026, before the permit ran out, he applied to the respondent to renew it and paid the fee.",
+      "value": {
+        "name": "renewal_application_date",
+        "date": "2026-09-04"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Renewal application dated 04.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "date",
+      "statement": "The vehicle holds a fitness certificate valid until 14.03.2027.",
+      "value": {
+        "name": "fitness_valid_until",
+        "date": "2027-03-14"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-c",
+          "page": 1,
+          "quote": "valid until 14.03.2027"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "date",
+      "statement": "By an order dated 27.10.2026 the respondent refused renewal on the single ground that the fitness certificate had lapsed.",
+      "value": {
+        "name": "impugned_order_date",
+        "date": "2026-10-27"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        },
+        {
+          "document_id": "annexure-d",
+          "page": 1,
+          "quote": "Order dated 27.10.2026"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "legal_ground",
+      "statement": "The ground is wrong on the face of the record: the certificate was in force on the date of the application and on the date of the order.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "procedural",
+      "statement": "The petitioner has filed no other petition on the same cause of action.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "procedural",
+      "statement": "The matter was filed on 12.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-12"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 12.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "amount",
+      "statement": "Court fee of Rs. 500 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 500,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 500"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "filing-sheet",
+      "title": "Cause title and filing sheet",
+      "file": "filing-sheet.txt",
+      "page_count": 1,
+      "sha256": "072496ff8c51be56fb8fdae9abc30456d1c4d3a7fa6e91d1d8d62f12945935f5"
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "file": "index.txt",
+      "page_count": 1,
+      "sha256": "f1543f1553cf77c595ac0f4d231cec9d24426c2fb8c985a8eebbe7ef122e315d"
+    },
+    {
+      "id": "pleading",
+      "title": "Writ petition",
+      "file": "pleading.txt",
+      "page_count": 5,
+      "sha256": "c2603cf538a6f2ef99e6636910f2ec44acaee296c14551df35dbbb475ea98dd6"
+    },
+    {
+      "id": "affidavit",
+      "title": "Affidavit",
+      "file": "affidavit.txt",
+      "page_count": 2,
+      "sha256": "e76d179d5d0251ed183a43ec204cb00647c82d6c4dc23d8c7fa13de5a9d9bee0"
+    },
+    {
+      "id": "annexure-a",
+      "title": "Annexure A",
+      "file": "annexure-a.txt",
+      "page_count": 1,
+      "sha256": "146b0deacf4f83bcbfd2567077572174f1269c873f3438139f65ccf5fcd6fe0b"
+    },
+    {
+      "id": "annexure-b",
+      "title": "Annexure B",
+      "file": "annexure-b.txt",
+      "page_count": 2,
+      "sha256": "f78992294ecefa42da18432922a38be845cd5d4ac4aaa55c8b315faf35e99b9a"
+    },
+    {
+      "id": "annexure-c",
+      "title": "Annexure C",
+      "file": "annexure-c.txt",
+      "page_count": 1,
+      "sha256": "124b58f9e026c4ddcb9dbe776752afb7a8b288fd3981382a261d75a6543f260c"
+    },
+    {
+      "id": "annexure-d",
+      "title": "Annexure D",
+      "file": "annexure-d.txt",
+      "page_count": 1,
+      "sha256": "5ebe5c08a3388ce7eb4a1976659085fab24c8215ae1ebcfd09745a1da40d65be"
+    },
+    {
+      "id": "vakalatnama",
+      "title": "Vakalatnama",
+      "file": "vakalatnama.txt",
+      "page_count": 1,
+      "sha256": "c06db5bbbdf781c6ce825e43631e36a1cda3202b8277237d9f09bfb399d9dbc8"
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

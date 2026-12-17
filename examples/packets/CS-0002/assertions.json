@@ -1,0 +1,211 @@
+{
+  "bundle": "CS-0002",
+  "about": "Hand-written. Each assertion says what the bundle's own papers say, and points to where they say it.",
+  "filer": {
+    "id": "filer-cs-0002",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person_with_ai_assistance",
+    "tool": "a general-purpose AI assistant"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/kesarkot-bench",
+    "case_type": "writ_petition",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Direct the respondents to pay the arrears of pension of Rs. 1,70,400 for the period from 01.06.2025 to 30.11.2025, with interest."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The petitioner retired on 31.05.2025 on reaching the age of superannuation.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "Order dated 31.05.2025"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "amount",
+      "statement": "Pension Payment Order No. BLM/PEN/6071 dated 18.07.2025 fixed the petitioner's pension at Rs. 28,400 a month from 01.06.2025.",
+      "value": {
+        "name": "monthly_pension",
+        "amount": 28400,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "pension of Rs. 28,400 a month from 01.06.2025"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "amount",
+      "statement": "The pension for the six months from June 2025 to November 2025, Rs. 1,70,400 in all, has not been paid.",
+      "value": {
+        "name": "arrears_claimed",
+        "amount": 170400,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "fact",
+      "statement": "The petitioner made a written representation to the second respondent on 02.03.2026 and had no reply.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        },
+        {
+          "document_id": "annexure-c",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Representation dated 02.03.2026"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "fact",
+      "statement": "On 19.08.2026 the petitioner sent a legal notice through counsel to both respondents by registered post and had no reply.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        },
+        {
+          "document_id": "annexure-d",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "legal_ground",
+      "statement": "Withholding six months of an admitted pension without any order or reason is arbitrary.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "procedural",
+      "statement": "The matter was filed on 16.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-16"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 16.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "amount",
+      "statement": "Court fee of Rs. 500 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 500,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 500"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

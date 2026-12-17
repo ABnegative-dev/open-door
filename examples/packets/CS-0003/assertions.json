@@ -1,0 +1,222 @@
+{
+  "bundle": "CS-0003",
+  "about": "Hand-written. Each assertion says what the bundle's own papers say, and points to where they say it.",
+  "filer": {
+    "id": "filer-cs-0003",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "regular_first_appeal",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Set aside the judgment and decree dated 21.09.2026 in O.S. No. 118/2023.",
+    "Dismiss the suit with costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The respondent sued the appellant in O.S. No. 118/2023 for damages for 420 bags of dried chilli said to have spoiled in the appellant's cold storage.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "amount",
+      "statement": "By judgment and decree dated 21.09.2026 the trial court decreed the suit for Rs. 8,40,000 with costs.",
+      "value": {
+        "name": "decree_amount",
+        "amount": 840000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            16
+          ],
+          "quote": "suit decreed for Rs. 8,40,000 with costs"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "fact",
+      "statement": "Storage Receipt No. 0932 dated 11.01.2023 records that the stock was already damp when it was brought in.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-b",
+          "page": 1,
+          "quote": "stock damp on receipt"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "legal_ground",
+      "statement": "The trial court put the burden of proving the condition of the stock on the appellant, when it lay on the respondent.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "procedural",
+      "statement": "The decree is dated 21.09.2026 and the appeal is presented on 23.11.2026, within the time allowed.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-23"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 23.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "amount",
+      "statement": "The appeal is valued at Rs. 8,40,000, the amount decreed, and court fee is paid on that value.",
+      "value": {
+        "name": "decree_amount",
+        "amount": 840000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5,
+          "paragraph": 7
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 8,40,000"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "Court fee of Rs. 4,800 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 4800,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 4,800"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 4,
+      "answer": "in_order",
+      "note": "Presented within the time allowed.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 12,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            16
+          ]
+        }
+      ]
+    }
+  ]
+}

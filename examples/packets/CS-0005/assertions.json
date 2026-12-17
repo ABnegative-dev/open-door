@@ -1,0 +1,237 @@
+{
+  "bundle": "CS-0005",
+  "about": "Hand-written. Each assertion says what the bundle's own papers say, and points to where they say it.",
+  "filer": {
+    "id": "filer-cs-0005",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "agent_on_instruction",
+    "tool": "a filing agent"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/kesarkot-bench",
+    "case_type": "regular_first_appeal",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Set aside the judgment and decree dated 14.05.2026 in O.S. No. 203/2021.",
+    "Decree the suit for Rs. 5,20,000 with interest and costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "amount",
+      "statement": "The appellant society sued the respondent in O.S. No. 203/2021 to recover Rs. 5,20,000 due on a business loan, Account No. L/1147.",
+      "value": {
+        "name": "suit_claim",
+        "amount": 520000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "balance due Rs. 5,20,000"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "date",
+      "statement": "By judgment and decree dated 14.05.2026 the trial court dismissed the suit.",
+      "value": {
+        "name": "decree_date",
+        "date": "2026-05-14"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            12
+          ],
+          "quote": "judgment and decree dated 14.05.2026"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "fact",
+      "statement": "The trial court refused to rely on the society's loan ledger because the clerk who wrote it was not examined.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "legal_ground",
+      "statement": "The ledger is a book kept in the ordinary course of the society's business and was proved by the Secretary.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "fact",
+      "statement": "The respondent admitted his signature on the loan application.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "procedural",
+      "statement": "The decree is dated 14.05.2026. The appeal is presented on 02.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-02"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 6
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 02.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "The appeal is valued at Rs. 5,20,000, the amount claimed in the suit, and court fee is paid on that value.",
+      "value": {
+        "name": "suit_claim",
+        "amount": 520000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 7
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 5,20,000"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "amount",
+      "statement": "Court fee of Rs. 5,200 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 5200,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 5,200"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 12,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            12
+          ]
+        }
+      ]
+    }
+  ]
+}

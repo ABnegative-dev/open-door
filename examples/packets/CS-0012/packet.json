@@ -1,0 +1,312 @@
+{
+  "packet_version": "0.1",
+  "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0012. The court, the parties and every fact are invented.",
+  "filer": {
+    "id": "filer-cs-0012",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/kesarkot-bench",
+    "case_type": "regular_first_appeal",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Condone the delay of 43 days in filing the appeal.",
+    "Set aside the judgment and decree dated 20.07.2026 in O.S. No. 91/2020.",
+    "Dismiss the suit with costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The respondent association sued the appellant in O.S. No. 91/2020 for Rs. 4,50,000 said to be arrears of rent for Godown No. 6.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "amount",
+      "statement": "By judgment and decree dated 20.07.2026 the trial court decreed the suit for Rs. 4,50,000 with costs.",
+      "value": {
+        "name": "decree_amount",
+        "amount": 450000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            14
+          ],
+          "quote": "suit decreed for Rs. 4,50,000 with costs"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "fact",
+      "statement": "The association's own rent ledger records payments by the appellant that the trial court did not give credit for.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "legal_ground",
+      "statement": "The trial court treated the whole period as one of default, although the godown was closed for repairs by the association for part of it.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "procedural",
+      "statement": "The appeal is presented on 30.11.2026, 43 days late, and I.A. No. 1 of 2026 is filed with it to condone the delay.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-30"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        },
+        {
+          "document_id": "i-a-no-1-of-2026",
+          "pages": [
+            1,
+            4
+          ],
+          "quote": "Application to condone a delay of 43 days"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "fact",
+      "statement": "The appellant was in hospital from 02.10.2026 to 06.11.2026 and could not instruct counsel.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        },
+        {
+          "document_id": "annexure-c",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "admitted on 02.10.2026 and discharged on 06.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "The appeal is valued at Rs. 4,50,000, the amount decreed, and court fee is paid on that value and on the application.",
+      "value": {
+        "name": "decree_amount",
+        "amount": 450000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 4,50,000"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "amount",
+      "statement": "Court fee of Rs. 4,600 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 4600,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 4,600"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "filing-sheet",
+      "title": "Cause title and filing sheet",
+      "file": "filing-sheet.txt",
+      "page_count": 1,
+      "sha256": "f32f0f459eb4fc180785c4969c21d0dc206a91864a851afbb95013dd45b4c2c0"
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "file": "index.txt",
+      "page_count": 1,
+      "sha256": "1884c22c905947b85ef392e6adc06aad88e341e5fcc86bf6579af238c49db6df"
+    },
+    {
+      "id": "pleading",
+      "title": "Memorandum of appeal",
+      "file": "pleading.txt",
+      "page_count": 5,
+      "sha256": "5c35c9d834a236b5ade8d689fddb80cc1e1c82ce13f9a1678b81a24eb2466884"
+    },
+    {
+      "id": "affidavit",
+      "title": "Affidavit",
+      "file": "affidavit.txt",
+      "page_count": 1,
+      "sha256": "010fdf29e6acfd3eb7ed3270536ad671956470e14075c14279ed114cf4d12d0e"
+    },
+    {
+      "id": "i-a-no-1-of-2026",
+      "title": "I.A. No. 1 of 2026",
+      "file": "i-a-no-1-of-2026.txt",
+      "page_count": 4,
+      "sha256": "beb55c5f71fd11af39bf9c64fe695f36fdae33893f3a770048b977cf5d3a0b3c"
+    },
+    {
+      "id": "annexure-a",
+      "title": "Annexure A",
+      "file": "annexure-a.txt",
+      "page_count": 14,
+      "sha256": "2d446d7fb3b5cca59e97a5171eeb01cc627ebdd77335ab4fd5e556f6945eeb68"
+    },
+    {
+      "id": "annexure-b",
+      "title": "Annexure B",
+      "file": "annexure-b.txt",
+      "page_count": 2,
+      "sha256": "ddbc3b54d4a8e16518e9b8d501599f31fe2484b8fd961c679610eb9f47b751ac"
+    },
+    {
+      "id": "annexure-c",
+      "title": "Annexure C",
+      "file": "annexure-c.txt",
+      "page_count": 2,
+      "sha256": "b748b003e65e8d6d3aa432c1a2f20d351cc784950bb297f8024a39ed994c5fe7"
+    },
+    {
+      "id": "vakalatnama",
+      "title": "Vakalatnama",
+      "file": "vakalatnama.txt",
+      "page_count": 1,
+      "sha256": "d0bfa7199348618ca3445ab030baa20820b5a55cb219e897c5d0b60a8a937692"
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 4,
+      "answer": "in_order",
+      "note": "Filed 43 days late, with an application to condone the delay.",
+      "evidence": [
+        {
+          "document_id": "i-a-no-1-of-2026",
+          "pages": [
+            1,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 12,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            14
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+SYNTHETIC. NOT A REAL FILING. CheckSlip sample bundle CS-0009: Index (bundle pages as numbered: unnumbered).
+
+Sl. | Document | Pages
+1 | List of dates | 1
+2 | Writ petition with verification | 2–6
+3 | Affidavit | 7
+4 | Annexure A: Mutation register extract, M.R. No. 48/2019-20 | 8
+5 | Annexure B: Order dated 13.10.2026 of the Tahsildar, Varanhalli Taluk | 9–10
+6 | Annexure C: Record of rights extract, Survey No. 63/1 | 11
+7 | Vakalatnama | 12
+

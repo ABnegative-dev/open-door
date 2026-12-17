@@ -34,3 +34,6 @@ What the example shows: seven out of eight caught is an 87.5% catch rate, but
 the report will only say that reviewers miss fewer than 47.07% of such
 defects. Eight canaries cannot support a stronger claim. To say "fewer than
 5%" the registry would need 59 canaries with none missed.
+
+`packets/` holds the same twelve bundles as Open Door claim packets. See
+[packets/README.md](packets/README.md).

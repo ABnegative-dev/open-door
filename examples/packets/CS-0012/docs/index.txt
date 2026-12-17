@@ -1,0 +1,12 @@
+SYNTHETIC. NOT A REAL FILING. CheckSlip sample bundle CS-0012: Index (bundle pages as numbered: unnumbered).
+
+Sl. | Document | Pages
+1 | List of dates | 1
+2 | Memorandum of appeal with verification | 2–6
+3 | Affidavit | 7
+4 | I.A. No. 1 of 2026 for condonation of delay of 43 days, with affidavit | 8–11
+5 | Annexure A: Certified copy of the judgment and decree dated 20.07.2026 in O.S. No. 91/2020 | 12–25
+6 | Annexure B: Rent ledger extract for Godown No. 6 | 26–27
+7 | Annexure C: Hospital discharge summary dated 06.11.2026 | 28–29
+8 | Vakalatnama | 30
+

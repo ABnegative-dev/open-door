@@ -1,0 +1,275 @@
+{
+  "packet_version": "0.1",
+  "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0011. The court, the parties and every fact are invented.",
+  "filer": {
+    "id": "filer-cs-0011",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "agent_on_instruction",
+    "tool": "a filing agent"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "regular_first_appeal",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Set aside the judgment and decree dated 28.09.2026 in O.S. No. 164/2022.",
+    "Decree the suit for Rs. 6,00,000 with interest and costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "amount",
+      "statement": "On 09.06.2019 the appellant paid the respondent society Rs. 6,00,000 as a deposit for a house site in its College Road layout.",
+      "value": {
+        "name": "deposit_amount",
+        "amount": 600000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-b",
+          "page": 1,
+          "quote": "Rs. 6,00,000"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "fact",
+      "statement": "No site was allotted, and the appellant sued for refund of the deposit in O.S. No. 164/2022.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "date",
+      "statement": "By judgment and decree dated 28.09.2026 the trial court dismissed the suit as premature.",
+      "value": {
+        "name": "decree_date",
+        "date": "2026-09-28"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            13
+          ],
+          "quote": "suit dismissed as premature"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "legal_ground",
+      "statement": "The society's own bye-laws allow a member to withdraw a deposit at any time before allotment.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "procedural",
+      "statement": "The decree is dated 28.09.2026 and the appeal is presented on 07.12.2026, within the time allowed.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-12-07"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 6
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 07.12.2026"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "amount",
+      "statement": "The appeal is valued at Rs. 6,00,000, the amount claimed in the suit, and court fee is paid on that value.",
+      "value": {
+        "name": "deposit_amount",
+        "amount": 600000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 7
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 6,00,000"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "Court fee of Rs. 6,000 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 6000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 6,000"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "filing-sheet",
+      "title": "Cause title and filing sheet",
+      "file": "filing-sheet.txt",
+      "page_count": 1,
+      "sha256": "94880fd908d6bf86591af79860e8b0b7315059894b9849c839f9c7bd3e66ba90"
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "file": "index.txt",
+      "page_count": 1,
+      "sha256": "5deceaf2e227ec6199e6af04ba4531c133534194358a9dbec8ce0ea557bbb9f6"
+    },
+    {
+      "id": "pleading",
+      "title": "Memorandum of appeal",
+      "file": "pleading.txt",
+      "page_count": 5,
+      "sha256": "724ed7472fccc2cd3dec25c87728acb6dd9fe13fb913788e73020c83b57dde50"
+    },
+    {
+      "id": "affidavit",
+      "title": "Affidavit",
+      "file": "affidavit.txt",
+      "page_count": 1,
+      "sha256": "7662d7e57b21f14f9543031e55d176e4af2c4e703b02763b1898666bf41dfd63"
+    },
+    {
+      "id": "annexure-a",
+      "title": "Annexure A",
+      "file": "annexure-a.txt",
+      "page_count": 13,
+      "sha256": "d74bd06bfd88c02499670457d7f94e398f0f8f55ff07d0798cebf1865c3079a2"
+    },
+    {
+      "id": "annexure-b",
+      "title": "Annexure B",
+      "file": "annexure-b.txt",
+      "page_count": 1,
+      "sha256": "00093aed96ac638fb9dfc6e00acadeef35f3f9a7978a5299fdee6c3a0e5a99fc"
+    },
+    {
+      "id": "vakalatnama",
+      "title": "Vakalatnama",
+      "file": "vakalatnama.txt",
+      "page_count": 1,
+      "sha256": "8abd9ae62a61a21c8114ac8ffc19f504757589b9c67aebe4c7832ef8f737e6fc"
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 4,
+      "answer": "in_order",
+      "note": "Presented within the time allowed.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 12,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            13
+          ]
+        }
+      ]
+    }
+  ]
+}

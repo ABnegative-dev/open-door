@@ -1,0 +1,253 @@
+{
+  "packet_version": "0.1",
+  "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0009. The court, the parties and every fact are invented.",
+  "filer": {
+    "id": "filer-cs-0009",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "writ_petition",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Quash the order dated 13.10.2026 of the second respondent (Annexure B).",
+    "Restore the mutation entry M.R. No. 48/2019-20."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The petitioner owns and cultivates 2 acres 10 guntas of dry land in Survey No. 63/1 of Arkehalli village, Varanhalli Taluk.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-c",
+          "page": 1,
+          "quote": "2 acres 10 guntas, holder Yuvan Hosmande"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "fact",
+      "statement": "The land was mutated in his name under M.R. No. 48/2019-20.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "M.R. No. 48/2019-20"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "date",
+      "statement": "By an order dated 13.10.2026 the second respondent cancelled the mutation entry.",
+      "value": {
+        "name": "impugned_order_date",
+        "date": "2026-10-13"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Order dated 13.10.2026"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "fact",
+      "statement": "The petitioner was given no notice before the order was made and learnt of it on 02.11.2026.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "legal_ground",
+      "statement": "An entry that has stood for seven years cannot be cancelled behind the back of the person it protects.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "procedural",
+      "statement": "The cause of action arose in Varanhalli District and the petition is filed at the Principal Seat.",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "District where the cause of action arose: Varanhalli"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "procedural",
+      "statement": "The matter was filed on 19.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-19"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 19.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "amount",
+      "statement": "Court fee of Rs. 500 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 500,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 500"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "filing-sheet",
+      "title": "Cause title and filing sheet",
+      "file": "filing-sheet.txt",
+      "page_count": 1,
+      "sha256": "a6b23bbf4a93d25d4aade29fffb9f9bb9ab2a1e061cda4b0cc2b44bb61a2c607"
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "file": "index.txt",
+      "page_count": 1,
+      "sha256": "755ef8990fc1d2bfca8c63b21bd021f60c239b1e1c7eb9768d0e454cfcf41116"
+    },
+    {
+      "id": "pleading",
+      "title": "Writ petition",
+      "file": "pleading.txt",
+      "page_count": 5,
+      "sha256": "e1c88993355477c60137a79b316418d16ad4a8586d2260d06e634e8b8d5495e3"
+    },
+    {
+      "id": "affidavit",
+      "title": "Affidavit",
+      "file": "affidavit.txt",
+      "page_count": 1,
+      "sha256": "c13de382bb9369dc3b7d01178ae6a10bcb6ab772eb670b03a64125e8bc3e216f"
+    },
+    {
+      "id": "annexure-a",
+      "title": "Annexure A",
+      "file": "annexure-a.txt",
+      "page_count": 1,
+      "sha256": "9db6e0a1de9e9e1cf03751a724872eb76ebe6f79a6c0e37116eafdfc92510db9"
+    },
+    {
+      "id": "annexure-b",
+      "title": "Annexure B",
+      "file": "annexure-b.txt",
+      "page_count": 2,
+      "sha256": "3dcb186c4cb9832c0c2ee982252d999d090cb4d264feef3494fce045ff3b45f5"
+    },
+    {
+      "id": "annexure-c",
+      "title": "Annexure C",
+      "file": "annexure-c.txt",
+      "page_count": 1,
+      "sha256": "3c57dff0af29186c3001b935d55058429a0b3b72218ca95209c82fccaa3a3134"
+    },
+    {
+      "id": "vakalatnama",
+      "title": "Vakalatnama",
+      "file": "vakalatnama.txt",
+      "page_count": 1,
+      "sha256": "4858b4b330ee07ea9dd40b12da6c926462206a1a531423c88cfa915b49bc2f72"
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    }
+  ]
+}

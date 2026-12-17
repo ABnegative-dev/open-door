@@ -1,0 +1,291 @@
+{
+  "packet_version": "0.1",
+  "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.",
+  "filer": {
+    "id": "filer-cs-0001",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "writ_petition",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Quash the order dated 06.10.2026 cancelling the licence (Annexure D).",
+    "Direct the respondent to restore Trade Licence No. HTMC/TL/2219.",
+    "Stay the order until the petition is decided."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The petitioner runs a tailoring shop at 14, Temple Tank Road, Hosakere, under Trade Licence No. HTMC/TL/2219 granted by the respondent on 03.04.2024.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "Trade Licence No. HTMC/TL/2219 dated 03.04.2024"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "date",
+      "statement": "On 15.09.2026 the respondent issued a show-cause notice alleging that the front of the shop encroaches on the public footpath.",
+      "value": {
+        "name": "show_cause_notice_date",
+        "date": "2026-09-15"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Show-cause notice dated 15.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "fact",
+      "statement": "The petitioner replied on 22.09.2026, denied the allegation and asked for a spot inspection and a personal hearing.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-c",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Reply dated 22.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "date",
+      "statement": "By an order dated 06.10.2026 the respondent cancelled the licence.",
+      "value": {
+        "name": "impugned_order_date",
+        "date": "2026-10-06"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        },
+        {
+          "document_id": "annexure-d",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Order dated 06.10.2026"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "fact",
+      "statement": "No inspection was held and no hearing was given.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "legal_ground",
+      "statement": "The order was made without hearing the petitioner and does not deal with her reply; it is contrary to the principles of natural justice.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "procedural",
+      "statement": "The petitioner has no other equally effective remedy and has filed no other petition on the same cause of action.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "procedural",
+      "statement": "The matter was filed on 09.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-09"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 09.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a9",
+      "type": "amount",
+      "statement": "Court fee of Rs. 500 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 500,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 500"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "filing-sheet",
+      "title": "Cause title and filing sheet",
+      "file": "filing-sheet.txt",
+      "page_count": 1,
+      "sha256": "c064152b3668c285a5df1f708e1b4e0f5a6311ac36f2e3b7c8cb3556f7a3b0bc"
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "file": "index.txt",
+      "page_count": 1,
+      "sha256": "245b446cb675c1d03199c885972786674eedcf475f7161f578a79e1fe9d7acc9"
+    },
+    {
+      "id": "pleading",
+      "title": "Writ petition",
+      "file": "pleading.txt",
+      "page_count": 6,
+      "sha256": "a668b0cf998588a947916ad029df9a730bc211e16404095e259f3e1837ebfb06"
+    },
+    {
+      "id": "affidavit",
+      "title": "Affidavit",
+      "file": "affidavit.txt",
+      "page_count": 2,
+      "sha256": "a223a7ec06eec633ddd66e55dc0b1bb4a6bb9d798b56e5c5e549beff416461ff"
+    },
+    {
+      "id": "annexure-a",
+      "title": "Annexure A",
+      "file": "annexure-a.txt",
+      "page_count": 1,
+      "sha256": "a7e30e3fafcd44ac9f61062c6e5df0b166d2ec85a364f2da15ce94400f6d5a95"
+    },
+    {
+      "id": "annexure-b",
+      "title": "Annexure B",
+      "file": "annexure-b.txt",
+      "page_count": 2,
+      "sha256": "bd7f5f23bff3474e0bd1b27410aca1e89dff5db9c5907cc3282ec7d5e65f65fc"
+    },
+    {
+      "id": "annexure-c",
+      "title": "Annexure C",
+      "file": "annexure-c.txt",
+      "page_count": 2,
+      "sha256": "ee0bfbe43481341e397b5db86c6c7eea6006a8df3068e0b3051efdba304087dc"
+    },
+    {
+      "id": "annexure-d",
+      "title": "Annexure D",
+      "file": "annexure-d.txt",
+      "page_count": 2,
+      "sha256": "adb80a0dffd94044515f7a22d8d0fd79747d0e17e9e4d8eae40fe182445b5ec4"
+    },
+    {
+      "id": "vakalatnama",
+      "title": "Vakalatnama",
+      "file": "vakalatnama.txt",
+      "page_count": 1,
+      "sha256": "47abc9756a734086b13a17add59c547f269272edb111c1ffd2acecec1228ddde"
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "bundle": "CS-0001",
+  "about": "Hand-written. Each assertion says what the bundle's own papers say, and points to where they say it.",
+  "filer": {
+    "id": "filer-cs-0001",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "writ_petition",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Quash the order dated 06.10.2026 cancelling the licence (Annexure D).",
+    "Direct the respondent to restore Trade Licence No. HTMC/TL/2219.",
+    "Stay the order until the petition is decided."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The petitioner runs a tailoring shop at 14, Temple Tank Road, Hosakere, under Trade Licence No. HTMC/TL/2219 granted by the respondent on 03.04.2024.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "Trade Licence No. HTMC/TL/2219 dated 03.04.2024"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "date",
+      "statement": "On 15.09.2026 the respondent issued a show-cause notice alleging that the front of the shop encroaches on the public footpath.",
+      "value": {
+        "name": "show_cause_notice_date",
+        "date": "2026-09-15"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Show-cause notice dated 15.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "fact",
+      "statement": "The petitioner replied on 22.09.2026, denied the allegation and asked for a spot inspection and a personal hearing.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-c",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Reply dated 22.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "date",
+      "statement": "By an order dated 06.10.2026 the respondent cancelled the licence.",
+      "value": {
+        "name": "impugned_order_date",
+        "date": "2026-10-06"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        },
+        {
+          "document_id": "annexure-d",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Order dated 06.10.2026"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "fact",
+      "statement": "No inspection was held and no hearing was given.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "legal_ground",
+      "statement": "The order was made without hearing the petitioner and does not deal with her reply; it is contrary to the principles of natural justice.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "procedural",
+      "statement": "The petitioner has no other equally effective remedy and has filed no other petition on the same cause of action.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "procedural",
+      "statement": "The matter was filed on 09.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-09"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 09.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a9",
+      "type": "amount",
+      "statement": "Court fee of Rs. 500 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 500,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 500"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "pages": [
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}

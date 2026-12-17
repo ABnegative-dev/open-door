@@ -1,0 +1,300 @@
+{
+  "packet_version": "0.1",
+  "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.",
+  "filer": {
+    "id": "filer-cs-0008",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "person_with_ai_assistance",
+    "tool": "a general-purpose AI assistant"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "forum": {
+    "id": "hc-navapura/kesarkot-bench",
+    "case_type": "commercial_original_suit",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "A decree against the defendant for Rs. 12,60,000.",
+    "Interest at 12% a year from 20.05.2025 until payment.",
+    "Costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "By Work Order No. KUDA/WO/2025/331 dated 04.02.2025 the defendant ordered 900 square metres of granite slabs at Rs. 1,400 a square metre.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "900 square metres of granite slabs at Rs. 1,400 a square metre"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "fact",
+      "statement": "The plaintiff delivered the full quantity in six loads between 10.03.2025 and 18.04.2025, and the defendant's site engineer signed each delivery challan.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            6
+          ],
+          "quote": "each signed by the site engineer"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "amount",
+      "statement": "On 20.04.2025 the plaintiff raised Invoice No. BGW/114 for Rs. 12,60,000.",
+      "value": {
+        "name": "invoice_amount",
+        "amount": 1260000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-c",
+          "page": 1,
+          "quote": "Rs. 12,60,000"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "fact",
+      "statement": "The defendant has used the slabs and has not paid any part of the price.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "fact",
+      "statement": "On 09.09.2026 the plaintiff sent a demand notice, which the defendant received on 12.09.2026.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        },
+        {
+          "document_id": "annexure-d",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "acknowledgment dated 12.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "procedural",
+      "statement": "The cause of action arose at Kesarkot on 20.05.2025 and the suit is within time.",
+      "value": {
+        "name": "price_due_date",
+        "date": "2025-05-20"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "The suit is valued at Rs. 12,60,000 and court fee is paid on that value.",
+      "value": {
+        "name": "invoice_amount",
+        "amount": 1260000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5,
+          "paragraph": 7
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 12,60,000"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "procedural",
+      "statement": "The matter was filed on 01.12.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-12-01"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 01.12.2026"
+        }
+      ]
+    },
+    {
+      "id": "a9",
+      "type": "amount",
+      "statement": "Court fee of Rs. 12,600 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 12600,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 12,600"
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "id": "filing-sheet",
+      "title": "Cause title and filing sheet",
+      "file": "filing-sheet.txt",
+      "page_count": 1,
+      "sha256": "51688cc5b32aa4cc9168bb5d042a04ab47fe7b963a169730a3ca3f712b2a9b54"
+    },
+    {
+      "id": "index",
+      "title": "Index",
+      "file": "index.txt",
+      "page_count": 1,
+      "sha256": "8bd1afab2591898c236808432de571b2c4a57971ac988dc140aef647bb8e8bcd"
+    },
+    {
+      "id": "pleading",
+      "title": "Plaint",
+      "file": "pleading.txt",
+      "page_count": 6,
+      "sha256": "435577e8d53fc2a74d4ca488502325f8f4e290c9097f880e0d18d52b3e7440e3"
+    },
+    {
+      "id": "affidavit",
+      "title": "Affidavit",
+      "file": "affidavit.txt",
+      "page_count": 1,
+      "sha256": "535ed0fb2a8a58cf001ee767e0f5c18533aab6487f5f28583a4c90aa8a72d42a"
+    },
+    {
+      "id": "annexure-a",
+      "title": "Annexure A",
+      "file": "annexure-a.txt",
+      "page_count": 2,
+      "sha256": "15c348c4e95d96a43e63df769a06986785bd653943475533e82773eefbfee8a2"
+    },
+    {
+      "id": "annexure-b",
+      "title": "Annexure B",
+      "file": "annexure-b.txt",
+      "page_count": 6,
+      "sha256": "2db935436965aed3c082be7f9688f25cd5eadaf0fb4f7c9344de949680fdd3bb"
+    },
+    {
+      "id": "annexure-c",
+      "title": "Annexure C",
+      "file": "annexure-c.txt",
+      "page_count": 1,
+      "sha256": "3215e0ba4eb8af65127fe89df461ec19676438cffa13687c2d4e995fe0269c58"
+    },
+    {
+      "id": "annexure-d",
+      "title": "Annexure D",
+      "file": "annexure-d.txt",
+      "page_count": 2,
+      "sha256": "a6c29491ea4b769729ff27ffcc3b7ff69548c80e3d2218d89ca9e56a22df1813"
+    },
+    {
+      "id": "vakalatnama",
+      "title": "Vakalatnama",
+      "file": "vakalatnama.txt",
+      "page_count": 1,
+      "sha256": "ef2d5b8c4a772b37d252e6fb9ad68568e61ddc44678465f4cec821ea684d1b9d"
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+Open Door packet check (claim packet draft 0.1)
+Packet: writ_petition for hc-navapura/kesarkot-bench, filer filer-cs-0002, 8 assertions, 8 documents.
+
+Traceability: 7 of 8 assertions can be followed to the page they cite (88%).
+
+Points somewhere that doesn't exist: 1
+  - Assertion a5 points to document 'annexure-d', which is not in the packet's list of documents.
+
+Nothing found under: can't be traced; quote not found on that page; internally inconsistent.
+
+This is a check of structure only. It does not read the documents for meaning, does not apply the forum's rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide.

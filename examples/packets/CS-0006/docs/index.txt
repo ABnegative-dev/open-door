@@ -1,0 +1,11 @@
+SYNTHETIC. NOT A REAL FILING. CheckSlip sample bundle CS-0006: Index (bundle pages as numbered: unnumbered).
+
+Sl. | Document | Pages
+1 | List of dates | 1
+2 | Plaint with verification | 2–6
+3 | Affidavit | 7
+4 | Annexure A: Invoice No. NL/2025-26/0418 dated 12.08.2025 | 8
+5 | Annexure B: Demand notice dated 05.01.2026 with postal receipt | 9–10
+6 | Annexure C: Board resolution dated 16.11.2026 | 11
+7 | Vakalatnama | 12
+
