@@ -13,7 +13,7 @@ def _count(number, one, many):
     return f"{number} {one if number == 1 else many}"
 
 
-def _mandate_sentences(packet):
+def mandate_sentences(packet):
     mandate = packet.get("mandate")
     if mandate is None:
         if packet["prepared_by"]["mode"] == AGENT_MODE:
@@ -64,7 +64,7 @@ def summarise(packet):
     else:
         how += ", and no human review is recorded"
     sentences.append(how + ".")
-    sentences += _mandate_sentences(packet)
+    sentences += mandate_sentences(packet)
     relief = packet["relief_sought"]
     if relief:
         asked = " ".join(f"({i}) {r.rstrip('.')}." for i, r in enumerate(relief, start=1))

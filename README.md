@@ -30,6 +30,11 @@ to open, that the agent claimed more than it was authorised to, and that the
 agent's own account of its checking does not hold. None of this turns the
 filing away. It is something for a person to look at.
 
+The same examples can be read without running anything: open
+[docs/index.html](docs/index.html) in a browser. It is one static page, built
+by `scripts/build_demo.py` from the example packets and the validator's own
+output.
+
 ## The idea
 
 Soon many people will have an AI agent that can write and file a complaint or
