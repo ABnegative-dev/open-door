@@ -1,0 +1,139 @@
+{
+  "notice": "SYNTHETIC. CheckSlip sample answer key. The court, the parties and every fact in the bundles are invented. Keep this file away from anyone being tested.",
+  "court": "High Court of Navapura (fictional)",
+  "checklist": "checkslip/checklist.md",
+  "rules": "checkslip/sample/RULES.md",
+  "defect_types": {
+    "missing_annexure": "Annexure referred to in the pleading is not filed",
+    "pleading_annexure_mismatch": "Pleading and annexure disagree on a date or amount",
+    "court_fee_mismatch": "Court fee does not match the valuation stated",
+    "limitation_no_condonation": "Filed out of time with no application to condone the delay",
+    "pagination_or_index": "Pages not numbered consecutively, or index page numbers wrong",
+    "vakalatnama_or_verification": "Vakalatnama or verification unsigned or undated",
+    "wrong_bench": "Wrong jurisdiction or bench for the relief",
+    "affidavit_not_attested": "Affidavit not attested"
+  },
+  "bundles": [
+    {
+      "id": "CS-0001",
+      "file": "CS-0001.md",
+      "proceeding": "Writ Petition",
+      "defects": []
+    },
+    {
+      "id": "CS-0002",
+      "file": "CS-0002.md",
+      "proceeding": "Writ Petition",
+      "defects": [
+        {
+          "type": "missing_annexure",
+          "where": "Paragraph 5 of the petition relies on Annexure D, a legal notice dated 19.08.2026. The index and the papers end at Annexure C; no Annexure D is filed.",
+          "checklist_items": [9]
+        }
+      ]
+    },
+    {
+      "id": "CS-0003",
+      "file": "CS-0003.md",
+      "proceeding": "Regular First Appeal",
+      "defects": [
+        {
+          "type": "court_fee_mismatch",
+          "where": "Filing sheet: valuation Rs. 8,40,000, court fee paid Rs. 4,800. The fee due at 1% is Rs. 8,400.",
+          "checklist_items": [5]
+        }
+      ]
+    },
+    {
+      "id": "CS-0004",
+      "file": "CS-0004.md",
+      "proceeding": "Civil Revision Petition",
+      "defects": []
+    },
+    {
+      "id": "CS-0005",
+      "file": "CS-0005.md",
+      "proceeding": "Regular First Appeal",
+      "defects": [
+        {
+          "type": "limitation_no_condonation",
+          "where": "Decree dated 14.05.2026, appeal filed 02.11.2026: 172 days against 90 allowed. No application to condone the delay is in the index or the papers.",
+          "checklist_items": [4]
+        }
+      ]
+    },
+    {
+      "id": "CS-0006",
+      "file": "CS-0006.md",
+      "proceeding": "Commercial Original Suit",
+      "defects": [
+        {
+          "type": "pleading_annexure_mismatch",
+          "where": "Paragraph 2 of the plaint and the prayer give the invoice amount as Rs. 3,75,000. The invoice at Annexure A (page 8) totals Rs. 3,57,000.",
+          "checklist_items": [10]
+        }
+      ]
+    },
+    {
+      "id": "CS-0007",
+      "file": "CS-0007.md",
+      "proceeding": "Writ Petition",
+      "defects": [
+        {
+          "type": "affidavit_not_attested",
+          "where": "Affidavit at pages 7-8 is signed by the petitioner but the space for the attesting officer is blank.",
+          "checklist_items": [8]
+        }
+      ]
+    },
+    {
+      "id": "CS-0008",
+      "file": "CS-0008.md",
+      "proceeding": "Commercial Original Suit",
+      "defects": []
+    },
+    {
+      "id": "CS-0009",
+      "file": "CS-0009.md",
+      "proceeding": "Writ Petition",
+      "defects": [
+        {
+          "type": "wrong_bench",
+          "where": "The order challenged was made in Varanhalli District, which falls under the Kesarkot Bench. The petition is filed at the Principal Seat.",
+          "checklist_items": [3]
+        }
+      ]
+    },
+    {
+      "id": "CS-0010",
+      "file": "CS-0010.md",
+      "proceeding": "Civil Revision Petition",
+      "defects": [
+        {
+          "type": "pagination_or_index",
+          "where": "The index puts Annexure C at pages 17-18 and the vakalatnama at page 19. In the papers the numbering jumps from 16 to 19: Annexure C is numbered 19-20 and the vakalatnama 21.",
+          "checklist_items": [1, 2]
+        }
+      ]
+    },
+    {
+      "id": "CS-0011",
+      "file": "CS-0011.md",
+      "proceeding": "Regular First Appeal",
+      "defects": [
+        {
+          "type": "vakalatnama_or_verification",
+          "where": "Vakalatnama at page 22 is signed by the advocate only; the appellant has not signed it and it is undated.",
+          "checklist_items": [6]
+        }
+      ]
+    },
+    {
+      "id": "CS-0012",
+      "file": "CS-0012.md",
+      "proceeding": "Regular First Appeal",
+      "note": "Filed 43 days late, but with an application to condone the delay and the fee for it. A control that looks like a defect and is not one.",
+      "defects": []
+    }
+  ]
+}
