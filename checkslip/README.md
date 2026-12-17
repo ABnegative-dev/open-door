@@ -47,6 +47,11 @@ each paper shows, including who signed it and who attested it. Most planted
 defects sit in the gap between the two, or between the pleading and the
 annexures, or between the filing sheet and `RULES.md`.
 
+Lines of the form `<!-- page 3 -->` in the pleading mark where each numbered
+page begins. They do not show when the file is rendered. They are there so
+that the pleading can be cited by page, and they follow the page range the
+index gives for it.
+
 ## How the full test set will be built
 
 The sample is small and one person wrote it. The full set has not been built
