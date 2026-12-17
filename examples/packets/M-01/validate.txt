@@ -1,0 +1,14 @@
+Open Door packet check (claim packet draft 0.2)
+Packet: commercial_original_suit for hc-navapura/kesarkot-bench, filer filer-m-01, 9 assertions, 9 documents.
+
+Traceability: 9 of 9 assertions can be followed to the page they cite (100%).
+
+Nothing found under: can't be traced; points somewhere that doesn't exist; quote not found on that page; internally inconsistent; outside the mandate; declared check contradicted.
+
+Checks the filer's side says it ran (declarations, not findings):
+  - pointers_resolve: declared pass by agent; run again here: pass
+  - quotes_on_cited_pages: declared pass by agent; run again here: pass
+  - named_values_consistent: declared pass by agent; run again here: pass
+  - limitation_computed: declared pass by agent; declared, not re-run
+
+This is a check of structure only. It does not read the documents for meaning, does not apply the forum's rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide. Every finding is something for a person to look at. None is a ground for turning a filing away automatically.

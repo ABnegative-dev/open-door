@@ -1,6 +1,7 @@
 {
-  "packet_version": "0.1",
+  "packet_version": "0.2",
   "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0005. The court, the parties and every fact are invented.",
+  "filed_on": "2026-11-02",
   "filer": {
     "id": "filer-cs-0005",
     "jurisdiction": "Navapura (fictional)"
@@ -12,6 +13,35 @@
   "human_review": {
     "reviewed": true,
     "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "mandate": {
+    "principal": "filer-cs-0005",
+    "agent": {
+      "name": "a filing agent",
+      "operator": "an invented agent operator"
+    },
+    "scope": {
+      "forums": [
+        "hc-navapura/kesarkot-bench"
+      ],
+      "respondent": "Sri Ojas Pandelu",
+      "matter": "An appeal against the decree dated 14.05.2026 dismissing the society's suit O.S. No. 203/2021 for Rs. 5,20,000.",
+      "ceiling": {
+        "amount": 520000,
+        "currency": "INR",
+        "of": "suit_claim"
+      }
+    },
+    "may_settle": {
+      "allowed": false
+    },
+    "issued": "2026-10-03",
+    "expires": "2027-04-01",
+    "revocation": "Ask the principal. This sample has no register of revoked mandates.",
+    "answerable": {
+      "who": "operator",
+      "statement": "The operator answers for errors its agent makes in preparing the packet."
+    }
   },
   "forum": {
     "id": "hc-navapura/kesarkot-bench",

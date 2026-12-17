@@ -1,6 +1,7 @@
 {
   "bundle": "CS-0011",
   "about": "Hand-written. Each assertion says what the bundle's own papers say, and points to where they say it.",
+  "filed_on": "2026-12-07",
   "filer": {
     "id": "filer-cs-0011",
     "jurisdiction": "Navapura (fictional)"
@@ -12,6 +13,35 @@
   "human_review": {
     "reviewed": true,
     "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "mandate": {
+    "principal": "filer-cs-0011",
+    "agent": {
+      "name": "a filing agent",
+      "operator": "an invented agent operator"
+    },
+    "scope": {
+      "forums": [
+        "hc-navapura/principal-seat"
+      ],
+      "respondent": "Hosakere Housing Co-operative Society Limited",
+      "matter": "An appeal against the decree dated 28.09.2026 dismissing the suit O.S. No. 164/2022 for refund of a deposit of Rs. 6,00,000.",
+      "ceiling": {
+        "amount": 600000,
+        "currency": "INR",
+        "of": "deposit_amount"
+      }
+    },
+    "may_settle": {
+      "allowed": false
+    },
+    "issued": "2026-11-07",
+    "expires": "2027-05-06",
+    "revocation": "Ask the principal. This sample has no register of revoked mandates.",
+    "answerable": {
+      "who": "principal",
+      "statement": "I gave these instructions and I answer for what is filed under them."
+    }
   },
   "forum": {
     "id": "hc-navapura/principal-seat",

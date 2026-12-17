@@ -7,31 +7,48 @@ Four kinds of finding, and nothing else:
   a page beyond its page count, or (with the papers to hand) a file that is
   missing or is not the file the manifest describes;
 * quote not found on that page: the quoted words are not on the cited page;
-* internally inconsistent: one named amount or date is given two values.
+* internally inconsistent: one named amount or date is given two values;
+* outside the mandate: an agent-filed packet with no mandate, or one that
+  steps outside the mandate it carries (principal, dates, forum, ceiling);
+* declared check contradicted: the packet says a check was run and passed (or
+  failed), and the same check run here gives the other answer.
 
-None of this says whether an assertion is true.
+None of this says whether an assertion is true, and none of it is a ground for
+turning a filing away automatically. Findings are for a person to look at.
 """
 
 import hashlib
 import os
 
-from . import PACKET_VERSION, __version__
+from . import __version__
+from .packet import AGENT_MODE
 
 CANT_TRACE = "cant_be_traced"
 NOWHERE = "points_nowhere"
 QUOTE = "quote_not_found"
 INCONSISTENT = "inconsistent"
+MANDATE = "outside_mandate"
+CONTRADICTED = "declared_check_contradicted"
 HEADINGS = [
     (CANT_TRACE, "Can't be traced"),
     (NOWHERE, "Points somewhere that doesn't exist"),
     (QUOTE, "Quote not found on that page"),
     (INCONSISTENT, "Internally inconsistent"),
+    (MANDATE, "Outside the mandate"),
+    (CONTRADICTED, "Declared check contradicted"),
 ]
+# Checks a preparer may declare that can be run again here, and the findings that fail them.
+RERUNNABLE = {
+    "pointers_resolve": (CANT_TRACE, NOWHERE),
+    "quotes_on_cited_pages": (QUOTE,),
+    "named_values_consistent": (INCONSISTENT,),
+}
 DISCLAIMER = (
     "This is a check of structure only. It does not read the documents for meaning, "
     "does not apply the forum's rules, and does not say whether any assertion is true. "
     "A packet with no findings can still be wrong, late or in the wrong place; "
-    "that is for the institution to decide."
+    "that is for the institution to decide. Every finding is something for a person "
+    "to look at. None is a ground for turning a filing away automatically."
 )
 
 
@@ -82,8 +99,80 @@ def _pages_text(pointer):
     return f"page {first}" if first == last else f"pages {first} to {last}"
 
 
-def validate(packet, docs_dir=None):
-    """Return the findings and the traceability score for a well-formed packet."""
+def _money(amount, currency):
+    return f"{amount:,} {currency}".strip() if currency else f"{amount:,}"
+
+
+def _check_mandate(packet, as_of, add, not_checked):
+    """Compare the packet with the mandate it carries. Nothing here asks whether the mandate is genuine."""
+    mandate = packet.get("mandate")
+    if mandate is None:
+        if packet["prepared_by"]["mode"] == AGENT_MODE:
+            add(MANDATE, "The packet says an agent prepared it on instruction, but it carries no "
+                "mandate saying what the agent was authorised to do.")
+        return
+    if mandate["principal"] != packet["filer"]["id"]:
+        add(MANDATE, f"The mandate was given by '{mandate['principal']}', but the packet is filed "
+            f"for '{packet['filer']['id']}'.")
+    days = [("The packet was filed on", packet.get("filed_on")), ("As of", as_of)]
+    for words, day in days:
+        if day and day < mandate["issued"]:
+            add(MANDATE, f"{words} {day}, before the mandate was issued ({mandate['issued']}).")
+        elif day and day > mandate["expires"]:
+            add(MANDATE, f"{words} {day}, after the mandate expired ({mandate['expires']}).")
+    if not any(day for _, day in days):
+        not_checked["mandate_dates"] = 1
+    scope = mandate["scope"]
+    if packet["forum"]["id"] not in scope["forums"]:
+        add(MANDATE, f"The packet is addressed to '{packet['forum']['id']}'. The mandate covers "
+            "only: " + ", ".join(scope["forums"]) + ".")
+    ceiling = scope.get("ceiling")
+    if ceiling:
+        claimed = {}
+        for assertion in packet["assertions"]:
+            value = assertion.get("value") or {}
+            if value.get("name") == ceiling["of"] and "amount" in value:
+                if ceiling.get("currency") and value.get("currency") not in (None, ceiling["currency"]):
+                    not_checked["ceiling"] = 1
+                    continue
+                claimed.setdefault(value["amount"], []).append(assertion["id"])
+        if not claimed and "ceiling" not in not_checked:
+            not_checked["ceiling"] = 1
+        for amount, ids in sorted(claimed.items()):
+            if amount > ceiling["amount"]:
+                add(MANDATE, f"The packet claims {_money(amount, ceiling.get('currency', ''))} as "
+                    f"'{ceiling['of']}' (in {', '.join(ids)}). The mandate allows no more than "
+                    f"{_money(ceiling['amount'], ceiling.get('currency', ''))}.")
+
+
+def _rerun_declared(packet, findings, papers_supplied, quotes_skipped, add):
+    """Run again the declared checks that can be run here, and say where the answer differs."""
+    outcomes = []
+    for entry in packet.get("checks_declared", []):
+        name, declared = entry["check"], entry["result"]
+        outcome = {"check": name, "declared": declared, "by": entry.get("by", ""), "rerun": None}
+        if name in RERUNNABLE:
+            failures = sum(1 for f in findings if f["kind"] in RERUNNABLE[name])
+            if failures:
+                outcome["rerun"] = "fail"
+            elif name != "quotes_on_cited_pages" or (papers_supplied and not quotes_skipped):
+                outcome["rerun"] = "pass"
+        if outcome["rerun"] and outcome["rerun"] != declared:
+            by = f" by {entry['by']}" if entry.get("by") else ""
+            detail = (f"{failures} finding{'s' if failures != 1 else ''} above"
+                      if failures else "no findings")
+            add(CONTRADICTED, f"The packet declares that the check '{name}' was run{by} with the "
+                f"result '{declared}'. Run again here, the result is '{outcome['rerun']}' ({detail}).")
+        outcomes.append(outcome)
+    return outcomes
+
+
+def validate(packet, docs_dir=None, as_of=None):
+    """Return the findings and the traceability score for a well-formed packet.
+
+    `as_of` (YYYY-MM-DD) asks whether the mandate is in force on that day, in
+    addition to the day the packet says it was filed.
+    """
     documents = {d["id"]: d for d in packet["documents"]}
     papers = _look_at_papers(packet["documents"], docs_dir) if docs_dir else {}
     findings = []
@@ -177,19 +266,24 @@ def validate(packet, docs_dir=None):
             given = "; ".join(f"{value} in {aid}" for aid, value in uses)
             add(INCONSISTENT, f"The {field} called '{name}' is not the same everywhere: {given}.")
 
+    _check_mandate(packet, as_of, add, not_checked)
+    declared = _rerun_declared(packet, list(findings), bool(docs_dir), not_checked["quotes"], add)
+
     total = len(packet["assertions"])
     traceable = total - len(untraceable)
     return {
         "tool": "opendoor",
         "version": __version__,
-        "packet_version": PACKET_VERSION,
+        "packet_version": packet["packet_version"],
         "papers_supplied": bool(docs_dir),
+        "as_of": as_of,
         "assertions": total,
         "traceable": traceable,
         "traceability": traceable / total if total else None,
         "untraceable": untraceable,
         "findings": findings,
         "counts": {kind: sum(1 for f in findings if f["kind"] == kind) for kind, _ in HEADINGS},
+        "declared_checks": declared,
         "not_checked": not_checked,
     }
 
@@ -233,6 +327,20 @@ def render(packet, result):
         if result["not_checked"]["quotes"]:
             skipped.append(f"{result['not_checked']['quotes']} quote(s) could not be looked for "
                            "because no text of the page was available")
+    if result["not_checked"].get("mandate_dates"):
+        skipped.append("the packet gives no filing date and none was given with --as-of, so the "
+                       "mandate's dates were not compared")
+    if result["not_checked"].get("ceiling"):
+        skipped.append("no assertion states an amount, in the ceiling's currency, under the name "
+                       "the mandate's ceiling refers to, so the ceiling was not compared")
+    if result["declared_checks"]:
+        lines.append("Checks the filer's side says it ran (declarations, not findings):")
+        for check in result["declared_checks"]:
+            by = f" by {check['by']}" if check["by"] else ""
+            again = (f"run again here: {check['rerun']}" if check["rerun"]
+                     else "declared, not re-run")
+            lines.append(f"  - {check['check']}: declared {check['declared']}{by}; {again}")
+        lines.append("")
     if skipped:
         lines += ["Not checked: " + "; ".join(skipped) + ".", ""]
     lines.append(DISCLAIMER)

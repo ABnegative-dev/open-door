@@ -6,16 +6,22 @@ import sys
 
 from . import __version__
 from .bundle import make_packet
-from .packet import PacketError, load_packet
+from .packet import PacketError, is_date, load_packet
 from .summary import summarise
 from .validate import render, validate
 
 MALFORMED = 2
 
 
+def _day(text):
+    if not is_date(text):
+        raise argparse.ArgumentTypeError("write the date as YYYY-MM-DD")
+    return text
+
+
 def cmd_validate(args):
     packet = load_packet(args.packet)
-    result = validate(packet, args.docs)
+    result = validate(packet, args.docs, args.as_of)
     if args.json:
         json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
         print()
@@ -47,6 +53,8 @@ def build_parser():
     check.add_argument("packet", help="the packet (a JSON file)")
     check.add_argument("--docs", metavar="DIR",
                        help="folder holding the documents, to check hashes and quoted words")
+    check.add_argument("--as-of", type=_day, metavar="YYYY-MM-DD",
+                       help="also ask whether the mandate is in force on this day")
     check.add_argument("--json", action="store_true", help="print the result as JSON")
     check.set_defaults(run=cmd_validate)
 

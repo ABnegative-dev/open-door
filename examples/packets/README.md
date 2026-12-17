@@ -1,8 +1,9 @@
 # Example packets
 
 The twelve CheckSlip sample bundles, each turned into a claim packet
-([SPEC.md](../../SPEC.md)). Everything here is synthetic: the court, the
-parties and every fact are invented.
+([SPEC.md](../../SPEC.md), draft 0.2), and three more packets that show how a
+mandate and declared checks are handled. Everything here is synthetic: the
+court, the parties, the agents and every fact are invented.
 
 Each folder holds:
 
@@ -22,7 +23,7 @@ python -m opendoor validate examples/packets/CS-0006/packet.json --docs examples
 python -m opendoor summary examples/packets/CS-0006/packet.json
 ```
 
-`tests/test_opendoor.py` rebuilds all twelve and compares every file.
+`tests/test_opendoor.py` rebuilds all fifteen and compares every file.
 
 ## How the packets were written
 
@@ -34,7 +35,9 @@ hide one.
 
 The mode of preparation (`person`, `person_with_ai_assistance`,
 `agent_on_instruction`) is invented for each example and spread so that it
-tells you nothing about which bundles are defective.
+tells you nothing about which bundles are defective. The three written as
+prepared by an agent (CS-0004, CS-0005, CS-0011) carry a mandate that the
+packet stays within.
 
 ## What `validate` reports
 
@@ -55,6 +58,26 @@ tells you nothing about which bundles are defective.
 
 No example produces "can't be traced" or "internally inconsistent". Those
 findings are exercised in the tests.
+
+## Mandate examples
+
+These reuse three of the bundles above. The assertions are unchanged; the
+packet is written as filed by an agent, with a mandate and, in two of them, a
+list of checks the agent says it ran.
+
+| Example | What was set up | What `validate` reports | Traceable |
+|---|---|---|---|
+| M-01 | CS-0008 (clean). Mandate covers the forum, the date and the amount. Four checks declared, one of which the validator does not know. | Nothing. Three declared checks run again and agree; `limitation_computed` is listed as declared, not re-run | 9 of 9 |
+| M-02 | CS-0001 (clean). Mandate ran from 16.09.2026 to 31.10.2026; the packet was filed on 09.11.2026. | **Outside the mandate**: filed after the mandate expired | 9 of 9 |
+| M-03 | CS-0006. Mandate allows a claim of Rs. 3,57,000, the invoice total; the packet claims Rs. 3,75,000 and declares that its quotes were checked. | **Quote not found on that page** (a2); **Outside the mandate**: claims 375,000 INR against a ceiling of 357,000 INR; **Declared check contradicted**: `quotes_on_cited_pages` declared pass, fails here | 8 of 9 |
+
+A finding under "outside the mandate" does not mean the claim is bad or the
+filer dishonest. In M-02 the likeliest explanation is that nobody renewed a
+piece of paper. It is something for a person to look at, and probably to ask
+the filer about. It is not a ground for turning the filing away.
+
+The validator does not know whether a mandate is genuine. It compares the
+packet with the mandate the packet carries.
 
 ## What it cannot see, and why that is the point
 

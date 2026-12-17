@@ -134,11 +134,18 @@ def make_packet(bundle_path, assertions_path, out_dir):
             "The court, the parties and every fact are invented."
         ),
     }
-    for field in ("filer", "prepared_by", "human_review", "forum", "relief_sought", "assertions"):
+    if "filed_on" in written:
+        packet["filed_on"] = written["filed_on"]
+    for field in ("filer", "prepared_by", "human_review"):
+        packet[field] = written.get(field)
+    if "mandate" in written:
+        packet["mandate"] = written["mandate"]
+    for field in ("forum", "relief_sought", "assertions"):
         packet[field] = written.get(field)
     packet["documents"] = manifest
-    if "checklist_claims" in written:
-        packet["checklist_claims"] = written["checklist_claims"]
+    for field in ("checklist_claims", "checks_declared"):
+        if field in written:
+            packet[field] = written[field]
     check(packet)
     with open(os.path.join(out_dir, "packet.json"), "w", encoding="utf-8") as handle:
         json.dump(packet, handle, indent=2, ensure_ascii=False)

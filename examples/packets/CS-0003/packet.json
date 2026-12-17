@@ -1,6 +1,7 @@
 {
-  "packet_version": "0.1",
+  "packet_version": "0.2",
   "note": "SYNTHETIC. Built from CheckSlip sample bundle CS-0003. The court, the parties and every fact are invented.",
+  "filed_on": "2026-11-23",
   "filer": {
     "id": "filer-cs-0003",
     "jurisdiction": "Navapura (fictional)"

@@ -1,0 +1,274 @@
+{
+  "bundle": "CS-0006",
+  "about": "Hand-written. The assertions are those of CS-0006; the mandate and the declared checks are added to show how they are checked.",
+  "filed_on": "2026-11-24",
+  "filer": {
+    "id": "filer-m-03",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "agent_on_instruction",
+    "tool": "a filing agent"
+  },
+  "human_review": {
+    "reviewed": false
+  },
+  "mandate": {
+    "principal": "filer-m-03",
+    "agent": {
+      "name": "a filing agent",
+      "operator": "an invented agent operator"
+    },
+    "scope": {
+      "forums": [
+        "hc-navapura/principal-seat"
+      ],
+      "respondent": "Sirvatte Garments",
+      "matter": "Recover the price of Invoice No. NL/2025-26/0418, Rs. 3,57,000, with interest and costs.",
+      "ceiling": {
+        "amount": 357000,
+        "currency": "INR",
+        "of": "invoice_amount"
+      }
+    },
+    "may_settle": {
+      "allowed": false
+    },
+    "issued": "2026-10-25",
+    "expires": "2027-04-23",
+    "revocation": "Ask the principal. This sample has no register of revoked mandates.",
+    "answerable": {
+      "who": "operator",
+      "statement": "The operator answers for errors its agent makes in preparing the packet."
+    }
+  },
+  "forum": {
+    "id": "hc-navapura/principal-seat",
+    "case_type": "commercial_original_suit",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "A decree against the defendant for Rs. 3,75,000.",
+    "Interest at 12% a year from 11.09.2025 until payment.",
+    "Costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The defendant is a garment maker at Tamravati and has bought fabric from the plaintiff since 2022.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "amount",
+      "statement": "On 12.08.2025 the plaintiff supplied 1,500 metres of cotton fabric to the defendant under Invoice No. NL/2025-26/0418 for Rs. 3,75,000.",
+      "value": {
+        "name": "invoice_amount",
+        "amount": 375000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "Rs. 3,75,000"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "date",
+      "statement": "Under the invoice the price was payable within 30 days and fell due on 11.09.2025.",
+      "value": {
+        "name": "price_due_date",
+        "date": "2025-09-11"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-a",
+          "page": 1,
+          "quote": "Payable within 30 days at Navapura"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "fact",
+      "statement": "On 05.01.2026 the plaintiff sent a demand notice by registered post; the defendant neither replied nor paid.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "Demand notice dated 05.01.2026"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "procedural",
+      "statement": "The cause of action arose at Navapura on 11.09.2025 and the suit is within time.",
+      "value": {
+        "name": "price_due_date",
+        "date": "2025-09-11"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "amount",
+      "statement": "The suit is valued at Rs. 3,75,000 and court fee is paid on that value.",
+      "value": {
+        "name": "invoice_amount",
+        "amount": 375000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 3,75,000"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "fact",
+      "statement": "Smt. Tanvika Belmure is authorised to sign and verify the plaint by a board resolution dated 16.11.2026.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        },
+        {
+          "document_id": "annexure-c",
+          "page": 1,
+          "quote": "Board resolution dated 16.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "procedural",
+      "statement": "The matter was filed on 24.11.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-24"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 24.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a9",
+      "type": "amount",
+      "statement": "Court fee of Rs. 3,750 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 3750,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 3,750"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "checks_declared": [
+    {
+      "check": "pointers_resolve",
+      "result": "pass",
+      "by": "agent"
+    },
+    {
+      "check": "quotes_on_cited_pages",
+      "result": "pass",
+      "by": "agent"
+    }
+  ]
+}

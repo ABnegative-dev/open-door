@@ -1,6 +1,7 @@
 {
   "bundle": "CS-0004",
   "about": "Hand-written. Each assertion says what the bundle's own papers say, and points to where they say it.",
+  "filed_on": "2026-11-26",
   "filer": {
     "id": "filer-cs-0004",
     "jurisdiction": "Navapura (fictional)"
@@ -11,6 +12,30 @@
   },
   "human_review": {
     "reviewed": false
+  },
+  "mandate": {
+    "principal": "filer-cs-0004",
+    "agent": {
+      "name": "a filing agent",
+      "operator": "an invented agent operator"
+    },
+    "scope": {
+      "forums": [
+        "hc-navapura/kesarkot-bench"
+      ],
+      "respondent": "Sri Dhavan Karsuvi",
+      "matter": "A civil revision petition against the order dated 12.10.2026 refusing to let the plaint in O.S. No. 77/2022 be amended."
+    },
+    "may_settle": {
+      "allowed": false
+    },
+    "issued": "2026-10-27",
+    "expires": "2027-04-25",
+    "revocation": "Ask the principal. This sample has no register of revoked mandates.",
+    "answerable": {
+      "who": "principal",
+      "statement": "I gave these instructions and I answer for what is filed under them."
+    }
   },
   "forum": {
     "id": "hc-navapura/kesarkot-bench",

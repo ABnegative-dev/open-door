@@ -9,7 +9,7 @@ import datetime
 import json
 import re
 
-from . import PACKET_VERSION
+from . import PACKET_VERSION, READABLE_VERSIONS
 
 PREPARED_BY = {
     "person": "a person",
@@ -17,6 +17,13 @@ PREPARED_BY = {
     "agent_on_instruction": "an AI agent acting on the filer's instruction",
 }
 ASSERTION_TYPES = ("fact", "date", "amount", "legal_ground", "procedural")
+AGENT_MODE = "agent_on_instruction"
+ANSWERABLE = {
+    "principal": "the person who gave the mandate",
+    "operator": "the operator of the agent",
+    "named_person": "a named person",
+}
+CHECK_RESULTS = ("pass", "fail")
 _SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 _FILE_NAME = re.compile(r"^[^/\\]+$")
 
@@ -35,6 +42,74 @@ def _text(value):
 
 def _whole(value):
     return isinstance(value, int) and not isinstance(value, bool)
+
+
+def is_date(value):
+    """True for a date written YYYY-MM-DD."""
+    try:
+        return isinstance(value, str) and len(value) == 10 and bool(datetime.date.fromisoformat(value))
+    except ValueError:
+        return False
+
+
+def _number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _check_mandate(mandate, problems):
+    if not isinstance(mandate, dict):
+        problems.append("'mandate', when given, must be an object")
+        return
+    if not _text(mandate.get("principal")):
+        problems.append("'mandate.principal' is missing")
+    agent = mandate.get("agent")
+    if not isinstance(agent, dict) or not _text(agent.get("name")) or not _text(agent.get("operator")):
+        problems.append("'mandate.agent' needs a 'name' and an 'operator'")
+    scope = mandate.get("scope")
+    if not isinstance(scope, dict):
+        problems.append("'mandate.scope' is missing or is not an object")
+    else:
+        forums = scope.get("forums")
+        if not (isinstance(forums, list) and forums and all(_text(f) for f in forums)):
+            problems.append("'mandate.scope.forums' must list at least one forum id")
+        for field in ("respondent", "matter"):
+            if not _text(scope.get(field)):
+                problems.append(f"'mandate.scope.{field}' is missing")
+        if "ceiling" in scope:
+            ceiling = scope["ceiling"]
+            if not (isinstance(ceiling, dict) and _number(ceiling.get("amount"))
+                    and _text(ceiling.get("of"))
+                    and ("currency" not in ceiling or _text(ceiling["currency"]))):
+                problems.append(
+                    "'mandate.scope.ceiling' needs an 'amount' (a number) and 'of' "
+                    "(the name of the amount it limits)"
+                )
+    settle = mandate.get("may_settle")
+    if not isinstance(settle, dict) or not isinstance(settle.get("allowed"), bool):
+        problems.append("'mandate.may_settle.allowed' is missing or is not true/false")
+    else:
+        release = settle.get("may_release_other_claims", False)
+        if not isinstance(release, bool):
+            problems.append("'mandate.may_settle.may_release_other_claims' must be true/false")
+        elif release and not settle["allowed"]:
+            problems.append("'mandate.may_settle' cannot release other claims when settling is not allowed")
+        if "floor" in settle and not (
+                isinstance(settle["floor"], dict) and _number(settle["floor"].get("amount"))):
+            problems.append("'mandate.may_settle.floor' needs an 'amount' (a number)")
+    dates_ok = True
+    for field in ("issued", "expires"):
+        if not is_date(mandate.get(field)):
+            problems.append(f"'mandate.{field}' must be a date written YYYY-MM-DD")
+            dates_ok = False
+    if dates_ok and mandate["issued"] > mandate["expires"]:
+        problems.append("'mandate.expires' is earlier than 'mandate.issued'")
+    if not _text(mandate.get("revocation")):
+        problems.append("'mandate.revocation' is missing (say how to check the mandate is still in force)")
+    answerable = mandate.get("answerable")
+    if not isinstance(answerable, dict) or answerable.get("who") not in ANSWERABLE:
+        problems.append("'mandate.answerable.who' must be one of: " + ", ".join(ANSWERABLE))
+    elif answerable["who"] == "named_person" and not _text(answerable.get("name")):
+        problems.append("'mandate.answerable.name' is needed when a named person answers")
 
 
 def _check_pointer(pointer, where, problems):
@@ -77,13 +152,8 @@ def _check_value(value, where, problems):
     if "amount" in value and (isinstance(value["amount"], bool)
                               or not isinstance(value["amount"], (int, float))):
         problems.append(f"{where}: 'value.amount' must be a number")
-    if "date" in value:
-        try:
-            if not isinstance(value["date"], str) or len(value["date"]) != 10:
-                raise ValueError
-            datetime.date.fromisoformat(value["date"])
-        except ValueError:
-            problems.append(f"{where}: 'value.date' must be a date written YYYY-MM-DD")
+    if "date" in value and not is_date(value["date"]):
+        problems.append(f"{where}: 'value.date' must be a date written YYYY-MM-DD")
 
 
 def _check_section(packet, name, fields, problems):
@@ -111,8 +181,27 @@ def problems_in(packet):
     if not isinstance(packet, dict):
         return ["the packet must be a JSON object"]
     problems = []
-    if packet.get("packet_version") != PACKET_VERSION:
-        problems.append(f"'packet_version' must be \"{PACKET_VERSION}\" (this tool reads draft {PACKET_VERSION} only)")
+    if packet.get("packet_version") not in READABLE_VERSIONS:
+        problems.append(
+            f"'packet_version' must be \"{PACKET_VERSION}\" (this tool reads drafts "
+            + " and ".join(READABLE_VERSIONS) + ")"
+        )
+    if "filed_on" in packet and not is_date(packet["filed_on"]):
+        problems.append("'filed_on', when given, must be a date written YYYY-MM-DD")
+    if "mandate" in packet:
+        _check_mandate(packet["mandate"], problems)
+    declared = packet.get("checks_declared", [])
+    if not isinstance(declared, list):
+        problems.append("'checks_declared', when given, must be a list")
+    else:
+        for number, entry in enumerate(declared, start=1):
+            if not (isinstance(entry, dict) and _text(entry.get("check"))
+                    and entry.get("result") in CHECK_RESULTS
+                    and ("by" not in entry or _text(entry["by"]))):
+                problems.append(
+                    f"declared check {number} needs a 'check' name and a 'result' of "
+                    + " or ".join(CHECK_RESULTS)
+                )
     _check_section(packet, "filer", ("id", "jurisdiction"), problems)
     _check_section(packet, "forum", ("id", "case_type"), problems)
     prepared = _check_section(packet, "prepared_by", ("mode",), problems)

@@ -14,7 +14,9 @@ from canary.plan import load_answer_key
 from opendoor.cli import MALFORMED, main
 from opendoor.packet import PacketError, check, load_packet, problems_in
 from opendoor.summary import summarise
-from opendoor.validate import CANT_TRACE, INCONSISTENT, NOWHERE, QUOTE, render, validate
+from opendoor.validate import (
+    CANT_TRACE, CONTRADICTED, INCONSISTENT, MANDATE, NOWHERE, QUOTE, render, validate,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLE = os.path.join(ROOT, "checkslip", "sample")
@@ -22,11 +24,15 @@ PACKETS = os.path.join(ROOT, "examples", "packets")
 BUNDLES = [f"CS-{n:04d}" for n in range(1, 13)]
 
 # What `validate --docs` reports for each example. The same table is in examples/packets/README.md.
-EXPECTED = {bundle: {} for bundle in BUNDLES}
+MANDATE_EXAMPLES = ["M-01", "M-02", "M-03"]
+EXAMPLES = BUNDLES + MANDATE_EXAMPLES
+EXPECTED = {example: {} for example in EXAMPLES}
 EXPECTED["CS-0002"] = {NOWHERE: 1}
 EXPECTED["CS-0006"] = {QUOTE: 1}
-EXPECTED_SCORE = {bundle: None for bundle in BUNDLES}
-EXPECTED_SCORE.update({"CS-0002": (7, 8), "CS-0006": (8, 9)})
+EXPECTED["M-02"] = {MANDATE: 1}
+EXPECTED["M-03"] = {QUOTE: 1, MANDATE: 1, CONTRADICTED: 1}
+EXPECTED_SCORE = {example: None for example in EXAMPLES}
+EXPECTED_SCORE.update({"CS-0002": (7, 8), "CS-0006": (8, 9), "M-03": (8, 9)})
 
 LETTER = "Letter dated 01.02.2026.\n\nThe sum due is Rs. 5,000\nin all.\n\fSecond page.\n\f"
 
@@ -38,9 +44,30 @@ def run_cli(*argv):
     return code, out.getvalue(), err.getvalue()
 
 
+def mandate():
+    return {
+        "principal": "filer-test",
+        "agent": {"name": "test agent", "operator": "test operator"},
+        "scope": {"forums": ["test-forum"], "respondent": "A merchant", "matter": "Recover one charge.",
+                  "ceiling": {"amount": 5000, "currency": "INR", "of": "sum_due"}},
+        "may_settle": {"allowed": False},
+        "issued": "2026-01-01", "expires": "2026-06-30",
+        "revocation": "Ask the principal.",
+        "answerable": {"who": "operator"},
+    }
+
+
+def agent_packet():
+    packet = clean_packet()
+    packet["prepared_by"] = {"mode": "agent_on_instruction", "tool": "test agent"}
+    packet["filed_on"] = "2026-03-01"
+    packet["mandate"] = mandate()
+    return packet
+
+
 def clean_packet():
     return {
-        "packet_version": "0.1",
+        "packet_version": "0.2",
         "filer": {"id": "filer-test", "jurisdiction": "Nowhere (test)"},
         "prepared_by": {"mode": "person"},
         "human_review": {"reviewed": True, "statement": "I have read this."},
@@ -64,7 +91,7 @@ def clean_packet():
     }
 
 
-class Validator(unittest.TestCase):
+class PacketCase(unittest.TestCase):
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
@@ -86,6 +113,9 @@ class Validator(unittest.TestCase):
                 json.dump(packet, handle)
         return path
 
+
+
+class Validator(PacketCase):
     def test_clean_packet_has_no_findings(self):
         result = validate(check(self.packet), self.docs)
         self.assertEqual(result["findings"], [])
@@ -232,24 +262,204 @@ class Validator(unittest.TestCase):
 
     def test_ai_disclosure_is_recorded_and_never_a_finding(self):
         baseline = validate(check(clean_packet()), self.docs)
-        for mode in ("person_with_ai_assistance", "agent_on_instruction"):
-            packet = clean_packet()
-            packet["prepared_by"] = {"mode": mode, "tool": "some tool"}
-            packet["human_review"] = {"reviewed": False}
-            self.assertEqual(validate(check(packet), self.docs), baseline)
-            self.assertIn("some tool", summarise(packet))
+        packet = clean_packet()
+        packet["prepared_by"] = {"mode": "person_with_ai_assistance", "tool": "some tool"}
+        packet["human_review"] = {"reviewed": False}
+        self.assertEqual(validate(check(packet), self.docs), baseline)
+        self.assertIn("some tool", summarise(packet))
+        result = validate(check(agent_packet()), self.docs)
+        self.assertEqual(result["findings"], [])
+        self.assertEqual(result["traceability"], baseline["traceability"])
+
+    def test_draft_01_packets_are_still_read(self):
+        self.packet["packet_version"] = "0.1"
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual((result["findings"], result["packet_version"]), ([], "0.1"))
+
+
+class Mandate(PacketCase):
+    """Findings under "Outside the mandate". None of them changes the exit status or the score."""
+
+    def setUp(self):
+        super().setUp()
+        self.packet = agent_packet()
+
+    def found(self, as_of=None):
+        result = validate(check(self.packet), self.docs, as_of)
+        self.assertEqual(result["traceability"], 1.0)
+        return self.kinds(result), " ".join(f["message"] for f in result["findings"])
+
+    def test_agent_packet_within_its_mandate(self):
+        self.assertEqual(self.found(), ({}, ""))
+        self.assertEqual(self.found("2026-06-30"), ({}, ""))
+
+    def test_mandate_is_optional_unless_an_agent_filed(self):
+        del self.packet["mandate"]
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("carries no mandate", words)
+        self.assertIn("no mandate", summarise(self.packet))
+        self.packet["prepared_by"] = {"mode": "person"}
+        self.assertEqual(self.found(), ({}, ""))
+        self.packet["mandate"] = mandate()
+        self.assertEqual(self.found(), ({}, ""))
+
+    def test_principal_must_be_the_filer(self):
+        self.packet["mandate"]["principal"] = "someone-else"
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("someone-else", words)
+
+    def test_filed_before_issue_or_after_expiry(self):
+        self.packet["filed_on"] = "2025-12-31"
+        self.assertIn("before the mandate was issued", self.found()[1])
+        self.packet["filed_on"] = "2026-07-01"
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("after the mandate expired (2026-06-30)", words)
+
+    def test_as_of_asks_whether_the_mandate_is_in_force_on_a_day(self):
+        kinds, words = self.found("2026-09-01")
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("As of 2026-09-01, after the mandate expired", words)
+        del self.packet["filed_on"]
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(result["findings"], [])
+        self.assertEqual(result["not_checked"]["mandate_dates"], 1)
+        self.assertIn("mandate's dates were not compared", render(self.packet, result))
+        code, out, _ = run_cli("validate", self.write(self.packet), "--as-of", "2026-09-01")
+        self.assertEqual(code, 0)
+        self.assertIn("Outside the mandate: 1", out)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            main(["validate", self.write(self.packet), "--as-of", "next week"])
+
+    def test_forum_outside_the_scope(self):
+        self.packet["mandate"]["scope"]["forums"] = ["another-forum", "a-third"]
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("another-forum, a-third", words)
+
+    def test_amount_above_the_ceiling(self):
+        self.packet["mandate"]["scope"]["ceiling"]["amount"] = 4999
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("5,000 INR as 'sum_due' (in a1)", words)
+        self.assertIn("no more than 4,999 INR", words)
+
+    def test_ceiling_on_a_name_no_assertion_uses_is_not_compared(self):
+        self.packet["mandate"]["scope"]["ceiling"]["of"] = "total_claimed"
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(result["findings"], [])
+        self.assertEqual(result["not_checked"]["ceiling"], 1)
+        self.assertIn("ceiling was not compared", render(self.packet, result))
+
+    def test_summary_describes_the_mandate(self):
+        text = summarise(self.packet)
+        self.assertIn("mandate from filer-test to test agent (run by test operator)", text)
+        self.assertIn("no more than 5,000 INR; it may not settle", text)
+        self.assertIn("the operator of the agent answers for it", text)
+        self.packet["mandate"]["may_settle"] = {"allowed": True, "floor": {"amount": 4000, "currency": "INR"}}
+        self.packet["mandate"]["answerable"] = {"who": "named_person", "name": "A. Named"}
+        text = summarise(check(self.packet))
+        self.assertIn("may settle for not less than 4,000 INR but may not release or close any other claim", text)
+        self.assertIn("A. Named answers for it", text)
+
+    def test_malformed_mandates(self):
+        breakages = {
+            "no principal": lambda m: m.pop("principal"),
+            "no operator": lambda m: m["agent"].pop("operator"),
+            "no forums": lambda m: m["scope"].update(forums=[]),
+            "no matter": lambda m: m["scope"].pop("matter"),
+            "ceiling without a name": lambda m: m["scope"]["ceiling"].pop("of"),
+            "settle not boolean": lambda m: m["may_settle"].update(allowed="no"),
+            "release without settling": lambda m: m["may_settle"].update(may_release_other_claims=True),
+            "bad date": lambda m: m.update(issued="1 January"),
+            "expires before issued": lambda m: m.update(expires="2025-01-01"),
+            "no revocation": lambda m: m.pop("revocation"),
+            "nobody answerable": lambda m: m.pop("answerable"),
+            "named person without a name": lambda m: m.update(answerable={"who": "named_person"}),
+        }
+        for name, breakage in breakages.items():
+            packet = agent_packet()
+            breakage(packet["mandate"])
+            self.assertTrue(problems_in(packet), name)
+        packet = agent_packet()
+        packet["filed_on"] = "yesterday"
+        self.assertTrue(problems_in(packet))
+
+
+class DeclaredChecks(PacketCase):
+    def declare(self, *checks):
+        self.packet["checks_declared"] = [
+            {"check": name, "result": result, "by": "agent"} for name, result in checks
+        ]
+
+    def test_declarations_that_hold_are_not_findings(self):
+        self.declare(("pointers_resolve", "pass"), ("quotes_on_cited_pages", "pass"),
+                     ("named_values_consistent", "pass"))
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(result["findings"], [])
+        self.assertEqual([c["rerun"] for c in result["declared_checks"]], ["pass"] * 3)
+        self.assertIn("declarations, not findings", render(self.packet, result))
+
+    def test_each_rerunnable_check_can_be_contradicted(self):
+        cases = {
+            "pointers_resolve": lambda p: p["assertions"][0]["evidence"].append(
+                {"document_id": "annexure-z", "page": 1}),
+            "quotes_on_cited_pages": lambda p: p["assertions"][0]["evidence"][0].update(quote="not there"),
+            "named_values_consistent": lambda p: p["assertions"][1].update(
+                value={"name": "sum_due", "amount": 1, "currency": "INR"}),
+        }
+        for name, breakage in cases.items():
+            self.packet = clean_packet()
+            breakage(self.packet)
+            self.declare((name, "pass"))
+            result = validate(check(self.packet), self.docs)
+            self.assertEqual(result["counts"][CONTRADICTED], 1, name)
+            self.assertIn(f"'{name}'", result["findings"][-1]["message"])
+            self.assertEqual(result["declared_checks"][0]["rerun"], "fail")
+
+    def test_declared_failure_that_passes_here_is_also_reported(self):
+        self.declare(("named_values_consistent", "fail"))
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(self.kinds(result), {CONTRADICTED: 1})
+        self.assertEqual(result["traceability"], 1.0)
+
+    def test_unknown_checks_are_listed_and_not_rerun(self):
+        self.declare(("limitation_computed", "pass"))
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(result["findings"], [])
+        self.assertIsNone(result["declared_checks"][0]["rerun"])
+        self.assertIn("limitation_computed: declared pass by agent; declared, not re-run",
+                      render(self.packet, result))
+
+    def test_quote_check_is_not_rerun_without_the_papers(self):
+        self.declare(("quotes_on_cited_pages", "pass"))
+        result = validate(check(self.packet))
+        self.assertEqual(result["findings"], [])
+        self.assertIsNone(result["declared_checks"][0]["rerun"])
+
+    def test_malformed_declarations(self):
+        self.packet["checks_declared"] = [{"check": "pointers_resolve", "result": "probably"}]
+        self.assertTrue(problems_in(self.packet))
+        self.packet["checks_declared"] = "all of them"
+        self.assertTrue(problems_in(self.packet))
 
 
 class ExamplePackets(unittest.TestCase):
     def folder(self, bundle):
         return os.path.join(PACKETS, bundle)
 
+    def source(self, example):
+        with open(os.path.join(self.folder(example), "assertions.json"), encoding="utf-8") as handle:
+            return json.load(handle)["bundle"]
+
     def test_make_packet_reproduces_every_example(self):
         with tempfile.TemporaryDirectory() as out:
-            for bundle in BUNDLES:
+            for bundle in EXAMPLES:
                 target = os.path.join(out, bundle)
                 code, _, err = run_cli(
-                    "make-packet", "--bundle", os.path.join(SAMPLE, bundle + ".md"),
+                    "make-packet", "--bundle", os.path.join(SAMPLE, self.source(bundle) + ".md"),
                     "--assertions", os.path.join(self.folder(bundle), "assertions.json"),
                     "--out", target,
                 )
@@ -263,7 +473,7 @@ class ExamplePackets(unittest.TestCase):
                 self.assertEqual((different, errors), ([], []), bundle)
 
     def test_each_example_validates_with_the_findings_in_the_readme_table(self):
-        for bundle in BUNDLES:
+        for bundle in EXAMPLES:
             packet = load_packet(os.path.join(self.folder(bundle), "packet.json"))
             result = validate(packet, os.path.join(self.folder(bundle), "docs"))
             found = {kind: count for kind, count in result["counts"].items() if count}
@@ -276,10 +486,11 @@ class ExamplePackets(unittest.TestCase):
 
     def test_readme_table_says_the_same(self):
         with open(os.path.join(PACKETS, "README.md"), encoding="utf-8") as handle:
-            rows = dict(re.findall(r"^\| (CS-\d{4}) \|[^|]*\| ([^|]*) \|", handle.read(), flags=re.M))
-        self.assertEqual(sorted(rows), BUNDLES)
-        wording = {NOWHERE: "points somewhere that doesn't exist", QUOTE: "quote not found on that page"}
-        for bundle in BUNDLES:
+            rows = dict(re.findall(r"^\| ((?:CS-\d{4})|(?:M-\d\d)) \|[^|]*\| ([^|]*) \|", handle.read(), flags=re.M))
+        self.assertEqual(sorted(rows), sorted(EXAMPLES))
+        wording = {NOWHERE: "points somewhere that doesn't exist", QUOTE: "quote not found on that page",
+                   MANDATE: "outside the mandate", CONTRADICTED: "declared check contradicted"}
+        for bundle in EXAMPLES:
             if EXPECTED[bundle]:
                 for kind in EXPECTED[bundle]:
                     self.assertIn(wording[kind], rows[bundle].lower(), bundle)
@@ -287,7 +498,7 @@ class ExamplePackets(unittest.TestCase):
                 self.assertTrue(rows[bundle].strip().lower().startswith("nothing"), bundle)
 
     def test_committed_output_is_real_output(self):
-        for bundle in BUNDLES:
+        for bundle in EXAMPLES:
             folder = self.folder(bundle)
             packet = os.path.join(folder, "packet.json")
             for name, argv in (
@@ -307,8 +518,19 @@ class ExamplePackets(unittest.TestCase):
                          [["missing_annexure"], ["pleading_annexure_mismatch"]])
         self.assertTrue(all(not EXPECTED[b] for b in BUNDLES if not key[b]))
 
+    def test_agent_filed_examples_carry_a_mandate_and_all_are_draft_02(self):
+        for example in EXAMPLES:
+            packet = load_packet(os.path.join(self.folder(example), "packet.json"))
+            self.assertEqual(packet["packet_version"], "0.2")
+            self.assertIn("filed_on", packet)
+            if packet["prepared_by"]["mode"] == "agent_on_instruction":
+                self.assertEqual(packet["mandate"]["principal"], packet["filer"]["id"], example)
+        agents = [e for e in EXAMPLES if "mandate" in load_packet(
+            os.path.join(self.folder(e), "packet.json"))]
+        self.assertEqual(agents, ["CS-0004", "CS-0005", "CS-0011"] + MANDATE_EXAMPLES)
+
     def test_every_example_is_marked_synthetic(self):
-        for bundle in BUNDLES:
+        for bundle in EXAMPLES:
             packet = load_packet(os.path.join(self.folder(bundle), "packet.json"))
             self.assertIn("SYNTHETIC", packet["note"])
             docs = os.path.join(self.folder(bundle), "docs")
