@@ -1,6 +1,6 @@
 # Open Door
 
-Public filing infrastructure for the age of agents: an open layer a court or
+Public rails for claims filed by AI agents: an open layer a court or
 regulator can own and run, so that it can keep its door open when machine-made
 claims start to arrive in volume.
 
@@ -253,7 +253,7 @@ end, exercise every kind of validator finding, and regenerate every file in
 2. **Reviewer study.** Find out, with real reviewers and CheckSlip bundles,
    whether canaries can be made indistinguishable and what catch rates look
    like with and without AI assistance.
-3. **Manual in English and Kannada.** Finish [MANUAL.md](MANUAL.md) with
+3. **Manual in English and the registry's working language.** Finish [MANUAL.md](MANUAL.md) with
    registry staff and translate it.
 4. **First registry trial.** One registry, one audit, published method and
    results.
