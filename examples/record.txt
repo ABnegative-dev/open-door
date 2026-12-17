@@ -1,0 +1,6 @@
+Matched 12 planned canaries against examples/results.csv:
+  caught: 7
+  clean, passed: 3
+  clean, wrongly flagged: 1
+  missed: 1
+Written to examples/record.json.

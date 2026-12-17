@@ -1,0 +1,4 @@
+Canaries counted: 8 (7 caught, 1 missed)
+Testing an acceptable miss rate of 5% against an unacceptable one of 20%.
+Evidence score: +0.18 (holding at -2.94 or below, slipped at +2.94 or above)
+Decision: keep going

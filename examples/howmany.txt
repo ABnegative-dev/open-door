@@ -1,0 +1,4 @@
+To say, with 95% confidence, that reviewers miss fewer than 5% of defects, the registry needs:
+      59 canaries reviewed, if none are missed
+      93 canaries reviewed, if 1 is missed
+     124 canaries reviewed, if 2 are missed

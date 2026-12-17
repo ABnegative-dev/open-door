@@ -1,0 +1,251 @@
+{
+  "tool": "canary",
+  "version": "0.1.0",
+  "seed": "navapura-demo-2026",
+  "queue_size": 240,
+  "rows_ignored": 0,
+  "entries": [
+    {
+      "file_id": "CS-0002",
+      "position": 1,
+      "day": 1,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "missing_annexure",
+          "label": "Annexure referred to in the pleading is not filed",
+          "where": "Paragraph 5 of the petition relies on Annexure D, a legal notice dated 19.08.2026. The index and the papers end at Annexure C; no Annexure D is filed.",
+          "checklist_items": [
+            9
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        9
+      ],
+      "seconds": 410.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    },
+    {
+      "file_id": "CS-0008",
+      "position": 30,
+      "day": 2,
+      "kind": "clean",
+      "defects": [],
+      "flagged": false,
+      "items_flagged": [],
+      "seconds": 330.0,
+      "evidence_opened": false,
+      "outcome": "clean, passed"
+    },
+    {
+      "file_id": "CS-0005",
+      "position": 39,
+      "day": 2,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "limitation_no_condonation",
+          "label": "Filed out of time with no application to condone the delay",
+          "where": "Decree dated 14.05.2026, appeal filed 02.11.2026: 172 days against 90 allowed. No application to condone the delay is in the index or the papers.",
+          "checklist_items": [
+            4
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        4
+      ],
+      "seconds": 236.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    },
+    {
+      "file_id": "CS-0007",
+      "position": 56,
+      "day": 3,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "affidavit_not_attested",
+          "label": "Affidavit not attested",
+          "where": "Affidavit at pages 7-8 is signed by the petitioner but the space for the attesting officer is blank.",
+          "checklist_items": [
+            8
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        8
+      ],
+      "seconds": 205.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    },
+    {
+      "file_id": "CS-0012",
+      "position": 79,
+      "day": 4,
+      "kind": "clean",
+      "defects": [],
+      "flagged": true,
+      "items_flagged": [
+        4
+      ],
+      "seconds": 254.0,
+      "evidence_opened": true,
+      "outcome": "clean, wrongly flagged"
+    },
+    {
+      "file_id": "CS-0006",
+      "position": 92,
+      "day": 4,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "pleading_annexure_mismatch",
+          "label": "Pleading and annexure disagree on a date or amount",
+          "where": "Paragraph 2 of the plaint and the prayer give the invoice amount as Rs. 3,75,000. The invoice at Annexure A (page 8) totals Rs. 3,57,000.",
+          "checklist_items": [
+            10
+          ],
+          "caught": false
+        }
+      ],
+      "flagged": false,
+      "items_flagged": [],
+      "seconds": 142.0,
+      "evidence_opened": false,
+      "outcome": "missed"
+    },
+    {
+      "file_id": "CS-0004",
+      "position": 132,
+      "day": 6,
+      "kind": "clean",
+      "defects": [],
+      "flagged": false,
+      "items_flagged": [],
+      "seconds": 301.0,
+      "evidence_opened": true,
+      "outcome": "clean, passed"
+    },
+    {
+      "file_id": "CS-0011",
+      "position": 133,
+      "day": 6,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "vakalatnama_or_verification",
+          "label": "Vakalatnama or verification unsigned or undated",
+          "where": "Vakalatnama at page 22 is signed by the advocate only; the appellant has not signed it and it is undated.",
+          "checklist_items": [
+            6
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        6,
+        7
+      ],
+      "seconds": 221.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    },
+    {
+      "file_id": "CS-0010",
+      "position": 137,
+      "day": 6,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "pagination_or_index",
+          "label": "Pages not numbered consecutively, or index page numbers wrong",
+          "where": "The index puts Annexure C at pages 17-18 and the vakalatnama at page 19. In the papers the numbering jumps from 16 to 19: Annexure C is numbered 19-20 and the vakalatnama 21.",
+          "checklist_items": [
+            1,
+            2
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        2
+      ],
+      "seconds": 290.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    },
+    {
+      "file_id": "CS-0009",
+      "position": 176,
+      "day": 8,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "wrong_bench",
+          "label": "Wrong jurisdiction or bench for the relief",
+          "where": "The order challenged was made in Varanhalli District, which falls under the Kesarkot Bench. The petition is filed at the Principal Seat.",
+          "checklist_items": [
+            3
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        3
+      ],
+      "seconds": 174.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    },
+    {
+      "file_id": "CS-0001",
+      "position": 187,
+      "day": 8,
+      "kind": "clean",
+      "defects": [],
+      "flagged": false,
+      "items_flagged": [],
+      "seconds": 265.0,
+      "evidence_opened": false,
+      "outcome": "clean, passed"
+    },
+    {
+      "file_id": "CS-0003",
+      "position": 201,
+      "day": 9,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "court_fee_mismatch",
+          "label": "Court fee does not match the valuation stated",
+          "where": "Filing sheet: valuation Rs. 8,40,000, court fee paid Rs. 4,800. The fee due at 1% is Rs. 8,400.",
+          "checklist_items": [
+            5
+          ],
+          "caught": true
+        }
+      ],
+      "flagged": true,
+      "items_flagged": [
+        5
+      ],
+      "seconds": 188.0,
+      "evidence_opened": true,
+      "outcome": "caught"
+    }
+  ]
+}

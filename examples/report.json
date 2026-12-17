@@ -1,0 +1,139 @@
+{
+  "tool": "canary",
+  "version": "0.1.0",
+  "label": "Worked example with made-up reviewer outcomes. Not a real audit.",
+  "seed": "navapura-demo-2026",
+  "queue_size": 240,
+  "confidence": 0.95,
+  "target_miss_rate": 0.05,
+  "seeded": {
+    "total": 12,
+    "defective": 8,
+    "clean": 4
+  },
+  "reviewed": {
+    "total": 12,
+    "defective": 8,
+    "clean": 4
+  },
+  "pending": [],
+  "caught": 7,
+  "missed": 1,
+  "missed_but_flagged_for_another_reason": 0,
+  "catch_rate": 0.875,
+  "miss_rate_observed": 0.125,
+  "miss_rate_upper_bound": 0.47067940860114277,
+  "target_met": false,
+  "canaries_needed_for_target": {
+    "0_missed": 59,
+    "1_missed": 93,
+    "2_missed": 124
+  },
+  "clean_controls_wrongly_flagged": 1,
+  "by_defect_type": [
+    {
+      "type": "affidavit_not_attested",
+      "label": "Affidavit not attested",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    },
+    {
+      "type": "court_fee_mismatch",
+      "label": "Court fee does not match the valuation stated",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    },
+    {
+      "type": "limitation_no_condonation",
+      "label": "Filed out of time with no application to condone the delay",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    },
+    {
+      "type": "missing_annexure",
+      "label": "Annexure referred to in the pleading is not filed",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    },
+    {
+      "type": "pagination_or_index",
+      "label": "Pages not numbered consecutively, or index page numbers wrong",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    },
+    {
+      "type": "pleading_annexure_mismatch",
+      "label": "Pleading and annexure disagree on a date or amount",
+      "reviewed": 1,
+      "caught": 0,
+      "missed": 1
+    },
+    {
+      "type": "vakalatnama_or_verification",
+      "label": "Vakalatnama or verification unsigned or undated",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    },
+    {
+      "type": "wrong_bench",
+      "label": "Wrong jurisdiction or bench for the relief",
+      "reviewed": 1,
+      "caught": 1,
+      "missed": 0
+    }
+  ],
+  "evidence_opened": {
+    "recorded": 12,
+    "opened": 9,
+    "share": 0.75
+  },
+  "median_seconds": 245.0,
+  "missed_files": [
+    {
+      "file_id": "CS-0006",
+      "position": 92,
+      "day": 4,
+      "kind": "defective",
+      "defects": [
+        {
+          "type": "pleading_annexure_mismatch",
+          "label": "Pleading and annexure disagree on a date or amount",
+          "where": "Paragraph 2 of the plaint and the prayer give the invoice amount as Rs. 3,75,000. The invoice at Annexure A (page 8) totals Rs. 3,57,000.",
+          "checklist_items": [
+            10
+          ],
+          "caught": false
+        }
+      ],
+      "flagged": false,
+      "items_flagged": [],
+      "seconds": 142.0,
+      "evidence_opened": false,
+      "outcome": "missed"
+    }
+  ],
+  "false_alarm_files": [
+    {
+      "file_id": "CS-0012",
+      "position": 79,
+      "day": 4,
+      "kind": "clean",
+      "defects": [],
+      "flagged": true,
+      "items_flagged": [
+        4
+      ],
+      "seconds": 254.0,
+      "evidence_opened": true,
+      "outcome": "clean, wrongly flagged"
+    }
+  ],
+  "rows_ignored": 0,
+  "sentence": "With 95% confidence, reviewers miss fewer than 47.07% of defects of this kind."
+}

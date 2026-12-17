@@ -1,0 +1,13 @@
+file_id,position,day,position_in_day,kind,defect_types,checklist_items
+CS-0002,1,1,1,defective,missing_annexure,9
+CS-0008,30,2,6,clean,,
+CS-0005,39,2,15,defective,limitation_no_condonation,4
+CS-0007,56,3,8,defective,affidavit_not_attested,8
+CS-0012,79,4,7,clean,,
+CS-0006,92,4,20,defective,pleading_annexure_mismatch,10
+CS-0004,132,6,12,clean,,
+CS-0011,133,6,13,defective,vakalatnama_or_verification,6
+CS-0010,137,6,17,defective,pagination_or_index,1;2
+CS-0009,176,8,8,defective,wrong_bench,3
+CS-0001,187,8,19,clean,,
+CS-0003,201,9,9,defective,court_fee_mismatch,5

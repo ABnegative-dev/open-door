@@ -1,0 +1,15 @@
+Seeding plan: 12 canaries (8 defective, 4 clean controls) in a queue of 240 files over 10 day(s), seed 'navapura-demo-2026'.
+  day   1, file    1 of the day (queue position     1): CS-0002
+  day   2, file    6 of the day (queue position    30): CS-0008
+  day   2, file   15 of the day (queue position    39): CS-0005
+  day   3, file    8 of the day (queue position    56): CS-0007
+  day   4, file    7 of the day (queue position    79): CS-0012
+  day   4, file   20 of the day (queue position    92): CS-0006
+  day   6, file   12 of the day (queue position   132): CS-0004
+  day   6, file   13 of the day (queue position   133): CS-0011
+  day   6, file   17 of the day (queue position   137): CS-0010
+  day   8, file    8 of the day (queue position   176): CS-0009
+  day   8, file   19 of the day (queue position   187): CS-0001
+  day   9, file    9 of the day (queue position   201): CS-0003
+Written to examples/plan.json and examples/plan.csv.
+Keep both files away from reviewers until the audit is over.
