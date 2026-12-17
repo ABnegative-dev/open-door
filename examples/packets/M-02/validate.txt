@@ -6,6 +6,9 @@ Traceability: 9 of 9 assertions can be followed to the page they cite (100%).
 Outside the mandate: 1
   - The packet was filed on 2026-11-09, after the mandate expired (2026-10-31).
 
+Mandate signature: valid
+  - The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.
+
 Nothing found under: can't be traced; points somewhere that doesn't exist; quote not found on that page; internally inconsistent; declared check contradicted.
 
 This is a check of structure only. It does not read the documents for meaning, does not apply the forum's rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide. Every finding is something for a person to look at. None is a ground for turning a filing away automatically.

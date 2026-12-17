@@ -1,12 +1,12 @@
-"""Command line for Open Door: validate, make-packet, summary."""
+"""Command line for Open Door: validate, summary, make-packet, keygen, sign-mandate."""
 
 import argparse
 import json
 import sys
 
-from . import __version__
+from . import __version__, signing
 from .bundle import make_packet
-from .packet import PacketError, is_date, load_packet
+from .packet import PacketError, check, is_date, load_packet
 from .summary import summarise
 from .validate import render, validate
 
@@ -21,7 +21,8 @@ def _day(text):
 
 def cmd_validate(args):
     packet = load_packet(args.packet)
-    result = validate(packet, args.docs, args.as_of)
+    trusted = signing.read_trusted_keys(args.trusted_keys) if args.trusted_keys else None
+    result = validate(packet, args.docs, args.as_of, trusted)
     if args.json:
         json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
         print()
@@ -29,8 +30,25 @@ def cmd_validate(args):
         print(render(packet, result), end="")
 
 
+def cmd_keygen(args):
+    private, public = signing.keygen(args.out)
+    print(f"Wrote {private} (keep it to yourself) and {public} (safe to share).")
+    print("A key shows which key signed a mandate. It does not show who holds the key.")
+
+
+def cmd_sign_mandate(args):
+    packet = signing.sign_mandate(load_packet(args.packet), signing.read_key(args.key))
+    check(packet)
+    with open(args.out, "w", encoding="utf-8") as handle:
+        json.dump(packet, handle, indent=2, ensure_ascii=False)
+        handle.write("\n")
+    print(f"Signed the mandate with key {packet['mandate']['signature']['public_key'][:12]}... "
+          f"and wrote {args.out}.")
+
+
 def cmd_make_packet(args):
-    packet = make_packet(args.bundle, args.assertions, args.out)
+    key = signing.read_key(args.sign_key) if args.sign_key else None
+    packet = make_packet(args.bundle, args.assertions, args.out, key)
     print(
         f"Wrote {args.out}/packet.json ({len(packet['assertions'])} assertions) and "
         f"{len(packet['documents'])} document files in {args.out}/docs."
@@ -55,6 +73,8 @@ def build_parser():
                        help="folder holding the documents, to check hashes and quoted words")
     check.add_argument("--as-of", type=_day, metavar="YYYY-MM-DD",
                        help="also ask whether the mandate is in force on this day")
+    check.add_argument("--trusted-keys", metavar="FILE",
+                       help="public keys this forum accepts for signed mandates, one per line")
     check.add_argument("--json", action="store_true", help="print the result as JSON")
     check.set_defaults(run=cmd_validate)
 
@@ -62,7 +82,18 @@ def build_parser():
     make.add_argument("--bundle", required=True, help="a CheckSlip bundle, e.g. checkslip/sample/CS-0001.md")
     make.add_argument("--assertions", required=True, help="hand-written assertions file (JSON)")
     make.add_argument("--out", required=True, help="folder to write packet.json and docs/ into")
+    make.add_argument("--sign-key", metavar="PRIVATE", help="sign the mandate, if it is not signed")
     make.set_defaults(run=cmd_make_packet)
+
+    keygen = commands.add_parser("keygen", help="make an Ed25519 key pair for signing mandates")
+    keygen.add_argument("--out", required=True, help="folder to write the two key files into")
+    keygen.set_defaults(run=cmd_keygen)
+
+    sign = commands.add_parser("sign-mandate", help="sign the mandate in a packet")
+    sign.add_argument("packet")
+    sign.add_argument("--key", required=True, help="private key file written by keygen")
+    sign.add_argument("--out", required=True, help="where to write the signed packet")
+    sign.set_defaults(run=cmd_sign_mandate)
 
     summary = commands.add_parser("summary", help="describe a packet in one paragraph")
     summary.add_argument("packet")
@@ -80,7 +111,7 @@ def main(argv=None):
         for problem in error.problems:
             print(f"  - {problem}", file=sys.stderr)
         return MALFORMED
-    except OSError as error:
+    except (OSError, signing.SigningError) as error:
         print(f"opendoor: {error}", file=sys.stderr)
         return MALFORMED
     return 0

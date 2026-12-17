@@ -105,6 +105,11 @@ def _check_mandate(mandate, problems):
         problems.append("'mandate.expires' is earlier than 'mandate.issued'")
     if not _text(mandate.get("revocation")):
         problems.append("'mandate.revocation' is missing (say how to check the mandate is still in force)")
+    if "signature" in mandate:
+        signature = mandate["signature"]
+        if not (isinstance(signature, dict) and all(
+                _text(signature.get(field)) for field in ("alg", "public_key", "value"))):
+            problems.append("'mandate.signature' needs 'alg', 'public_key' and 'value'")
     answerable = mandate.get("answerable")
     if not isinstance(answerable, dict) or answerable.get("who") not in ANSWERABLE:
         problems.append("'mandate.answerable.who' must be one of: " + ", ".join(ANSWERABLE))

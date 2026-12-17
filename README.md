@@ -25,6 +25,9 @@ declares that it checked its own quotes. The claim arrives as a packet
     Declared check contradicted: 1
       - The packet declares that the check 'quotes_on_cited_pages' was run by agent with the result 'pass'. Run again here, the result is 'fail' (1 finding above).
 
+    Mandate signature: valid
+      - The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.
+
 It has not decided who is owed what. It has told a registry officer which page
 to open, that the agent claimed more than it was authorised to, and that the
 agent's own account of its checking does not hold. None of this turns the

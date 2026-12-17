@@ -11,11 +11,12 @@ import tempfile
 import unittest
 
 from canary.plan import load_answer_key
+from opendoor import signing
 from opendoor.cli import MALFORMED, main
 from opendoor.packet import PacketError, check, load_packet, problems_in
 from opendoor.summary import summarise
 from opendoor.validate import (
-    CANT_TRACE, CONTRADICTED, INCONSISTENT, MANDATE, NOWHERE, QUOTE, render, validate,
+    CANT_TRACE, CONTRADICTED, INCONSISTENT, MANDATE, NOWHERE, QUOTE, SIGNATURE, render, validate,
 )
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -24,13 +25,17 @@ PACKETS = os.path.join(ROOT, "examples", "packets")
 BUNDLES = [f"CS-{n:04d}" for n in range(1, 13)]
 
 # What `validate --docs` reports for each example. The same table is in examples/packets/README.md.
-MANDATE_EXAMPLES = ["M-01", "M-02", "M-03"]
+MANDATE_EXAMPLES = ["M-01", "M-02", "M-03", "M-04"]
+# Examples whose mandate is signed. Their committed output needs the optional `cryptography` library.
+SIGNED_EXAMPLES = ["CS-0004", "CS-0005", "CS-0011"] + MANDATE_EXAMPLES
+EXAMPLE_KEY = os.path.join(ROOT, "examples", "keys", "example-mandate-key.private")
 EXAMPLES = BUNDLES + MANDATE_EXAMPLES
 EXPECTED = {example: {} for example in EXAMPLES}
 EXPECTED["CS-0002"] = {NOWHERE: 1}
 EXPECTED["CS-0006"] = {QUOTE: 1}
 EXPECTED["M-02"] = {MANDATE: 1}
 EXPECTED["M-03"] = {QUOTE: 1, MANDATE: 1, CONTRADICTED: 1}
+EXPECTED["M-04"] = {SIGNATURE: 1}
 EXPECTED_SCORE = {example: None for example in EXAMPLES}
 EXPECTED_SCORE.update({"CS-0002": (7, 8), "CS-0006": (8, 9), "M-03": (8, 9)})
 
@@ -450,18 +455,24 @@ class ExamplePackets(unittest.TestCase):
     def folder(self, bundle):
         return os.path.join(PACKETS, bundle)
 
+    def examples(self):
+        """Every example, or only the unsigned ones when signatures cannot be checked here."""
+        if signing.available():
+            return EXAMPLES
+        return [e for e in EXAMPLES if e not in SIGNED_EXAMPLES]
+
     def source(self, example):
         with open(os.path.join(self.folder(example), "assertions.json"), encoding="utf-8") as handle:
             return json.load(handle)["bundle"]
 
     def test_make_packet_reproduces_every_example(self):
         with tempfile.TemporaryDirectory() as out:
-            for bundle in EXAMPLES:
+            for bundle in self.examples():
                 target = os.path.join(out, bundle)
                 code, _, err = run_cli(
                     "make-packet", "--bundle", os.path.join(SAMPLE, self.source(bundle) + ".md"),
                     "--assertions", os.path.join(self.folder(bundle), "assertions.json"),
-                    "--out", target,
+                    "--out", target, "--sign-key", EXAMPLE_KEY,
                 )
                 self.assertEqual(code, 0, err)
                 names = sorted(os.listdir(os.path.join(target, "docs")))
@@ -473,7 +484,7 @@ class ExamplePackets(unittest.TestCase):
                 self.assertEqual((different, errors), ([], []), bundle)
 
     def test_each_example_validates_with_the_findings_in_the_readme_table(self):
-        for bundle in EXAMPLES:
+        for bundle in self.examples():
             packet = load_packet(os.path.join(self.folder(bundle), "packet.json"))
             result = validate(packet, os.path.join(self.folder(bundle), "docs"))
             found = {kind: count for kind, count in result["counts"].items() if count}
@@ -489,7 +500,8 @@ class ExamplePackets(unittest.TestCase):
             rows = dict(re.findall(r"^\| ((?:CS-\d{4})|(?:M-\d\d)) \|[^|]*\| ([^|]*) \|", handle.read(), flags=re.M))
         self.assertEqual(sorted(rows), sorted(EXAMPLES))
         wording = {NOWHERE: "points somewhere that doesn't exist", QUOTE: "quote not found on that page",
-                   MANDATE: "outside the mandate", CONTRADICTED: "declared check contradicted"}
+                   MANDATE: "outside the mandate", CONTRADICTED: "declared check contradicted",
+                   SIGNATURE: "mandate signature"}
         for bundle in EXAMPLES:
             if EXPECTED[bundle]:
                 for kind in EXPECTED[bundle]:
@@ -498,7 +510,7 @@ class ExamplePackets(unittest.TestCase):
                 self.assertTrue(rows[bundle].strip().lower().startswith("nothing"), bundle)
 
     def test_committed_output_is_real_output(self):
-        for bundle in EXAMPLES:
+        for bundle in self.examples():
             folder = self.folder(bundle)
             packet = os.path.join(folder, "packet.json")
             for name, argv in (
@@ -527,7 +539,10 @@ class ExamplePackets(unittest.TestCase):
                 self.assertEqual(packet["mandate"]["principal"], packet["filer"]["id"], example)
         agents = [e for e in EXAMPLES if "mandate" in load_packet(
             os.path.join(self.folder(e), "packet.json"))]
-        self.assertEqual(agents, ["CS-0004", "CS-0005", "CS-0011"] + MANDATE_EXAMPLES)
+        self.assertEqual(agents, SIGNED_EXAMPLES)
+        for example in SIGNED_EXAMPLES:
+            packet = load_packet(os.path.join(self.folder(example), "packet.json"))
+            self.assertEqual(packet["mandate"]["signature"]["alg"], "Ed25519", example)
 
     def test_worked_example_in_the_top_readme_is_real_output(self):
         with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as handle:

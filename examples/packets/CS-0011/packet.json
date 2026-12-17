@@ -41,6 +41,12 @@
     "answerable": {
       "who": "principal",
       "statement": "I gave these instructions and I answer for what is filed under them."
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "public_key": "YfoBfjucI02GaYgUEjH/E/BMR6Z1/0cP8SLJihTnkGU=",
+      "value": "9zl+ctFB69PuaUE1fSN6hSpEo6IkWSD+h3c6OBBFd35l5NOyiebFmofZPfu6VNodgTBvL2SCpOLhDTzF4auXAw==",
+      "signed": "mandate-without-signature, canonical JSON"
     }
   },
   "forum": {

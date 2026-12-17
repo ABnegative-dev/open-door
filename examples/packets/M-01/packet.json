@@ -46,6 +46,12 @@
     "answerable": {
       "who": "operator",
       "statement": "The operator answers for errors its agent makes in preparing the packet."
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "public_key": "YfoBfjucI02GaYgUEjH/E/BMR6Z1/0cP8SLJihTnkGU=",
+      "value": "qybhRBtVQqcI5dwpROFKYZhUf3ELtbizpZwSB2wqPTKX5ARg5RX4hTlmR8X0n33R2wkDz7NpZVXXhqkHfCxqAg==",
+      "signed": "mandate-without-signature, canonical JSON"
     }
   },
   "forum": {

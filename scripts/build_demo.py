@@ -15,11 +15,11 @@ sys.path.insert(0, ROOT)
 
 from opendoor.packet import PREPARED_BY, load_packet  # noqa: E402
 from opendoor.summary import mandate_sentences  # noqa: E402
-from opendoor.validate import DISCLAIMER, HEADINGS, validate  # noqa: E402
+from opendoor.validate import DISCLAIMER, HEADINGS, SIGNATURE, validate  # noqa: E402
 
 PACKETS = os.path.join(ROOT, "examples", "packets")
 OUT = os.path.join(ROOT, "docs", "index.html")
-ORDER = ["M-03", "M-02", "M-01"] + [f"CS-{n:04d}" for n in range(1, 13)]
+ORDER = ["M-03", "M-04", "M-02", "M-01"] + [f"CS-{n:04d}" for n in range(1, 13)]
 
 CSS = """
 :root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1d1b; --soft: #5c5b57; --line: #d9d6cd;
@@ -87,7 +87,12 @@ def example(name):
     )
     for kind, heading in HEADINGS:
         for finding in (f for f in result["findings"] if f["kind"] == kind):
+            if kind == SIGNATURE:
+                heading = "Mandate signature: " + result["mandate_signature"]["status"]
             out.append(f'<div class="found"><strong>{esc(heading)}</strong>{esc(finding["message"])}</div>')
+    signature = result["mandate_signature"]
+    if signature and not result["counts"][SIGNATURE]:
+        out.append(f"<p>Mandate signature: {esc(signature['status'])}. {esc(signature['message'])}</p>")
     if not count:
         out.append('<p class="clear">Nothing found. That means the packet is easy to check, '
                    "not that anyone has checked the claim.</p>")

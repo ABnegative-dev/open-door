@@ -19,7 +19,7 @@ import json
 import os
 import re
 
-from . import PACKET_VERSION
+from . import PACKET_VERSION, signing
 from .packet import PacketError, check
 
 _FIXED = ("Filing sheet", "Index", "Annexures and other papers as filed")
@@ -106,8 +106,11 @@ def document_text(bundle_id, document):
     return "".join(page.rstrip() + "\n\f" for page in pages)
 
 
-def make_packet(bundle_path, assertions_path, out_dir):
-    """Write out_dir/packet.json and out_dir/docs/*.txt. Returns the packet."""
+def make_packet(bundle_path, assertions_path, out_dir, sign_key=None):
+    """Write out_dir/packet.json and out_dir/docs/*.txt. Returns the packet.
+
+    With `sign_key` (a base64 private key) a mandate that is not yet signed is signed.
+    """
     bundle = read_bundle(bundle_path)
     with open(assertions_path, encoding="utf-8") as handle:
         written = json.load(handle)
@@ -147,6 +150,8 @@ def make_packet(bundle_path, assertions_path, out_dir):
         if field in written:
             packet[field] = written[field]
     check(packet)
+    if sign_key and "mandate" in packet and "signature" not in packet["mandate"]:
+        signing.sign_mandate(packet, sign_key)
     with open(os.path.join(out_dir, "packet.json"), "w", encoding="utf-8") as handle:
         json.dump(packet, handle, indent=2, ensure_ascii=False)
         handle.write("\n")

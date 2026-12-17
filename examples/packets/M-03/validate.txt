@@ -12,6 +12,9 @@ Outside the mandate: 1
 Declared check contradicted: 1
   - The packet declares that the check 'quotes_on_cited_pages' was run by agent with the result 'pass'. Run again here, the result is 'fail' (1 finding above).
 
+Mandate signature: valid
+  - The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.
+
 Nothing found under: can't be traced; points somewhere that doesn't exist; internally inconsistent.
 
 Checks the filer's side says it ran (declarations, not findings):

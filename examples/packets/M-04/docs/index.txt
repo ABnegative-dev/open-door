@@ -1,0 +1,12 @@
+SYNTHETIC. NOT A REAL FILING. CheckSlip sample bundle CS-0008: Index (bundle pages as numbered: unnumbered).
+
+Sl. | Document | Pages
+1 | List of dates | 1
+2 | Plaint with verification | 2–7
+3 | Affidavit | 8
+4 | Annexure A: Work Order No. KUDA/WO/2025/331 dated 04.02.2025 | 9–10
+5 | Annexure B: Six delivery challans, 10.03.2025 to 18.04.2025 | 11–16
+6 | Annexure C: Invoice No. BGW/114 dated 20.04.2025 | 17
+7 | Annexure D: Demand notice dated 09.09.2026 with acknowledgment | 18–19
+8 | Vakalatnama | 20
+

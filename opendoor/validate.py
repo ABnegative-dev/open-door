@@ -11,7 +11,9 @@ Four kinds of finding, and nothing else:
 * outside the mandate: an agent-filed packet with no mandate, or one that
   steps outside the mandate it carries (principal, dates, forum, ceiling);
 * declared check contradicted: the packet says a check was run and passed (or
-  failed), and the same check run here gives the other answer.
+  failed), and the same check run here gives the other answer;
+* mandate signature: the mandate was changed after it was signed, or was
+  signed by a key the forum has not been told about.
 
 None of this says whether an assertion is true, and none of it is a ground for
 turning a filing away automatically. Findings are for a person to look at.
@@ -21,6 +23,7 @@ import hashlib
 import os
 
 from . import __version__
+from . import signing
 from .packet import AGENT_MODE
 
 CANT_TRACE = "cant_be_traced"
@@ -29,6 +32,7 @@ QUOTE = "quote_not_found"
 INCONSISTENT = "inconsistent"
 MANDATE = "outside_mandate"
 CONTRADICTED = "declared_check_contradicted"
+SIGNATURE = "mandate_signature"
 HEADINGS = [
     (CANT_TRACE, "Can't be traced"),
     (NOWHERE, "Points somewhere that doesn't exist"),
@@ -36,6 +40,7 @@ HEADINGS = [
     (INCONSISTENT, "Internally inconsistent"),
     (MANDATE, "Outside the mandate"),
     (CONTRADICTED, "Declared check contradicted"),
+    (SIGNATURE, "Mandate signature"),
 ]
 # Checks a preparer may declare that can be run again here, and the findings that fail them.
 RERUNNABLE = {
@@ -167,11 +172,12 @@ def _rerun_declared(packet, findings, papers_supplied, quotes_skipped, add):
     return outcomes
 
 
-def validate(packet, docs_dir=None, as_of=None):
+def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
     """Return the findings and the traceability score for a well-formed packet.
 
     `as_of` (YYYY-MM-DD) asks whether the mandate is in force on that day, in
-    addition to the day the packet says it was filed.
+    addition to the day the packet says it was filed. `trusted_keys` is a set
+    of base64 public keys the forum accepts for signing mandates.
     """
     documents = {d["id"]: d for d in packet["documents"]}
     papers = _look_at_papers(packet["documents"], docs_dir) if docs_dir else {}
@@ -268,6 +274,12 @@ def validate(packet, docs_dir=None, as_of=None):
 
     _check_mandate(packet, as_of, add, not_checked)
     declared = _rerun_declared(packet, list(findings), bool(docs_dir), not_checked["quotes"], add)
+    signature = None
+    if "mandate" in packet:
+        status, sentence = signing.check_signature(packet["mandate"], trusted_keys)
+        signature = {"status": status, "message": sentence}
+        if status in (signing.NO_MATCH, signing.UNLISTED):
+            add(SIGNATURE, sentence)
 
     total = len(packet["assertions"])
     traceable = total - len(untraceable)
@@ -283,6 +295,7 @@ def validate(packet, docs_dir=None, as_of=None):
         "untraceable": untraceable,
         "findings": findings,
         "counts": {kind: sum(1 for f in findings if f["kind"] == kind) for kind, _ in HEADINGS},
+        "mandate_signature": signature,
         "declared_checks": declared,
         "not_checked": not_checked,
     }
@@ -307,6 +320,8 @@ def render(packet, result):
     lines.append("")
     clear = []
     for kind, heading in HEADINGS:
+        if kind == SIGNATURE:
+            continue
         found = [f for f in result["findings"] if f["kind"] == kind]
         if not found:
             clear.append(heading.lower())
@@ -314,6 +329,11 @@ def render(packet, result):
         lines.append(f"{heading}: {len(found)}")
         lines += [f"  - {f['message']}" for f in found]
         lines.append("")
+    if result["mandate_signature"]:
+        status = result["mandate_signature"]["status"]
+        words = ("signed by a key this forum has not been told about"
+                 if status == signing.UNLISTED else status)
+        lines += [f"Mandate signature: {words}", f"  - {result['mandate_signature']['message']}", ""]
     if clear:
         lines += ["Nothing found under: " + "; ".join(clear) + ".", ""]
     skipped = []

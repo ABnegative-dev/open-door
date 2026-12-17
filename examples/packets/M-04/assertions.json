@@ -1,0 +1,298 @@
+{
+  "bundle": "CS-0008",
+  "about": "Hand-written. A copy of M-01. The mandate was signed with a ceiling of 1,260,000, and the ceiling was then raised to 1,500,000 without signing again.",
+  "filed_on": "2026-12-01",
+  "filer": {
+    "id": "filer-m-04",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "agent_on_instruction",
+    "tool": "a filing agent"
+  },
+  "human_review": {
+    "reviewed": true,
+    "statement": "I have read this and it is true to the best of my knowledge"
+  },
+  "mandate": {
+    "principal": "filer-m-04",
+    "agent": {
+      "name": "a filing agent",
+      "operator": "an invented agent operator"
+    },
+    "scope": {
+      "forums": [
+        "hc-navapura/kesarkot-bench"
+      ],
+      "respondent": "Kesarkot Urban Development Authority",
+      "matter": "Recover the price of granite slabs supplied under Work Order No. KUDA/WO/2025/331, Rs. 12,60,000, with interest and costs.",
+      "ceiling": {
+        "amount": 1500000,
+        "currency": "INR",
+        "of": "invoice_amount"
+      }
+    },
+    "may_settle": {
+      "allowed": true,
+      "floor": {
+        "amount": 1000000,
+        "currency": "INR"
+      },
+      "may_release_other_claims": false
+    },
+    "issued": "2026-11-01",
+    "expires": "2027-04-30",
+    "revocation": "Ask the principal. This sample has no register of revoked mandates.",
+    "answerable": {
+      "who": "operator",
+      "statement": "The operator answers for errors its agent makes in preparing the packet."
+    },
+    "signature": {
+      "alg": "Ed25519",
+      "public_key": "YfoBfjucI02GaYgUEjH/E/BMR6Z1/0cP8SLJihTnkGU=",
+      "value": "JODnv/8tUZckuefmlfTXpKZZhC+UQgdlXH7oriIjo45G4rnhBooBUXxdf6Vf/rM2Kj6zXQbUs0sN+f5HLTMJBg==",
+      "signed": "mandate-without-signature, canonical JSON"
+    }
+  },
+  "forum": {
+    "id": "hc-navapura/kesarkot-bench",
+    "case_type": "commercial_original_suit",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "A decree against the defendant for Rs. 12,60,000.",
+    "Interest at 12% a year from 20.05.2025 until payment.",
+    "Costs."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "By Work Order No. KUDA/WO/2025/331 dated 04.02.2025 the defendant ordered 900 square metres of granite slabs at Rs. 1,400 a square metre.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "900 square metres of granite slabs at Rs. 1,400 a square metre"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "fact",
+      "statement": "The plaintiff delivered the full quantity in six loads between 10.03.2025 and 18.04.2025, and the defendant's site engineer signed each delivery challan.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            6
+          ],
+          "quote": "each signed by the site engineer"
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "amount",
+      "statement": "On 20.04.2025 the plaintiff raised Invoice No. BGW/114 for Rs. 12,60,000.",
+      "value": {
+        "name": "invoice_amount",
+        "amount": 1260000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-c",
+          "page": 1,
+          "quote": "Rs. 12,60,000"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "fact",
+      "statement": "The defendant has used the slabs and has not paid any part of the price.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 4
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "fact",
+      "statement": "On 09.09.2026 the plaintiff sent a demand notice, which the defendant received on 12.09.2026.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        },
+        {
+          "document_id": "annexure-d",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "acknowledgment dated 12.09.2026"
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "procedural",
+      "statement": "The cause of action arose at Kesarkot on 20.05.2025 and the suit is within time.",
+      "value": {
+        "name": "price_due_date",
+        "date": "2025-05-20"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "The suit is valued at Rs. 12,60,000 and court fee is paid on that value.",
+      "value": {
+        "name": "invoice_amount",
+        "amount": 1260000,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 5,
+          "paragraph": 7
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Valuation: Rs. 12,60,000"
+        }
+      ]
+    },
+    {
+      "id": "a8",
+      "type": "procedural",
+      "statement": "The matter was filed on 01.12.2026.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-12-01"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 01.12.2026"
+        }
+      ]
+    },
+    {
+      "id": "a9",
+      "type": "amount",
+      "statement": "Court fee of Rs. 12,600 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 12600,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 12,600"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "checks_declared": [
+    {
+      "check": "pointers_resolve",
+      "result": "pass",
+      "by": "agent"
+    },
+    {
+      "check": "quotes_on_cited_pages",
+      "result": "pass",
+      "by": "agent"
+    },
+    {
+      "check": "named_values_consistent",
+      "result": "pass",
+      "by": "agent"
+    },
+    {
+      "check": "limitation_computed",
+      "result": "pass",
+      "by": "agent"
+    }
+  ]
+}

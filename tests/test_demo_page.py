@@ -5,6 +5,8 @@ import os
 import re
 import unittest
 
+from opendoor import signing
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -16,6 +18,7 @@ def load_builder():
     return module
 
 
+@unittest.skipUnless(signing.available(), "the page shows signature results; needs cryptography")
 class DemoPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -29,8 +32,9 @@ class DemoPage(unittest.TestCase):
         self.assertIsNone(re.search(r"https?://|<script|<link|@import|url\(|<img|<iframe", self.page))
 
     def test_page_is_labelled_synthetic_and_shows_every_example(self):
-        self.assertEqual(self.page.count("<details"), 15)
-        self.assertEqual(self.page.count('<span class="tag">SYNTHETIC</span>'), 16)
+        self.assertEqual(self.page.count("<details"), 16)
+        self.assertEqual(self.page.count('<span class="tag">SYNTHETIC</span>'), 17)
+        self.assertIn("Mandate signature: does not match", self.page)
         self.assertIn("The mandate allows no more than 357,000 INR.", self.page)
         self.assertIn("prefers-color-scheme: dark", self.page)
         self.assertIn('name="viewport"', self.page)
