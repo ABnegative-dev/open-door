@@ -9,6 +9,7 @@ and the K lowest scores are the canary positions.
 import csv
 import hashlib
 import json
+import os
 
 from . import __version__
 
@@ -126,12 +127,33 @@ def make_plan(queue_size, canaries, seed, days=1, bundles=None):
     }
 
 
+def attach_packets(plan, directory):
+    """Record, for each canary, the claim packet that stands in for the paper bundle.
+
+    A canary packet lives at <directory>/<file_id>/packet.json. Every canary in
+    the plan must have one, so that the audit does not mix forms by accident.
+    """
+    missing = [
+        slot["file_id"] for slot in plan["slots"]
+        if not os.path.isfile(os.path.join(directory, slot["file_id"], "packet.json"))
+    ]
+    if missing:
+        raise PlanError(f"no packet.json under {directory} for: " + ", ".join(missing))
+    plan["packets"] = directory
+    for slot in plan["slots"]:
+        slot["packet"] = f"{slot['file_id']}/packet.json"
+    return plan
+
+
 def write_plan(plan, json_path, csv_path):
     with open(json_path, "w", encoding="utf-8") as handle:
         json.dump(plan, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
     with open(csv_path, "w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=PLAN_CSV_COLUMNS, lineterminator="\n")
+        columns = PLAN_CSV_COLUMNS + (["packet"] if "packets" in plan else [])
+        writer = csv.DictWriter(
+            handle, fieldnames=columns, lineterminator="\n", extrasaction="ignore"
+        )
         writer.writeheader()
         for slot in plan["slots"]:
             items = sorted({i for d in slot["defects"] for i in d["checklist_items"]})
@@ -143,6 +165,7 @@ def write_plan(plan, json_path, csv_path):
                 "kind": slot["kind"],
                 "defect_types": ";".join(d["type"] for d in slot["defects"]),
                 "checklist_items": ";".join(str(i) for i in items),
+                "packet": slot.get("packet", ""),
             })
 
 

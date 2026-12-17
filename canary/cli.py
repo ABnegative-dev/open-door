@@ -6,7 +6,7 @@ import os
 import sys
 
 from . import __version__
-from .plan import PlanError, load_answer_key, load_plan, make_plan, write_plan
+from .plan import PlanError, attach_packets, load_answer_key, load_plan, make_plan, write_plan
 from .record import ResultsError, match, outcomes_in_queue_order, read_results
 from .report import build_report, render_markdown
 from .stats import HOLDING, SLIPPED, canaries_needed, sprt
@@ -29,6 +29,8 @@ def _matched(args):
 def cmd_plan(args):
     bundles = load_answer_key(args.answer_key) if args.answer_key else None
     plan = make_plan(args.queue_size, args.canaries, args.seed, args.days, bundles)
+    if args.packets:
+        attach_packets(plan, args.packets)
     csv_path = _swap_extension(args.out, ".csv")
     write_plan(plan, args.out, csv_path)
     defective = sum(1 for s in plan["slots"] if s["kind"] == "defective")
@@ -41,6 +43,7 @@ def cmd_plan(args):
         print(
             f"  day {slot['day']:>3}, file {slot['position_in_day']:>4} of the day "
             f"(queue position {slot['position']:>5}): {slot['file_id']}"
+            + (f" (packet {slot['packet']})" if "packet" in slot else "")
         )
     print(f"Written to {args.out} and {csv_path}.")
     print("Keep both files away from reviewers until the audit is over.")
@@ -139,6 +142,8 @@ def build_parser():
     plan.add_argument("--seed", required=True, help="any text; the same seed gives the same plan")
     plan.add_argument("--days", type=int, default=1, help="working days the queue is spread over")
     plan.add_argument("--answer-key", help="answer key listing the canary bundles and their defects")
+    plan.add_argument("--packets", metavar="DIR",
+                      help="also record a claim packet for each canary: DIR/<canary id>/packet.json")
     plan.add_argument("--out", default="plan.json", help="plan file (a .csv copy is written beside it)")
     plan.set_defaults(run=cmd_plan)
 
