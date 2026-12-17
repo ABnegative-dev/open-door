@@ -2,8 +2,9 @@
 
 *A working draft, December 2026. Expect it to change. Comments are the point.*
 
-*New in 0.2: the mandate, declared checks, `filed_on`. A 0.1 packet is still
-read.*
+*New in 0.2: the mandate and its optional signature, declared checks,
+`filed_on`. A 0.1 packet is still read. The shape of a packet is also given as
+a JSON Schema in [`schema/claim-packet-0.2.schema.json`](schema/claim-packet-0.2.schema.json).*
 
 ## What a packet is
 
@@ -165,6 +166,36 @@ It is outside the mandate, so the agent cannot accept it. It goes back to her.
 The institution, the merchant and the agent can all read the same line and
 reach the same answer.
 
+### Signing a mandate (optional)
+
+A mandate may carry a signature:
+
+```json
+"signature": { "alg": "Ed25519", "public_key": "base64", "value": "base64",
+               "signed": "mandate-without-signature, canonical JSON" }
+```
+
+The bytes signed are the mandate without its `signature`, written as UTF-8
+JSON with keys sorted and no spaces between tokens. `python -m opendoor keygen`
+makes a key pair and `sign-mandate` applies it. Keys are text files holding
+the raw key in base64. Signing and checking need the `cryptography` library;
+nothing else in the package does.
+
+`validate` reports one of: **valid**; **does not match** (the mandate was
+changed after it was signed); **unsigned**; **not checked** (the library is
+missing). A forum may give `validate` a list of the public keys it accepts
+(`--trusted-keys`); a good signature by any other key is reported as "signed
+by a key this forum has not been told about".
+
+A signature shows two things: the mandate has not been altered since it was
+signed, and which key signed it. It does not show who holds the key. Binding
+a key to a person, for example through a national e-signature service, is
+not done. It is work for the coming year.
+
+The canonical form above is a stopgap. A later draft should adopt the JSON
+Canonicalization Scheme (RFC 8785) and a standard credential envelope such as
+W3C Verifiable Credentials. This draft does not claim to conform to either.
+
 ## Declared checks
 
 `checks_declared` lists checks the preparer says it ran before filing:
@@ -188,6 +219,7 @@ knowledge of law and no judgement.
 | Internally inconsistent | One named amount or date is given two different values. |
 | Outside the mandate | An agent-filed packet carries no mandate; or the principal is not the filer; or the packet was filed before `issued` or after `expires` (also tested for any day given with `--as-of`); or the forum is not in `scope.forums`; or a named amount is above the ceiling. |
 | Declared check contradicted | The packet declares a check passed (or failed), and the same check run here gives the other answer. |
+| Mandate signature | The mandate was changed after it was signed, or was signed by a key the forum has not been told about. An unsigned mandate is reported as unsigned and is not a finding. |
 
 The **traceability score** is the share of assertions whose every pointer
 resolves. It measures how easy the packet is to check. It is not a measure of
@@ -210,6 +242,10 @@ supported, and, when an agent filed, what the agent was authorised to do and
 who answers for it. It is meant to travel within whatever envelope a forum
 already uses. It replaces none of them.
 
+Protocols for payments made by agents have begun to use signed mandates to
+record what an agent may spend. A claim packet applies the same idea to a
+claim brought before a court or a regulator.
+
 ## What this draft does not do
 
 - It does not say whether any assertion is true, or whether the cited page
@@ -221,7 +257,8 @@ already uses. It replaces none of them.
   packet being filed.
 - It does not establish that a mandate is genuine, that the principal
   understood it, or that it has not been revoked. It compares the packet with
-  the mandate the packet carries.
+  the mandate the packet carries. A valid signature shows which key signed,
+  not whose key it is.
 - It does not make anyone liable. `answerable` records who says they answer
   for errors. What follows from that is for the law of the place.
 - It does not detect whether AI was used. It records what the filer says.
@@ -241,8 +278,8 @@ already uses. It replaces none of them.
   with poor text recognition?
 - **Agents.** When an agent files on instruction, what should `human_review`
   have to say, and what follows if it says nothing?
-- **Mandates.** How is a mandate signed or witnessed, where is revocation
-  recorded, and how does a person without a device give or withdraw one?
+- **Mandates.** How is a key tied to a person, where is revocation recorded,
+  and how does a person without a device give or withdraw a mandate?
 - **Scope.** One sentence describes the matter. Is that enough for an
   institution to tell whether a later step is inside it?
 - **Paper.** Should a later draft carry the running page numbers of a paper

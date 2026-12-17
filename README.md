@@ -56,7 +56,10 @@ measuring whether the checking still works. It has three parts.
 | **Observatory** | A public record of how many machine-made claims institutions receive and what becomes of them. | Planned; nothing built |
 
 Everything here is for the institution to run itself. It works with any
-vendor's AI system, or with none. It needs Python 3 and nothing else.
+vendor's AI system, or with none. It needs Python 3 and nothing else. Two
+extras are optional and the rest works without them: checking signatures on
+mandates needs the `cryptography` library, and the experimental MCP server
+needs the `mcp` library.
 
 ## Quick start
 
@@ -108,6 +111,23 @@ what amount, whether the agent may settle and whether it may release any
 other claim, from when to when, how to check it has not been revoked, and who
 answers if the packet is wrong.
 
+A mandate may be signed (Ed25519). `validate` then reports the signature as
+valid, as not matching (the mandate was changed after it was signed), as
+unsigned, or as not checked when the `cryptography` library is missing. A
+signature shows that the mandate was not altered after signing and which key
+signed it. It does not show who holds the key. Tying a key to a person, for
+example through a national e-signature service, is not done; it is on the
+roadmap.
+
+```
+python -m opendoor keygen --out my-keys
+python -m opendoor sign-mandate packet.json --key my-keys/mandate-key.private --out packet.json
+python -m opendoor validate packet.json --trusted-keys my-keys/mandate-key.public
+```
+
+The example mandates are signed with the key in `examples/keys/`, whose
+private half is published on purpose and protects nothing.
+
 It also gives a traceability score: the share of assertions that can be
 followed to the page they cite. On the sample packet `CS-0006` it prints:
 
@@ -128,12 +148,18 @@ or for having a poor one.
 
 | Command | What it does |
 |---|---|
-| `validate packet.json [--docs DIR] [--as-of YYYY-MM-DD] [--json]` | The structural checks above. With `--docs` it also compares file hashes and looks for quoted words. With `--as-of` it also asks whether the mandate is in force on that day. |
+| `validate packet.json [--docs DIR] [--as-of YYYY-MM-DD] [--trusted-keys FILE] [--json]` | The structural checks above. With `--docs` it also compares file hashes and looks for quoted words. With `--as-of` it also asks whether the mandate is in force on that day. With `--trusted-keys` it says when a mandate was signed by a key the forum has not been told about. |
+| `keygen --out DIR` | Makes an Ed25519 key pair for signing mandates: two text files, each the raw key in base64. Needs `cryptography`. |
+| `sign-mandate packet.json --key PRIVATE --out FILE` | Signs the mandate in a packet. Needs `cryptography`. |
 | `summary packet.json` | One paragraph describing the packet for a registry officer. It repeats what the packet says and checks nothing. |
-| `make-packet --bundle B --assertions A --out DIR` | Builds a packet for a CheckSlip sample bundle from a hand-written assertions file. |
+| `make-packet --bundle B --assertions A --out DIR [--sign-key PRIVATE]` | Builds a packet for a CheckSlip sample bundle from a hand-written assertions file. |
+
+The shape of a packet is also written down as a JSON Schema (2020-12) in
+[`schema/claim-packet-0.2.schema.json`](schema/claim-packet-0.2.schema.json),
+for anyone who would rather check packets with their own tools.
 
 [examples/packets/](examples/packets/README.md) holds the twelve CheckSlip
-sample bundles as packets, and three mandate examples, with a table of what
+sample bundles as packets, and four mandate examples, with a table of what
 `validate` reports for each. On the twelve bundles
 it reports two of the eight planted defects and is silent on the other six:
 a short court fee, a late appeal, the wrong bench, an unattested affidavit,
@@ -150,6 +176,44 @@ professional wrote what is inside.
 
 A claim packet describes the inside, and is meant to travel within whatever
 envelope a forum already uses. It replaces none of them.
+
+Protocols for payments made by agents have begun to use signed mandates to
+record what an agent may spend. A claim packet applies the same idea to a
+claim brought before a court or a regulator.
+
+### Using it from an agent (experimental)
+
+The same checks are offered as tools over the Model Context Protocol, so that
+an agent can check its own packet before it files. This needs the `mcp`
+library and is experimental.
+
+```
+python -m opendoor.mcp_server
+```
+
+An MCP client is pointed at it with a configuration like this, where the
+folder is wherever this repository was cloned:
+
+```json
+{
+  "mcpServers": {
+    "opendoor": {
+      "command": "python",
+      "args": ["-m", "opendoor.mcp_server"],
+      "cwd": "/path/to/this/repository"
+    }
+  }
+}
+```
+
+| Tool | What it does |
+|---|---|
+| `validate_packet` | Takes a packet (and optionally a folder of documents) and returns the same findings as `validate --json`. |
+| `summarise_packet` | Returns the one-paragraph description. |
+| `packet_schema` | Returns the JSON Schema. |
+
+The tools check structure and traceability, as the command line does. They
+never say whether a claim is true.
 
 ## Canary
 
@@ -263,7 +327,8 @@ Three cautions:
   should succeed. Canary never reads or judges what an AI system produced; it
   measures the review around it.
 - **Not proof of authority.** The validator compares a packet with the
-  mandate it carries. It does not know whether the mandate is genuine.
+  mandate it carries. It does not know whether the mandate is genuine. A
+  valid signature shows which key signed a mandate, not who holds that key.
 - **Not a gate.** Nothing here is meant to give an institution a new reason to
   turn a filing away.
 - **Not an AI detector.** A packet records what the filer says about how it
@@ -300,7 +365,8 @@ python -m unittest -v
 The tests check the bound against known values and against a brute-force
 binomial sum, check that plans are reproducible, run both command lines end to
 end, exercise every kind of validator finding, and regenerate every file in
-`examples/` to confirm it is real output.
+`examples/` to confirm it is real output. Tests that need `cryptography`,
+`jsonschema` or `mcp` are skipped when the library is not installed.
 
 ## Roadmap
 
@@ -313,7 +379,10 @@ end, exercise every kind of validator finding, and regenerate every file in
    registry staff and translate it.
 4. **First registry trial.** One registry, one audit, published method and
    results.
-5. **Observatory.** Agree with one institution what it is willing to count
+5. **Keys tied to people.** Work out, with one forum, how a signing key is
+   bound to the person who gave the mandate, for example through a national
+   e-signature service, and how a mandate is revoked.
+6. **Observatory.** Agree with one institution what it is willing to count
    and publish about machine-made claims.
 
 ## Licence
