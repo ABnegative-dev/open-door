@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# output of the quick-start commands when run from the top folder
+/plan.json
+/plan.csv
+/record.json
+/report.md
+/report.json
