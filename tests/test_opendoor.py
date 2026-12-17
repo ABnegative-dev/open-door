@@ -529,6 +529,15 @@ class ExamplePackets(unittest.TestCase):
             os.path.join(self.folder(e), "packet.json"))]
         self.assertEqual(agents, ["CS-0004", "CS-0005", "CS-0011"] + MANDATE_EXAMPLES)
 
+    def test_worked_example_in_the_top_readme_is_real_output(self):
+        with open(os.path.join(ROOT, "README.md"), encoding="utf-8") as handle:
+            readme = handle.read()
+        with open(os.path.join(self.folder("M-03"), "validate.txt"), encoding="utf-8") as handle:
+            output = handle.read()
+        shown = output[output.index("Traceability"):output.index("Nothing found under")].rstrip()
+        indented = "\n".join("    " + line if line else "" for line in shown.splitlines())
+        self.assertIn(indented, readme)
+
     def test_every_example_is_marked_synthetic(self):
         for bundle in EXAMPLES:
             packet = load_packet(os.path.join(self.folder(bundle), "packet.json"))

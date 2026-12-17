@@ -7,6 +7,29 @@ claims start to arrive in volume.
 **Status: early prototype, December 2026.** It runs, it is tested, and it has
 not yet been used by a live court or regulator.
 
+## What it does, in one example
+
+A supplier tells its agent to recover an unpaid invoice of Rs. 3,57,000. The
+agent files a claim for Rs. 3,75,000, cites the invoice for that figure, and
+declares that it checked its own quotes. The claim arrives as a packet
+(`examples/packets/M-03`, synthetic). The validator prints:
+
+    Traceability: 8 of 9 assertions can be followed to the page they cite (89%).
+
+    Quote not found on that page: 1
+      - Assertion a2 cites page 1 of 'annexure-a' (Annexure A) for the words "Rs. 3,75,000". Those words are not there.
+
+    Outside the mandate: 1
+      - The packet claims 375,000 INR as 'invoice_amount' (in a2, a6). The mandate allows no more than 357,000 INR.
+
+    Declared check contradicted: 1
+      - The packet declares that the check 'quotes_on_cited_pages' was run by agent with the result 'pass'. Run again here, the result is 'fail' (1 finding above).
+
+It has not decided who is owed what. It has told a registry officer which page
+to open, that the agent claimed more than it was authorised to, and that the
+agent's own account of its checking does not hold. None of this turns the
+filing away. It is something for a person to look at.
+
 ## The idea
 
 Soon many people will have an AI agent that can write and file a complaint or
@@ -20,7 +43,7 @@ measuring whether the checking still works. It has three parts.
 
 | Part | What it is | Status |
 |---|---|---|
-| **Claim packet** | An open format that says, for each thing a filing asserts, which document and page supports it. See [SPEC.md](SPEC.md). | Working draft, with a validator (`opendoor/`) |
+| **Claim packet** | An open format that says, for each thing a filing asserts, which document and page supports it; and, when an agent filed, what the agent was authorised to do, which checks its side says it ran, and who answers for errors. See [SPEC.md](SPEC.md). | Working draft 0.2, with a validator (`opendoor/`) |
 | **Canary** | Planted test claims with known defects, to measure whether the checker, human or AI, still catches errors. See [MANUAL.md](MANUAL.md). | Working prototype (`canary/`) |
 | **Observatory** | A public record of how many machine-made claims institutions receive and what becomes of them. | Planned; nothing built |
 
@@ -34,8 +57,8 @@ From this folder, with Python 3.8 or later (developed and tested on 3.13).
 Check a claim packet, and describe it for a registry officer:
 
 ```
-python -m opendoor validate examples/packets/CS-0006/packet.json --docs examples/packets/CS-0006/docs
-python -m opendoor summary examples/packets/CS-0006/packet.json
+python -m opendoor validate examples/packets/M-03/packet.json --docs examples/packets/M-03/docs
+python -m opendoor summary examples/packets/M-03/packet.json
 ```
 
 Plan a Canary audit, report on it, and ask how many canaries a claim needs:
@@ -63,10 +86,22 @@ headings:
   manifest, a page beyond its page count, or a file that is missing or is not
   the one the manifest describes;
 - **quote not found on that page**: the quoted words are not on the cited page;
-- **internally inconsistent**: one named amount or date is given two values.
+- **internally inconsistent**: one named amount or date is given two values;
+- **outside the mandate**: a packet filed by an agent carries no mandate, or
+  steps outside the one it carries (wrong principal, filed before it was
+  issued or after it expired, a forum it does not cover, an amount above its
+  ceiling);
+- **declared check contradicted**: the packet says a check was run and
+  passed, and the same check run here fails (or the reverse).
+
+The mandate is a power of attorney for an agent, fillable by hand: who gave
+the authority, to which agent and operator, for which matter and forum, up to
+what amount, whether the agent may settle and whether it may release any
+other claim, from when to when, how to check it has not been revoked, and who
+answers if the packet is wrong.
 
 It also gives a traceability score: the share of assertions that can be
-followed to the page they cite. On the sample packet above it prints:
+followed to the page they cite. On the sample packet `CS-0006` it prints:
 
 > Traceability: 8 of 9 assertions can be followed to the page they cite (89%).
 >
@@ -85,17 +120,28 @@ or for having a poor one.
 
 | Command | What it does |
 |---|---|
-| `validate packet.json [--docs DIR] [--json]` | The structural checks above. With `--docs` it also compares file hashes and looks for quoted words. |
+| `validate packet.json [--docs DIR] [--as-of YYYY-MM-DD] [--json]` | The structural checks above. With `--docs` it also compares file hashes and looks for quoted words. With `--as-of` it also asks whether the mandate is in force on that day. |
 | `summary packet.json` | One paragraph describing the packet for a registry officer. It repeats what the packet says and checks nothing. |
 | `make-packet --bundle B --assertions A --out DIR` | Builds a packet for a CheckSlip sample bundle from a hand-written assertions file. |
 
 [examples/packets/](examples/packets/README.md) holds the twelve CheckSlip
-sample bundles as packets, with a table of what `validate` reports for each.
-It reports two of the eight planted defects and is silent on the other six:
+sample bundles as packets, and three mandate examples, with a table of what
+`validate` reports for each. On the twelve bundles
+it reports two of the eight planted defects and is silent on the other six:
 a short court fee, a late appeal, the wrong bench, an unattested affidavit,
 an unsigned vakalatnama and broken page numbering are not things structure
 can see. Those still need a person, or the institution's own checks. Whether
 that checking still works is what Canary measures.
+
+### How this differs from existing e-filing standards
+
+Court e-filing standards already exist. OASIS LegalXML Electronic Court Filing
+is the best known. They standardise the envelope of a filing: who is filing
+what, in which case, with which documents and fees. They assume that a
+professional wrote what is inside.
+
+A claim packet describes the inside, and is meant to travel within whatever
+envelope a forum already uses. It replaces none of them.
 
 ## Canary
 
@@ -204,10 +250,12 @@ Three cautions:
 
 ## What it is not
 
-- **Not a verifier of AI output, and not a judge of claims.** The validator
-  checks structure and traceability. It never says whether an assertion is
-  true or a claim should succeed. Canary never reads or judges what an AI
-  system produced; it measures the review around it.
+- **Not a judge of claims or of AI output.** The validator checks structure
+  and traceability. It never says whether an assertion is true or a claim
+  should succeed. Canary never reads or judges what an AI system produced; it
+  measures the review around it.
+- **Not proof of authority.** The validator compares a packet with the
+  mandate it carries. It does not know whether the mandate is genuine.
 - **Not a gate.** Nothing here is meant to give an institution a new reason to
   turn a filing away.
 - **Not an AI detector.** A packet records what the filer says about how it
@@ -248,7 +296,7 @@ end, exercise every kind of validator finding, and regenerate every file in
 
 ## Roadmap
 
-1. **Packet draft 0.2.** Take the draft to registry staff, legal aid lawyers
+1. **Packet draft 0.3.** Take the draft to registry staff, legal aid lawyers
    and people who have filed for themselves, and change it.
 2. **Reviewer study.** Find out, with real reviewers and CheckSlip bundles,
    whether canaries can be made indistinguishable and what catch rates look
