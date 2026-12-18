@@ -63,7 +63,9 @@ SPEC.md and the conformance vectors alone.
   and `canary`. The extras are `signing`, `schema` and `agent`. The core still
   needs nothing outside the standard library.
 - `opendoor mcp-server`, the same server as `python -m opendoor.mcp_server`.
-- A test workflow for Python 3.9, 3.11 and 3.13, with and without the extras.
+- A test workflow for Python 3.9, 3.11, 3.13 and 3.15, with and without the
+  extras, and a second job that runs the JavaScript checker and sets the two
+  checkers against each other.
 - SPEC.md section 10, security and privacy considerations, and section 9,
   conformance.
 

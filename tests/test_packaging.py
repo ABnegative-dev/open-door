@@ -74,9 +74,9 @@ class Packaging(unittest.TestCase):
         self.assertEqual((code, out), (1, ""))
         self.assertIn("needs the optional 'mcp' library", err)
 
-    def test_workflow_runs_the_tests_and_the_vectors_on_three_versions(self):
+    def test_workflow_runs_the_tests_and_the_vectors_on_four_versions(self):
         workflow = read(".github", "workflows", "tests.yml")
-        for needed in ('python: ["3.9", "3.11", "3.13"]', "python -m pip install -e .\n",
+        for needed in ('python: ["3.9", "3.11", "3.13", "3.15"]', "python -m pip install -e .\n",
                        'python -m pip install -e ".[signing,schema,agent]"',
                        "python -m unittest", "python -m opendoor.conformance"):
             self.assertIn(needed, workflow)

@@ -10,17 +10,18 @@ permissions:
 jobs:
   tests:
     name: Python ${{ matrix.python }}, ${{ matrix.extras }}
-    runs-on: ubuntu-latest
+    # The newest runner image no longer carries Python 3.9, the oldest version supported here.
+    runs-on: ${{ matrix.python == '3.9' && 'ubuntu-24.04' || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.11", "3.13"]
+        python: ["3.9", "3.11", "3.13", "3.15"]
         # The checker must run on the standard library alone, so every version is tested
         # once with nothing else installed and once with every optional library.
         extras: ["no extras", "all extras"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Install with no extras
@@ -43,11 +44,11 @@ jobs:
     name: JavaScript checker, and the two together
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Unit tests of the JavaScript checker
