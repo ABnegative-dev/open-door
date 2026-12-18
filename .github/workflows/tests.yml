@@ -38,3 +38,26 @@ jobs:
           opendoor --version
           opendoor validate examples/packets/M-03/packet.json --docs examples/packets/M-03/docs
           canary howmany --target-miss-rate 0.05 --confidence 0.95
+
+  second-checker:
+    name: JavaScript checker, and the two together
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Unit tests of the JavaScript checker
+        working-directory: js
+        run: node --test
+      - name: Conformance vectors
+        run: node js/conformance.mjs
+      - name: Install the reference checker, with signing
+        run: python -m pip install -e ".[signing]"
+      - name: Both checkers on every example, and the page that files a claim
+        run: python -m unittest -v tests.test_second_implementation tests.test_site
+      - name: Both checkers on 3,000 damaged packets, word for word
+        run: python scripts/fuzz_checkers.py --cases 3000 --sentences
