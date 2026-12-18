@@ -12,6 +12,7 @@ import re
 
 from . import PACKET_VERSION, READABLE_VERSIONS, canonical
 from .signing import is_public_key
+from .text import has_text as _text
 
 PREPARED_BY = {
     "person": "a person",
@@ -26,9 +27,12 @@ ANSWERABLE = {
     "named_person": "a named person",
 }
 CHECK_RESULTS = ("pass", "fail")
-_SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
-_FILE_NAME = re.compile(r"^[^/\\]+$")
-_DECIMAL = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
+# These are matched against the whole string with fullmatch(). `$` would also accept a
+# line feed at the end, which another language's `$` does not.
+_SHA256 = re.compile(r"[0-9a-fA-F]{64}")
+_FILE_NAME = re.compile(r"[^/\\]+")
+_DECIMAL = re.compile(r"-?(0|[1-9][0-9]*)(\.[0-9]+)?")
+_DATE = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})")
 AMOUNT_RULE = 'a whole number, or a decimal written as text such as "1499.50"'
 
 
@@ -40,20 +44,25 @@ class PacketError(ValueError):
         super().__init__("; ".join(self.problems))
 
 
-def _text(value):
-    return isinstance(value, str) and bool(value.strip())
-
-
 def _whole(value):
     return isinstance(value, int) and not isinstance(value, bool)
 
 
 def is_date(value):
-    """True for a date written YYYY-MM-DD."""
+    """True for a real day written YYYY-MM-DD, in ASCII digits, from year 0001 to 9999.
+
+    Nothing else is a date here: no week dates ("2026-W01-1"), no other
+    separators, no digits from other scripts. Dates written this way compare
+    correctly as text, and that is how they are compared.
+    """
+    written = _DATE.fullmatch(value) if isinstance(value, str) else None
+    if not written:
+        return False
     try:
-        return isinstance(value, str) and len(value) == 10 and bool(datetime.date.fromisoformat(value))
+        datetime.date(*(int(part) for part in written.groups()))
     except ValueError:
         return False
+    return True
 
 
 def is_amount(value):
@@ -63,7 +72,7 @@ def is_amount(value):
     already reported it, once, with the rule about numbers.
     """
     if isinstance(value, str):
-        return bool(_DECIMAL.match(value))
+        return bool(_DECIMAL.fullmatch(value))
     return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
@@ -75,6 +84,14 @@ def amount_of(value):
 def money(amount, currency=""):
     """An amount as it is shown to a reader: 357,000 INR."""
     return f"{amount_of(amount):,} {currency or ''}".strip()
+
+
+def _free_text(holder, fields, where, problems):
+    """An optional field of free text may be empty, but when it is given it must be a string."""
+    if isinstance(holder, dict):
+        for field in fields:
+            if field in holder and not isinstance(holder[field], str):
+                problems.append(f"{where}'{field}', when given, must be text")
 
 
 def _check_mandate(mandate, problems):
@@ -118,8 +135,10 @@ def _check_mandate(mandate, problems):
         elif release and not settle["allowed"]:
             problems.append("'mandate.may_settle' cannot release other claims when settling is not allowed")
         if "floor" in settle and not (
-                isinstance(settle["floor"], dict) and is_amount(settle["floor"].get("amount"))):
+                isinstance(settle["floor"], dict) and is_amount(settle["floor"].get("amount"))
+                and ("currency" not in settle["floor"] or _text(settle["floor"]["currency"]))):
             problems.append(f"'mandate.may_settle.floor' needs an 'amount' ({AMOUNT_RULE})")
+        _free_text(settle, ("note",), "'mandate.may_settle': ", problems)
     dates_ok = True
     for field in ("issued", "expires"):
         if not is_date(mandate.get(field)):
@@ -136,6 +155,7 @@ def _check_mandate(mandate, problems):
         problems.append("'mandate.answerable.who' must be one of: " + ", ".join(ANSWERABLE))
     elif answerable["who"] == "named_person" and not _text(answerable.get("name")):
         problems.append("'mandate.answerable.name' is needed when a named person answers")
+    _free_text(answerable, ("statement",), "'mandate.answerable': ", problems)
 
 
 def _check_signature(signature, where, problems):
@@ -186,6 +206,7 @@ def _check_value(value, where, problems):
         problems.append(f"{where}: 'value.amount' must be {AMOUNT_RULE}")
     if "date" in value and not is_date(value["date"]):
         problems.append(f"{where}: 'value.date' must be a date written YYYY-MM-DD")
+    _free_text(value, ("currency", "text"), f"{where}, 'value': ", problems)
 
 
 def _check_section(packet, name, fields, problems):
@@ -241,14 +262,18 @@ def problems_in(packet):
                     f"declared check {number} needs a 'check' name and a 'result' of "
                     + " or ".join(CHECK_RESULTS)
                 )
+    _free_text(packet, ("note",), "", problems)
     _check_section(packet, "filer", ("id", "jurisdiction"), problems)
-    _check_section(packet, "forum", ("id", "case_type"), problems)
+    forum = _check_section(packet, "forum", ("id", "case_type"), problems)
+    _free_text(forum, ("checklist",), "'forum': ", problems)
     prepared = _check_section(packet, "prepared_by", ("mode",), problems)
     if prepared and _text(prepared.get("mode")) and prepared["mode"] not in PREPARED_BY:
         problems.append("'prepared_by.mode' must be one of: " + ", ".join(PREPARED_BY))
+    _free_text(prepared, ("tool",), "'prepared_by': ", problems)
     review = packet.get("human_review")
     if not isinstance(review, dict) or not isinstance(review.get("reviewed"), bool):
         problems.append("'human_review.reviewed' is missing or is not true/false")
+    _free_text(review, ("statement",), "'human_review': ", problems)
     relief = packet.get("relief_sought")
     if not isinstance(relief, list) or not all(_text(r) for r in relief):
         problems.append("'relief_sought' is missing or is not a list of plain sentences")
@@ -290,10 +315,10 @@ def problems_in(packet):
             if not (_whole(document.get("page_count")) and document["page_count"] >= 1):
                 problems.append(f"{where}: 'page_count' must be a whole number, 1 or more")
             if document.get("sha256") is not None and not (
-                    isinstance(document["sha256"], str) and _SHA256.match(document["sha256"])):
+                    isinstance(document["sha256"], str) and _SHA256.fullmatch(document["sha256"])):
                 problems.append(f"{where}: 'sha256' must be 64 hexadecimal characters")
             if "file" in document and not (
-                    _text(document["file"]) and _FILE_NAME.match(document["file"])
+                    _text(document["file"]) and _FILE_NAME.fullmatch(document["file"])
                     and document["file"] not in (".", "..")):
                 problems.append(f"{where}: 'file' must be a plain file name, with no folder")
 
@@ -310,6 +335,7 @@ def problems_in(packet):
                 problems.append(f"checklist claim {number} has no 'item'")
             if not _text(claim.get("answer")):
                 problems.append(f"{where} has no 'answer'")
+            _free_text(claim, ("note",), f"{where}: ", problems)
             _check_evidence(claim, where, problems)
     return problems
 

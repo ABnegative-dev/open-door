@@ -19,15 +19,29 @@ def _day(text):
     return text
 
 
+def _print_json(result):
+    json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
+    print()
+
+
 def cmd_validate(args):
-    packet = load_packet(args.packet)
+    try:
+        packet = load_packet(args.packet)
+    except PacketError as error:
+        if not args.json:
+            raise
+        # With --json a malformed packet is still answered in JSON, so that a program reading
+        # the output has one thing to parse. The exit status says the same.
+        _print_json({"tool": "opendoor", "version": __version__,
+                     "well_formed": False, "malformed": error.problems})
+        return MALFORMED
     trusted = signing.read_trusted_keys(args.trusted_keys) if args.trusted_keys else None
     result = validate(packet, args.docs, args.as_of, trusted)
     if args.json:
-        json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
-        print()
+        _print_json(result)
     else:
         print(render(packet, result), end="")
+    return 0
 
 
 def cmd_keygen(args):
@@ -137,7 +151,7 @@ def main(argv=None):
     """Exit status: 0 whenever the packet could be checked, whatever was found; 2 if malformed."""
     args = build_parser().parse_args(argv)
     try:
-        args.run(args)
+        return args.run(args) or 0
     except PacketError as error:
         print("opendoor: this is not a well-formed packet:", file=sys.stderr)
         for problem in error.problems:
@@ -146,4 +160,3 @@ def main(argv=None):
     except (OSError, signing.SigningError) as error:
         print(f"opendoor: {error}", file=sys.stderr)
         return MALFORMED
-    return 0

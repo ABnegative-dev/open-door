@@ -32,6 +32,9 @@ No Unicode normalisation is applied. Strings are signed as they were written.
 """
 
 MAX_INTEGER = 2 ** 53 - 1
+# Every reader must accept 32 levels of nesting and may refuse more. This one refuses more than
+# 64. The packet itself is level 1; each object or array inside another adds one.
+MAX_NESTING = 64
 
 _SHORT_ESCAPES = {
     0x08: "\\b", 0x09: "\\t", 0x0A: "\\n", 0x0C: "\\f", 0x0D: "\\r", 0x22: '\\"', 0x5C: "\\\\",
@@ -76,9 +79,12 @@ def _member(path, key):
     return f"{path}.{key}" if path else key
 
 
-def _walk(value, path, out, problems):
+def _walk(value, path, out, problems, level=1):
     """Append the canonical text of `value` to `out`, and any faults to `problems`."""
     where = f"'{path}'" if path else "the top level"
+    if isinstance(value, (list, tuple, dict)) and level > MAX_NESTING:
+        problems.append(f"{where} is nested more than {MAX_NESTING} levels deep")
+        return
     if value is None:
         out.append("null")
     elif value is True:
@@ -110,7 +116,7 @@ def _walk(value, path, out, problems):
         for number, item in enumerate(value):
             if number:
                 out.append(",")
-            _walk(item, f"{path}[{number}]", out, problems)
+            _walk(item, f"{path}[{number}]", out, problems, level + 1)
         out.append("]")
     elif isinstance(value, dict):
         keys = []
@@ -127,7 +133,7 @@ def _walk(value, path, out, problems):
                 out.append(",")
             out.append(_string(key))
             out.append(":")
-            _walk(value[key], _member(path, key), out, problems)
+            _walk(value[key], _member(path, key), out, problems, level + 1)
         out.append("}")
     else:
         problems.append(f"{where} is a {type(value).__name__}, which JSON cannot carry")

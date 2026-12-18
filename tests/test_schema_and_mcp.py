@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 from opendoor import mcp_server, signing
+from opendoor.packet import problems_in
 from opendoor.validate import CONTRADICTED, MANDATE, QUOTE, SEAL
 from tests.test_opendoor import EXAMPLES, PACKETS, clean_packet
 
@@ -53,16 +54,24 @@ class Schema(unittest.TestCase):
             lambda p: p["assertions"][0]["value"].update(amount=5000.5),
             lambda p: p["assertions"][0]["value"].update(amount="5,000.50"),
             lambda p: p.update(seal={"alg": "Ed25519", "value": "x"}),
-            lambda p: p.update(seal={"alg": "RSA", "public_key": "x", "value": "x"}),
+            lambda p: p["assertions"][0].update(statement=" \u00a0\t"),
+            lambda p: p["prepared_by"].update(tool=5),
+            lambda p: p.update(note=["a note"]),
         ]
         self.assertEqual(list(checker.iter_errors(clean_packet())), [])
         with_fraction = clean_packet()
         with_fraction["assertions"][0]["value"]["amount"] = "5000.50"
         self.assertEqual(list(checker.iter_errors(with_fraction)), [])
+        # A signature that cannot be read is well formed. The checker reports that it does not match.
+        unreadable = clean_packet()
+        unreadable["seal"] = {"alg": "something else", "public_key": "x", "value": "y"}
+        self.assertEqual(list(checker.iter_errors(unreadable)), [])
+        self.assertEqual(problems_in(unreadable), [])
         for number, breakage in enumerate(breakages):
             packet = clean_packet()
             breakage(packet)
             self.assertTrue(list(checker.iter_errors(packet)), number)
+            self.assertTrue(problems_in(packet), number)
 
 
 class Tools(unittest.TestCase):

@@ -26,7 +26,9 @@ import os
 
 from . import __version__
 from . import signing
+from .canonical import canonical
 from .packet import AGENT_MODE, amount_of, money
+from .text import squash
 
 CANT_TRACE = "cant_be_traced"
 NOWHERE = "points_nowhere"
@@ -61,11 +63,6 @@ DISCLAIMER = (
 )
 
 
-def squash(text):
-    """Collapse every run of whitespace to one space."""
-    return " ".join(text.split())
-
-
 def split_pages(text):
     """Pages are separated by form feeds, as `pdftotext` writes them."""
     if text.endswith("\f"):
@@ -75,6 +72,25 @@ def split_pages(text):
 
 def _file_name(document):
     return document.get("file") or document["id"]
+
+
+def _papers_in_hand(documents, pages, digests):
+    """The same account of the papers as _look_at_papers, from page text held in memory.
+
+    `pages` maps a document id to the text of its pages. A listed document that
+    is not in it was not supplied. `digests` maps a document id to the SHA-256
+    the caller worked out for the file it holds.
+    """
+    papers = {}
+    for document in documents:
+        doc_id = document["id"]
+        state = {"present": doc_id in pages, "hash_ok": None, "pages": None}
+        if state["present"]:
+            state["pages"] = list(pages[doc_id])
+            if document.get("sha256") and doc_id in (digests or {}):
+                state["hash_ok"] = digests[doc_id].lower() == document["sha256"].lower()
+        papers[doc_id] = state
+    return papers
 
 
 def _look_at_papers(documents, docs_dir):
@@ -172,8 +188,13 @@ def _rerun_declared(packet, findings, papers_supplied, quotes_skipped, add):
     return outcomes
 
 
-def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
+def validate(packet, docs_dir=None, as_of=None, trusted_keys=None, pages=None, digests=None):
     """Return the findings and the traceability score for a well-formed packet.
+
+    The papers are given either as `docs_dir`, a folder of files, or as `pages`,
+    a mapping from document id to the text of its pages (with `digests`, the
+    SHA-256 of each file, if the caller has them). With neither, hashes and
+    quoted words are not checked.
 
     `as_of` (YYYY-MM-DD) asks whether the mandate is in force on that day, in
     addition to the day the packet says it was filed. `trusted_keys` is a set
@@ -181,7 +202,11 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
     compared with the agent key the mandate names, not with that list.
     """
     documents = {d["id"]: d for d in packet["documents"]}
-    papers = _look_at_papers(packet["documents"], docs_dir) if docs_dir else {}
+    if pages is not None:
+        papers = _papers_in_hand(packet["documents"], pages, digests)
+    else:
+        papers = _look_at_papers(packet["documents"], docs_dir) if docs_dir else {}
+    supplied = bool(docs_dir) or pages is not None
     findings = []
     not_checked = {"quotes": 0, "hashes": 0}
 
@@ -205,7 +230,7 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
                 "the packet lists (its SHA-256 differs).", document_id=doc_id)
         elif state["hash_ok"] is None:
             not_checked["hashes"] += 1
-    if not docs_dir:
+    if not supplied:
         not_checked["hashes"] = len(documents)
 
     def follow(pointer, who, **ids):
@@ -269,14 +294,15 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
                     named.setdefault((value["name"], field), []).append(
                         (assertion["id"], value[field]))
     for (name, field), uses in sorted(named.items()):
-        # Amounts are compared as numbers, so 1499 and "1499.00" are the same amount.
-        same = amount_of if field == "amount" else repr
+        # Amounts are the same when they are the same exact decimal, so 1499 and "1499.00" agree.
+        # Anything else is the same when its canonical form (RFC 8785) is the same.
+        same = amount_of if field == "amount" else canonical
         if len({same(v) for _, v in uses}) > 1:
             given = "; ".join(f"{value} in {aid}" for aid, value in uses)
             add(INCONSISTENT, f"The {field} called '{name}' is not the same everywhere: {given}.")
 
     _check_mandate(packet, as_of, add, not_checked)
-    declared = _rerun_declared(packet, list(findings), bool(docs_dir), not_checked["quotes"], add)
+    declared = _rerun_declared(packet, list(findings), supplied, not_checked["quotes"], add)
     signature = None
     if "mandate" in packet:
         status, sentence = signing.check_signature(packet["mandate"], trusted_keys)
@@ -294,7 +320,8 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
         "tool": "opendoor",
         "version": __version__,
         "packet_version": packet["packet_version"],
-        "papers_supplied": bool(docs_dir),
+        "well_formed": True,
+        "papers_supplied": supplied,
         "as_of": as_of,
         "assertions": total,
         "traceable": traceable,

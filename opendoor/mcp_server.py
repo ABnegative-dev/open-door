@@ -36,7 +36,6 @@ def validate_packet(packet: dict, docs_dir: str = "", as_of: str = "") -> dict:
     if "malformed" in problems_or_result:
         return problems_or_result
     result = validate(packet, docs_dir or None, as_of or None)
-    result["well_formed"] = True
     result["reminder"] = DISCLAIMER
     return result
 

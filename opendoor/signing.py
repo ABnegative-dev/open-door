@@ -29,14 +29,16 @@ another. The signatures are plain Ed25519 as in RFC 8032, section 5.1.
 Order matters. The mandate is signed first and the packet is sealed
 afterwards, because the seal covers the mandate's signature.
 
-Keys are kept as plain text files: the 32 raw bytes of the key in base64, on
-one line. Lines beginning with # are comments. Two keys are the same key when
-their bytes are the same, however the base64 was written.
+Keys and signatures are written in base64 as in RFC 4648, section 4: the
+standard alphabet, with padding, and no white space. A key is 32 bytes (44
+characters) and a signature 64 bytes (88 characters). Two keys are the same
+key when they decode to the same 32 bytes. Key files are plain text: the key
+on one line, and lines beginning with # are comments.
 """
 
 import base64
-import binascii
 import os
+import re
 
 from .canonical import canonical
 
@@ -59,6 +61,9 @@ STATUS_WORDS = {
     NOT_NAMED: "sealed by a key the mandate does not name",
 }
 MISSING = "the 'cryptography' library is not installed (pip install cryptography)"
+# Base64 as in RFC 4648, section 4: the standard alphabet, with padding, and nothing else. No
+# white space, no line breaks, no URL-safe alphabet.
+_BASE64 = re.compile(r"(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?")
 
 
 class SigningError(ValueError):
@@ -118,10 +123,9 @@ def read_trusted_keys(path):
 
 
 def _raw(text, what):
-    try:
-        raw = base64.b64decode(text, validate=True)
-    except (binascii.Error, ValueError, TypeError):
-        raise SigningError(f"the {what} is not base64") from None
+    if not isinstance(text, str) or not _BASE64.fullmatch(text):
+        raise SigningError(f"the {what} is not base64")
+    raw = base64.b64decode(text)
     if len(raw) != (64 if what == "signature" else 32):
         raise SigningError(f"the {what} has the wrong length")
     return raw
