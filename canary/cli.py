@@ -123,7 +123,7 @@ def cmd_watch(args):
         print(
             f"The decision was reached at canary {result['canaries_counted']}; "
             f"the {len(outcomes) - result['canaries_counted']} later outcomes were not counted. "
-            "Start a new watch for them."
+            "Start a new watch for them. Each watch carries its own chance of a false alarm."
         )
 
 

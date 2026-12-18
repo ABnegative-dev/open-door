@@ -214,6 +214,10 @@ will sooner or later see a false alarm.
   9.3% of the time (4.8% at the first look, 7.5% by the second). Fix *n* and
   the misses allowed in advance, or use `watch`, which is built to be read
   after every canary.
+- **A canary counts as caught when any one of its defects is found.** A
+  canary planted with three defects is one trial, and finding one of the
+  three is a catch. Plant one defect in each canary if the sentence is to be
+  about defects one at a time.
 - **A bound is not an estimate.** 60 caught out of 60 does not mean the miss
   rate is 4.87%. The best single guess is *k*/*n*; the bound is how bad things
   could be and still look like this.

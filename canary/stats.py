@@ -137,8 +137,14 @@ def sprt(outcomes, p0=0.05, p1=0.20, alpha=0.05, beta=0.05):
     `outcomes` is an iterable of booleans in the order the canaries were
     reviewed: True means caught, False means missed. `p0` is a miss rate the
     registry accepts, `p1` one it does not. `alpha` is the chance of a false
-    alarm when the true miss rate is p0; `beta` the chance of a false
-    all-clear when it is p1. The test stops at the first threshold crossed.
+    alarm it will tolerate when the true miss rate is p0; `beta` the chance of
+    a false all-clear when it is p1. The test stops at the first threshold
+    crossed.
+
+    alpha and beta are nominal. Wald's thresholds treat the score as landing
+    exactly on a threshold, and here it overshoots, so the real error rates
+    differ a little: 3.2% and 4.5% with the defaults. docs/statistics.md,
+    section 4, has the exact figures.
     """
     for name, value in (("p0", p0), ("p1", p1), ("alpha", alpha), ("beta", beta)):
         _check_probability(name, value)

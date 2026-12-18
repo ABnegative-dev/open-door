@@ -63,23 +63,38 @@ file, and record what happened.
 ## How many, and how often
 
 Run `howmany`. To claim "fewer than 5%" with 95% confidence you need 59
-canaries with none missed, or 93 if one is missed. A registry need not do this
-in one week. A few canaries a week, added up over a quarter, gives the same
-figure and is harder to notice.
+canaries with none missed, or 93 with one missed. Choose between those two
+plans before the first canary goes in, and write the choice down. A registry
+that plans 59 and goes on to 93 after a miss will say "fewer than 5%" nearly
+twice as often as it should ([the statistics](docs/statistics.md), section 5).
+
+A registry need not seed them all in one week. A few canaries a week, added
+up over a quarter, gives the same figure and is harder to notice, provided the
+total was fixed at the start.
 
 Keep canaries a small share of the queue. They cost reviewers time that real
 litigants are waiting for.
 
 Between full reports, `watch` gives a running answer after each batch: keep
-going, oversight holding, or catch rate has slipped. Repeat the audit when
-something changes: new software, a new version, new staff, a jump in volume.
+going, oversight holding, or catch rate has slipped. It is built to be read
+after every canary, so looking often does no harm. "Oversight holding" is a
+smaller claim than the report's sentence: it says the outcomes fit a 5% miss
+rate much better than a 20% one, and it can appear after 18 catches in a row,
+when the bound is still above 15%. Treat it as leave to carry on. The bound in
+the report is the audit's result.
+
+Repeat the audit when something changes: new software, a new version, new
+staff, a jump in volume.
 
 ## What to do with the number
 
 - **The bound is within your target.** Record it, with the date and the kinds
   of defect tested. It is evidence for that period and those defects only.
 - **The bound is above your target only because there were too few canaries.**
-  Seed more before drawing any conclusion.
+  Record the bound the audit did give; it has shown that much and no more.
+  Then plan a larger audit, with the count and the misses allowed fixed before
+  it starts. Do not keep adding canaries to this one until the number comes
+  out right.
 - **Canaries were missed.** Look at which ones. The report lists each missed
   canary, the defect planted in it, and whether the reviewer opened the
   underlying documents. A pattern usually points at the process: a checklist
