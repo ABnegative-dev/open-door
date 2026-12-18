@@ -55,7 +55,7 @@ class Vectors(unittest.TestCase):
     def test_signed_text_is_the_text_this_checker_signs(self):
         # Needs no signature library, so the canonical form is tested on every machine.
         stated = [v for v in self.vectors if "signed_text" in v]
-        self.assertEqual(len(stated), 4)
+        self.assertEqual(len(stated), 5)
         for vector in stated:
             self.assertEqual(conformance.signed_text_differences(vector), [], vector["name"])
             for part, context in (("mandate", "open-door/mandate/0.2\n{"), ("seal", "open-door/seal/0.2\n{")):
@@ -232,7 +232,7 @@ class Runner(unittest.TestCase):
         with mock.patch.object(signing, "_ed25519", lambda: None):
             code, out, _ = run_runner(VECTORS)
         self.assertEqual(code, 0)
-        self.assertIn("72 agree, 0 differ, 15 skipped", out)
+        self.assertIn("75 agree, 0 differ, 16 skipped", out)
         self.assertIn("cryptography", out)
 
     def test_what_is_compared(self):

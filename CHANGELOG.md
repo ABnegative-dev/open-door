@@ -36,7 +36,7 @@ SPEC.md and the conformance vectors alone.
   `not_checked`.
 - An amount may be written as decimal text. `1499`, `"1499"` and `"1499.00"`
   are the same amount.
-- Conformance vectors in `conformance/vectors/`, 87 of them, each a packet
+- Conformance vectors in `conformance/vectors/`, 91 of them, each a packet
   with the result a checker should reach, and a runner:
   `python -m opendoor.conformance`. `conformance/README.md` says how a result
   is compared, so that a runner can be written in another language.

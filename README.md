@@ -18,7 +18,7 @@ the bank statement, change the packet after it was sealed. The checker runs in
 the page and shows what a registry officer would be told.
 
 **Status:** working draft 0.2, December 2026. Two implementations that share
-no code agree on 87 conformance vectors. No court or regulator has used it
+no code agree on 91 conformance vectors. No court or regulator has used it
 yet.
 
 ## The problem
@@ -35,7 +35,7 @@ still works. There are three parts.
 
 | Part | What it is | Where it stands |
 |---|---|---|
-| **Claim packet** | An open format that travels with a filing and says what it asserts, where each assertion is supported, and what the agent was authorised to do. [SPEC.md](SPEC.md) | Draft 0.2, two checkers, 87 vectors |
+| **Claim packet** | An open format that travels with a filing and says what it asserts, where each assertion is supported, and what the agent was authorised to do. [SPEC.md](SPEC.md) | Draft 0.2, two checkers, 91 vectors |
 | **Canary** | Planted test filings with known defects, to measure whether review, by people or by software, still catches errors. [MANUAL.md](MANUAL.md) | Working prototype |
 | **Observatory** | A public record of how many machine-made claims institutions receive and what becomes of them. | Planned; nothing built |
 
@@ -123,7 +123,7 @@ accidents. So there are two.
 - [`js/`](js/README.md) is a second checker, in JavaScript, which shares no
   code with the first. It runs in a browser, and it is what the page above
   runs.
-- [`conformance/`](conformance/README.md) holds 87 vectors. Each is a packet,
+- [`conformance/`](conformance/README.md) holds 91 vectors. Each is a packet,
   the papers that go with it, and the result a conforming checker must reach.
   The page beside them says exactly what is compared, in enough detail to
   write a runner for a third checker from that page alone.

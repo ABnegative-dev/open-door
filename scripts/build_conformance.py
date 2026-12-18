@@ -560,6 +560,17 @@ def build():
                                     finding("declared_check_contradicted")]),
            papers())
 
+    filing = packet()
+    filing["checks_declared"] = [{"check": "constructor", "result": "pass"},
+                                 {"check": "toString", "result": "fail"},
+                                 {"check": "__proto__", "result": "pass"}]
+    vector("declared-06-a-check-named-like-part-of-a-language",
+           "Three declared checks whose names mean something to a programming language and "
+           "nothing to this draft. Each is listed and none is run again. A checker that keeps "
+           "its checks in a table must look only at what it put there.",
+           filing, result(declared=[("constructor", None), ("toString", None), ("__proto__", None)]),
+           papers())
+
     # ------------------------------------------------------------ the mandate signature and the seal
 
     filing = signed_and_sealed()
@@ -650,6 +661,20 @@ def build():
            "reader ignores what it does not know, but both signatures cover every member.",
            filing, result(signature=VALID, seal=VALID), papers(),
            options={"trusted_keys": [PRINCIPAL]})
+
+    filing = agent_packet(AGENT)
+    filing["mandate"]["__proto__"] = {"toString": "A member like any other."}
+    sign(filing)
+    filing["__proto__"] = ["A member like any other."]
+    filing["constructor"] = "A member like any other."
+    seal(filing)
+    vector("signed-13-a-member-named-like-part-of-a-language",
+           "The mandate and the packet each carry a member called '__proto__', and the packet "
+           "one called 'constructor'. They are members like any other, so both signatures "
+           "cover them. A reader that loses or misplaces such a member reports a signature "
+           "that does not match.",
+           filing, result(signature=VALID, seal=VALID), papers(),
+           options={"trusted_keys": [PRINCIPAL]}, signed_text=signed_text_of(filing))
 
     # ------------------------------------------------------------ the canonical form
 
@@ -871,6 +896,20 @@ def build():
            "Three members for remarks hold empty strings. That is allowed. Members that name "
            "or state something must hold some text, and these do neither.",
            filing, result(), papers())
+
+    filing = packet()
+    filing["prepared_by"]["mode"] = "toString"
+    vector("shape-11-a-word-a-language-knows-is-not-a-mode",
+           "The packet says it was prepared by 'toString'. That is not one of the three ways a "
+           "packet may be prepared, whatever a programming language makes of the word.",
+           filing, MALFORMED)
+
+    filing = agent_packet()
+    filing["mandate"]["answerable"] = {"who": ["principal"]}
+    vector("shape-12-a-list-where-a-word-belongs",
+           "'answerable.who' is a list holding the right word. A list is not a word. The "
+           "packet is malformed, and a checker says so and does not stop.",
+           filing, MALFORMED)
 
     names = [entry["name"] for entry in built]
     assert len(names) == len(set(names)), "two vectors share a name"

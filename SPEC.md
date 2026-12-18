@@ -646,7 +646,7 @@ that expired last week usually means that nobody renewed a piece of paper.
 ## 9. Conformance
 
 A checker conforms to this draft if it reaches the expected result for every
-vector in [`conformance/vectors`](conformance/README.md). There are 87. Each
+vector in [`conformance/vectors`](conformance/README.md). There are 91. Each
 is a packet, the papers and options that go with it, and the result:
 malformed, or the findings, the two statuses, the traceability figures, what
 each declared check gave when run again, and the four `not_checked` counts.

@@ -1,6 +1,6 @@
 # Conformance vectors
 
-This folder holds 87 small test cases for a program that checks claim packets.
+This folder holds 91 small test cases for a program that checks claim packets.
 Each one is a packet, the papers and options that go with it, and the result a
 conforming checker must reach. They cover the places where two careful readers
 of [SPEC.md](../SPEC.md) could otherwise build checkers that disagree: what
@@ -24,7 +24,7 @@ python -m opendoor.conformance DIR --verbose   # another folder, naming every ve
 ```
 
 The exit status is 0 when no vector differs, 1 when one does, and 2 when there
-is nothing to run. Fifteen vectors need an Ed25519 signature checked. Without
+is nothing to run. Sixteen vectors need an Ed25519 signature checked. Without
 the optional `cryptography` library the reference checker skips those and says
 so.
 
@@ -165,13 +165,13 @@ reached.
 | `quote-*` | 9 | Looking for quoted words: line breaks, which characters are white space, exact matching, quotes across pages. |
 | `value-*` | 4 | When two values under one name are the same. |
 | `mandate-*` | 13 | The mandate: principal, forum, the first and last day, the ceiling. |
-| `declared-*` | 5 | Declared checks run again. |
-| `signed-*` | 12 | The mandate signature and the seal: every status, keys compared as bytes, members a reader does not know. |
+| `declared-*` | 6 | Declared checks run again, and checks this draft does not define, whatever they are called. |
+| `signed-*` | 13 | The mandate signature and the seal: every status, keys compared as bytes, members a reader does not know, members whose names a programming language treats specially. |
 | `canonical-*` | 3 | The canonical form: order of members, how strings are written, whole numbers at the limits. Each has `signed_text`. |
 | `date-*` | 4 | What a date is. |
 | `number-*` | 6 | Numbers refused because of how they are written. All use `packet_text`. |
 | `json-*` | 10 | Reading the JSON text: repeated names, a byte order mark, nesting. All use `packet_text`. |
-| `shape-*` | 10 | The shape of a packet: required members, what counts as some text, members a reader does not know. |
+| `shape-*` | 12 | The shape of a packet: required members, what counts as some text, members a reader does not know, a value of the wrong kind where a word belongs. |
 
 ## What the vectors do not cover
 
