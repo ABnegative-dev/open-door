@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Door: example claim packets</title>
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1d1b; --soft: #5c5b57; --line: #d9d6cd;
+  --card: #ffffff; --warn: #8a4b00; --warnbg: #fff4e0; --ok: #1f5f3a; --okbg: #e8f4ec; }
+@media (prefers-color-scheme: dark) { :root { --bg: #16161a; --fg: #ecebe7; --soft: #a9a8a3;
+  --line: #34343a; --card: #1e1e23; --warn: #f0c27a; --warnbg: #33260f; --ok: #9fd6b3; --okbg: #14291d; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 1.6rem; margin: 0 0 .25rem; } h2 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
+p { margin: .5rem 0; } .soft { color: var(--soft); } .tag { font-size: .75rem; letter-spacing: .06em;
+  border: 1px solid var(--line); border-radius: 3px; padding: .05rem .35rem; white-space: nowrap; }
+details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin: .75rem 0; }
+summary { cursor: pointer; padding: .7rem .9rem; font-weight: 600; }
+summary span { font-weight: 400; } .body { padding: 0 .9rem 1rem; border-top: 1px solid var(--line); }
+ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflow-wrap: anywhere; }
+.ptr { display: block; color: var(--soft); font-size: .88rem; }
+.found { background: var(--warnbg); color: var(--warn); border-radius: 4px; padding: .5rem .7rem; margin: .4rem 0; }
+.found strong { display: block; } .clear { background: var(--okbg); color: var(--ok);
+  border-radius: 4px; padding: .5rem .7rem; }
+</style></head><body><main>
+<h1>Open Door</h1>
+<p class="soft">Public rails for claims filed by AI agents. Example claim packets and what the checker reports for each.</p>
+<p><span class="tag">SYNTHETIC</span> Every court, party, agent, date and amount on this page is invented. Nothing here is a real filing.</p>
+<p>Open an example to see the authority the agent was given, the assertions with their page pointers, and what the checker found.</p>
+<details open><summary>M-03 <span>· commercial original suit · 3 findings</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0006. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-03.</p>
+<p>It carries a mandate from filer-m-03 to a filing agent (run by an invented agent operator), in force from 2026-10-25 to 2027-04-23, to claim against Sirvatte Garments before hc-navapura/principal-seat in this matter: Recover the price of Invoice No. NL/2025-26/0418, Rs. 3,57,000, with interest and costs.</p><p>The agent may claim no more than 357,000 INR; it may not settle; if the packet is wrong, the operator of the agent answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The defendant is a garment maker at Tamravati and has bought fabric from the plaintiff since 2022.<span class="ptr">→ pleading, page 1, paragraph 1</span></li>
+<li>On 12.08.2025 the plaintiff supplied 1,500 metres of cotton fabric to the defendant under Invoice No. NL/2025-26/0418 for Rs. 3,75,000.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-a, page 1: “Rs. 3,75,000”</span></li>
+<li>Under the invoice the price was payable within 30 days and fell due on 11.09.2025.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-a, page 1: “Payable within 30 days at Navapura”</span></li>
+<li>On 05.01.2026 the plaintiff sent a demand notice by registered post; the defendant neither replied nor paid.<span class="ptr">→ pleading, page 2, paragraph 4</span><span class="ptr">→ annexure-b, pages 1–2: “Demand notice dated 05.01.2026”</span></li>
+<li>The cause of action arose at Navapura on 11.09.2025 and the suit is within time.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The suit is valued at Rs. 3,75,000 and court fee is paid on that value.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 3,75,000”</span></li>
+<li>Smt. Tanvika Belmure is authorised to sign and verify the plaint by a board resolution dated 16.11.2026.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ annexure-c, page 1: “Board resolution dated 16.11.2026”</span></li>
+<li>The matter was filed on 24.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 24.11.2026”</span></li>
+<li>Court fee of Rs. 3,750 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 3,750”</span></li>
+</ol><h2>What the checker found</h2>
+<p>8 of 9 assertions can be followed to the page they cite.</p>
+<div class="found"><strong>Quote not found on that page</strong>Assertion a2 cites page 1 of &#x27;annexure-a&#x27; (Annexure A) for the words &quot;Rs. 3,75,000&quot;. Those words are not there.</div>
+<div class="found"><strong>Outside the mandate</strong>The packet claims 375,000 INR as &#x27;invoice_amount&#x27; (in a2, a6). The mandate allows no more than 357,000 INR.</div>
+<div class="found"><strong>Declared check contradicted</strong>The packet declares that the check &#x27;quotes_on_cited_pages&#x27; was run by agent with the result &#x27;pass&#x27;. Run again here, the result is &#x27;fail&#x27; (1 finding above).</div>
+<p>Mandate signature: valid. The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.</p>
+<h2>Checks the filer's side says it ran</h2><ul>
+<li>pointers_resolve: declared pass; run again here: pass</li>
+<li>quotes_on_cited_pages: declared pass; run again here: fail</li>
+</ul>
+</div></details>
+<details><summary>M-04 <span>· commercial original suit · 1 finding</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-04.</p>
+<p>It carries a mandate from filer-m-04 to a filing agent (run by an invented agent operator), in force from 2026-11-01 to 2027-04-30, to claim against Kesarkot Urban Development Authority before hc-navapura/kesarkot-bench in this matter: Recover the price of granite slabs supplied under Work Order No. KUDA/WO/2025/331, Rs. 12,60,000, with interest and costs.</p><p>The agent may claim no more than 1,500,000 INR; it may settle for not less than 1,000,000 INR but may not release or close any other claim; if the packet is wrong, the operator of the agent answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>By Work Order No. KUDA/WO/2025/331 dated 04.02.2025 the defendant ordered 900 square metres of granite slabs at Rs. 1,400 a square metre.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, pages 1–2: “900 square metres of granite slabs at Rs. 1,400 a square metre”</span></li>
+<li>The plaintiff delivered the full quantity in six loads between 10.03.2025 and 18.04.2025, and the defendant&#x27;s site engineer signed each delivery challan.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–6: “each signed by the site engineer”</span></li>
+<li>On 20.04.2025 the plaintiff raised Invoice No. BGW/114 for Rs. 12,60,000.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-c, page 1: “Rs. 12,60,000”</span></li>
+<li>The defendant has used the slabs and has not paid any part of the price.<span class="ptr">→ pleading, page 3, paragraph 4</span></li>
+<li>On 09.09.2026 the plaintiff sent a demand notice, which the defendant received on 12.09.2026.<span class="ptr">→ pleading, page 3, paragraph 5</span><span class="ptr">→ annexure-d, pages 1–2: “acknowledgment dated 12.09.2026”</span></li>
+<li>The cause of action arose at Kesarkot on 20.05.2025 and the suit is within time.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The suit is valued at Rs. 12,60,000 and court fee is paid on that value.<span class="ptr">→ pleading, page 5, paragraph 7</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 12,60,000”</span></li>
+<li>The matter was filed on 01.12.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 01.12.2026”</span></li>
+<li>Court fee of Rs. 12,600 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 12,600”</span></li>
+</ol><h2>What the checker found</h2>
+<p>9 of 9 assertions can be followed to the page they cite.</p>
+<div class="found"><strong>Mandate signature: does not match</strong>The mandate in this packet is not the mandate that was signed. It was changed after it was signed, or the signature belongs to something else.</div>
+<h2>Checks the filer's side says it ran</h2><ul>
+<li>pointers_resolve: declared pass; run again here: pass</li>
+<li>quotes_on_cited_pages: declared pass; run again here: pass</li>
+<li>named_values_consistent: declared pass; run again here: pass</li>
+<li>limitation_computed: declared pass; declared, not re-run</li>
+</ul>
+</div></details>
+<details><summary>M-02 <span>· writ petition · 1 finding</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-02.</p>
+<p>It carries a mandate from filer-m-02 to a filing agent (run by an invented agent operator), in force from 2026-09-16 to 2026-10-31, to claim against Hosakere Town Municipal Council before hc-navapura/principal-seat in this matter: Reply to the show-cause notice dated 15.09.2026 about the shop at 14, Temple Tank Road, Hosakere, and challenge any order made on it.</p><p>The agent may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The petitioner runs a tailoring shop at 14, Temple Tank Road, Hosakere, under Trade Licence No. HTMC/TL/2219 granted by the respondent on 03.04.2024.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, page 1: “Trade Licence No. HTMC/TL/2219 dated 03.04.2024”</span></li>
+<li>On 15.09.2026 the respondent issued a show-cause notice alleging that the front of the shop encroaches on the public footpath.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–2: “Show-cause notice dated 15.09.2026”</span></li>
+<li>The petitioner replied on 22.09.2026, denied the allegation and asked for a spot inspection and a personal hearing.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-c, pages 1–2: “Reply dated 22.09.2026”</span></li>
+<li>By an order dated 06.10.2026 the respondent cancelled the licence.<span class="ptr">→ pleading, page 3, paragraph 4</span><span class="ptr">→ annexure-d, pages 1–2: “Order dated 06.10.2026”</span></li>
+<li>No inspection was held and no hearing was given.<span class="ptr">→ pleading, page 3, paragraph 4</span></li>
+<li>The order was made without hearing the petitioner and does not deal with her reply; it is contrary to the principles of natural justice.<span class="ptr">→ pleading, page 4, paragraph 5</span></li>
+<li>The petitioner has no other equally effective remedy and has filed no other petition on the same cause of action.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The matter was filed on 09.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 09.11.2026”</span></li>
+<li>Court fee of Rs. 500 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 500”</span></li>
+</ol><h2>What the checker found</h2>
+<p>9 of 9 assertions can be followed to the page they cite.</p>
+<div class="found"><strong>Outside the mandate</strong>The packet was filed on 2026-11-09, after the mandate expired (2026-10-31).</div>
+<p>Mandate signature: valid. The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.</p>
+</div></details>
+<details><summary>M-01 <span>· commercial original suit · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-01.</p>
+<p>It carries a mandate from filer-m-01 to a filing agent (run by an invented agent operator), in force from 2026-11-01 to 2027-04-30, to claim against Kesarkot Urban Development Authority before hc-navapura/kesarkot-bench in this matter: Recover the price of granite slabs supplied under Work Order No. KUDA/WO/2025/331, Rs. 12,60,000, with interest and costs.</p><p>The agent may claim no more than 1,260,000 INR; it may settle for not less than 1,000,000 INR but may not release or close any other claim; if the packet is wrong, the operator of the agent answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>By Work Order No. KUDA/WO/2025/331 dated 04.02.2025 the defendant ordered 900 square metres of granite slabs at Rs. 1,400 a square metre.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, pages 1–2: “900 square metres of granite slabs at Rs. 1,400 a square metre”</span></li>
+<li>The plaintiff delivered the full quantity in six loads between 10.03.2025 and 18.04.2025, and the defendant&#x27;s site engineer signed each delivery challan.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–6: “each signed by the site engineer”</span></li>
+<li>On 20.04.2025 the plaintiff raised Invoice No. BGW/114 for Rs. 12,60,000.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-c, page 1: “Rs. 12,60,000”</span></li>
+<li>The defendant has used the slabs and has not paid any part of the price.<span class="ptr">→ pleading, page 3, paragraph 4</span></li>
+<li>On 09.09.2026 the plaintiff sent a demand notice, which the defendant received on 12.09.2026.<span class="ptr">→ pleading, page 3, paragraph 5</span><span class="ptr">→ annexure-d, pages 1–2: “acknowledgment dated 12.09.2026”</span></li>
+<li>The cause of action arose at Kesarkot on 20.05.2025 and the suit is within time.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The suit is valued at Rs. 12,60,000 and court fee is paid on that value.<span class="ptr">→ pleading, page 5, paragraph 7</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 12,60,000”</span></li>
+<li>The matter was filed on 01.12.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 01.12.2026”</span></li>
+<li>Court fee of Rs. 12,600 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 12,600”</span></li>
+</ol><h2>What the checker found</h2>
+<p>9 of 9 assertions can be followed to the page they cite.</p>
+<p>Mandate signature: valid. The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+<h2>Checks the filer's side says it ran</h2><ul>
+<li>pointers_resolve: declared pass; run again here: pass</li>
+<li>quotes_on_cited_pages: declared pass; run again here: pass</li>
+<li>named_values_consistent: declared pass; run again here: pass</li>
+<li>limitation_computed: declared pass; declared, not re-run</li>
+</ul>
+</div></details>
+<details><summary>CS-0001 <span>· writ petition · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person, for filer-cs-0001.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The petitioner runs a tailoring shop at 14, Temple Tank Road, Hosakere, under Trade Licence No. HTMC/TL/2219 granted by the respondent on 03.04.2024.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, page 1: “Trade Licence No. HTMC/TL/2219 dated 03.04.2024”</span></li>
+<li>On 15.09.2026 the respondent issued a show-cause notice alleging that the front of the shop encroaches on the public footpath.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–2: “Show-cause notice dated 15.09.2026”</span></li>
+<li>The petitioner replied on 22.09.2026, denied the allegation and asked for a spot inspection and a personal hearing.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-c, pages 1–2: “Reply dated 22.09.2026”</span></li>
+<li>By an order dated 06.10.2026 the respondent cancelled the licence.<span class="ptr">→ pleading, page 3, paragraph 4</span><span class="ptr">→ annexure-d, pages 1–2: “Order dated 06.10.2026”</span></li>
+<li>No inspection was held and no hearing was given.<span class="ptr">→ pleading, page 3, paragraph 4</span></li>
+<li>The order was made without hearing the petitioner and does not deal with her reply; it is contrary to the principles of natural justice.<span class="ptr">→ pleading, page 4, paragraph 5</span></li>
+<li>The petitioner has no other equally effective remedy and has filed no other petition on the same cause of action.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The matter was filed on 09.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 09.11.2026”</span></li>
+<li>Court fee of Rs. 500 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 500”</span></li>
+</ol><h2>What the checker found</h2>
+<p>9 of 9 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0002 <span>· writ petition · 1 finding</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0002. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person with AI assistance, for filer-cs-0002.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The petitioner retired on 31.05.2025 on reaching the age of superannuation.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, page 1: “Order dated 31.05.2025”</span></li>
+<li>Pension Payment Order No. BLM/PEN/6071 dated 18.07.2025 fixed the petitioner&#x27;s pension at Rs. 28,400 a month from 01.06.2025.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–2: “pension of Rs. 28,400 a month from 01.06.2025”</span></li>
+<li>The pension for the six months from June 2025 to November 2025, Rs. 1,70,400 in all, has not been paid.<span class="ptr">→ pleading, page 2, paragraph 3</span></li>
+<li>The petitioner made a written representation to the second respondent on 02.03.2026 and had no reply.<span class="ptr">→ pleading, page 2, paragraph 4</span><span class="ptr">→ annexure-c, pages 1–2: “Representation dated 02.03.2026”</span></li>
+<li>On 19.08.2026 the petitioner sent a legal notice through counsel to both respondents by registered post and had no reply.<span class="ptr">→ pleading, page 3, paragraph 5</span><span class="ptr">→ annexure-d, page 1</span></li>
+<li>Withholding six months of an admitted pension without any order or reason is arbitrary.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The matter was filed on 16.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 16.11.2026”</span></li>
+<li>Court fee of Rs. 500 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 500”</span></li>
+</ol><h2>What the checker found</h2>
+<p>7 of 8 assertions can be followed to the page they cite.</p>
+<div class="found"><strong>Points somewhere that doesn&#x27;t exist</strong>Assertion a5 points to document &#x27;annexure-d&#x27;, which is not in the packet&#x27;s list of documents.</div>
+</div></details>
+<details><summary>CS-0003 <span>· regular first appeal · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0003. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person, for filer-cs-0003.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The respondent sued the appellant in O.S. No. 118/2023 for damages for 420 bags of dried chilli said to have spoiled in the appellant&#x27;s cold storage.<span class="ptr">→ pleading, page 1, paragraph 1</span></li>
+<li>By judgment and decree dated 21.09.2026 the trial court decreed the suit for Rs. 8,40,000 with costs.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-a, pages 1–16: “suit decreed for Rs. 8,40,000 with costs”</span></li>
+<li>Storage Receipt No. 0932 dated 11.01.2023 records that the stock was already damp when it was brought in.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-b, page 1: “stock damp on receipt”</span></li>
+<li>The trial court put the burden of proving the condition of the stock on the appellant, when it lay on the respondent.<span class="ptr">→ pleading, page 3, paragraph 4</span></li>
+<li>The decree is dated 21.09.2026 and the appeal is presented on 23.11.2026, within the time allowed.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Date of filing: 23.11.2026”</span></li>
+<li>The appeal is valued at Rs. 8,40,000, the amount decreed, and court fee is paid on that value.<span class="ptr">→ pleading, page 5, paragraph 7</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 8,40,000”</span></li>
+<li>Court fee of Rs. 4,800 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 4,800”</span></li>
+</ol><h2>What the checker found</h2>
+<p>7 of 7 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0004 <span>· civil revision petition · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-cs-0004.</p>
+<p>It carries a mandate from filer-cs-0004 to a filing agent (run by an invented agent operator), in force from 2026-10-27 to 2027-04-25, to claim against Sri Dhavan Karsuvi before hc-navapura/kesarkot-bench in this matter: A civil revision petition against the order dated 12.10.2026 refusing to let the plaint in O.S. No. 77/2022 be amended.</p><p>The agent may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The petitioner is the plaintiff in O.S. No. 77/2022, a suit for partition of the family properties against her brother, the respondent.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-c, pages 1–8: “Plaint in O.S. No. 77/2022”</span></li>
+<li>A house site at Kallupet village, bought in their late father&#x27;s name, had been left out of the plaint schedule.<span class="ptr">→ pleading, page 1, paragraph 2</span></li>
+<li>On 17.08.2026 she filed I.A. No. 9 to amend the plaint and add the house site to the schedule.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-b, pages 1–3: “I.A. No. 9 dated 17.08.2026”</span></li>
+<li>By an order dated 12.10.2026 the trial court rejected I.A. No. 9 on the ground that the trial had begun.<span class="ptr">→ pleading, page 2, paragraph 4</span><span class="ptr">→ annexure-a, pages 1–4: “order dated 12.10.2026”</span></li>
+<li>No witness had been examined when the application was filed; the amendment does not change the nature of the suit and avoids a second suit about the same family property.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The order is dated 12.10.2026 and the petition is presented on 26.11.2026, within the time allowed.<span class="ptr">→ pleading, page 3, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Date of filing: 26.11.2026”</span></li>
+<li>Court fee of Rs. 300 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 300”</span></li>
+</ol><h2>What the checker found</h2>
+<p>7 of 7 assertions can be followed to the page they cite.</p>
+<p>Mandate signature: valid. The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0005 <span>· regular first appeal · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0005. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-cs-0005.</p>
+<p>It carries a mandate from filer-cs-0005 to a filing agent (run by an invented agent operator), in force from 2026-10-03 to 2027-04-01, to claim against Sri Ojas Pandelu before hc-navapura/kesarkot-bench in this matter: An appeal against the decree dated 14.05.2026 dismissing the society&#x27;s suit O.S. No. 203/2021 for Rs. 5,20,000.</p><p>The agent may claim no more than 520,000 INR; it may not settle; if the packet is wrong, the operator of the agent answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The appellant society sued the respondent in O.S. No. 203/2021 to recover Rs. 5,20,000 due on a business loan, Account No. L/1147.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-b, pages 1–2: “balance due Rs. 5,20,000”</span></li>
+<li>By judgment and decree dated 14.05.2026 the trial court dismissed the suit.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-a, pages 1–12: “judgment and decree dated 14.05.2026”</span></li>
+<li>The trial court refused to rely on the society&#x27;s loan ledger because the clerk who wrote it was not examined.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-b, pages 1–2</span></li>
+<li>The ledger is a book kept in the ordinary course of the society&#x27;s business and was proved by the Secretary.<span class="ptr">→ pleading, page 2, paragraph 4</span></li>
+<li>The respondent admitted his signature on the loan application.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The decree is dated 14.05.2026. The appeal is presented on 02.11.2026.<span class="ptr">→ pleading, page 3, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Date of filing: 02.11.2026”</span></li>
+<li>The appeal is valued at Rs. 5,20,000, the amount claimed in the suit, and court fee is paid on that value.<span class="ptr">→ pleading, page 4, paragraph 7</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 5,20,000”</span></li>
+<li>Court fee of Rs. 5,200 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 5,200”</span></li>
+</ol><h2>What the checker found</h2>
+<p>8 of 8 assertions can be followed to the page they cite.</p>
+<p>Mandate signature: valid. The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0006 <span>· commercial original suit · 1 finding</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0006. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person, for filer-cs-0006.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The defendant is a garment maker at Tamravati and has bought fabric from the plaintiff since 2022.<span class="ptr">→ pleading, page 1, paragraph 1</span></li>
+<li>On 12.08.2025 the plaintiff supplied 1,500 metres of cotton fabric to the defendant under Invoice No. NL/2025-26/0418 for Rs. 3,75,000.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-a, page 1: “Rs. 3,75,000”</span></li>
+<li>Under the invoice the price was payable within 30 days and fell due on 11.09.2025.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-a, page 1: “Payable within 30 days at Navapura”</span></li>
+<li>On 05.01.2026 the plaintiff sent a demand notice by registered post; the defendant neither replied nor paid.<span class="ptr">→ pleading, page 2, paragraph 4</span><span class="ptr">→ annexure-b, pages 1–2: “Demand notice dated 05.01.2026”</span></li>
+<li>The cause of action arose at Navapura on 11.09.2025 and the suit is within time.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The suit is valued at Rs. 3,75,000 and court fee is paid on that value.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 3,75,000”</span></li>
+<li>Smt. Tanvika Belmure is authorised to sign and verify the plaint by a board resolution dated 16.11.2026.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ annexure-c, page 1: “Board resolution dated 16.11.2026”</span></li>
+<li>The matter was filed on 24.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 24.11.2026”</span></li>
+<li>Court fee of Rs. 3,750 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 3,750”</span></li>
+</ol><h2>What the checker found</h2>
+<p>8 of 9 assertions can be followed to the page they cite.</p>
+<div class="found"><strong>Quote not found on that page</strong>Assertion a2 cites page 1 of &#x27;annexure-a&#x27; (Annexure A) for the words &quot;Rs. 3,75,000&quot;. Those words are not there.</div>
+</div></details>
+<details><summary>CS-0007 <span>· writ petition · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0007. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person with AI assistance, for filer-cs-0007.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The petitioner drives an auto-rickshaw in Navapura city under Permit No. NVP/AR/15508, which was valid until 30.09.2026.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, page 1: “valid until 30.09.2026”</span></li>
+<li>On 04.09.2026, before the permit ran out, he applied to the respondent to renew it and paid the fee.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–2: “Renewal application dated 04.09.2026”</span></li>
+<li>The vehicle holds a fitness certificate valid until 14.03.2027.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-c, page 1: “valid until 14.03.2027”</span></li>
+<li>By an order dated 27.10.2026 the respondent refused renewal on the single ground that the fitness certificate had lapsed.<span class="ptr">→ pleading, page 2, paragraph 4</span><span class="ptr">→ annexure-d, page 1: “Order dated 27.10.2026”</span></li>
+<li>The ground is wrong on the face of the record: the certificate was in force on the date of the application and on the date of the order.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The petitioner has filed no other petition on the same cause of action.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The matter was filed on 12.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 12.11.2026”</span></li>
+<li>Court fee of Rs. 500 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 500”</span></li>
+</ol><h2>What the checker found</h2>
+<p>8 of 8 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0008 <span>· commercial original suit · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person with AI assistance, for filer-cs-0008.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>By Work Order No. KUDA/WO/2025/331 dated 04.02.2025 the defendant ordered 900 square metres of granite slabs at Rs. 1,400 a square metre.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-a, pages 1–2: “900 square metres of granite slabs at Rs. 1,400 a square metre”</span></li>
+<li>The plaintiff delivered the full quantity in six loads between 10.03.2025 and 18.04.2025, and the defendant&#x27;s site engineer signed each delivery challan.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-b, pages 1–6: “each signed by the site engineer”</span></li>
+<li>On 20.04.2025 the plaintiff raised Invoice No. BGW/114 for Rs. 12,60,000.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-c, page 1: “Rs. 12,60,000”</span></li>
+<li>The defendant has used the slabs and has not paid any part of the price.<span class="ptr">→ pleading, page 3, paragraph 4</span></li>
+<li>On 09.09.2026 the plaintiff sent a demand notice, which the defendant received on 12.09.2026.<span class="ptr">→ pleading, page 3, paragraph 5</span><span class="ptr">→ annexure-d, pages 1–2: “acknowledgment dated 12.09.2026”</span></li>
+<li>The cause of action arose at Kesarkot on 20.05.2025 and the suit is within time.<span class="ptr">→ pleading, page 4, paragraph 6</span></li>
+<li>The suit is valued at Rs. 12,60,000 and court fee is paid on that value.<span class="ptr">→ pleading, page 5, paragraph 7</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 12,60,000”</span></li>
+<li>The matter was filed on 01.12.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 01.12.2026”</span></li>
+<li>Court fee of Rs. 12,600 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 12,600”</span></li>
+</ol><h2>What the checker found</h2>
+<p>9 of 9 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0009 <span>· writ petition · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0009. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person, for filer-cs-0009.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The petitioner owns and cultivates 2 acres 10 guntas of dry land in Survey No. 63/1 of Arkehalli village, Varanhalli Taluk.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-c, page 1: “2 acres 10 guntas, holder Yuvan Hosmande”</span></li>
+<li>The land was mutated in his name under M.R. No. 48/2019-20.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-a, page 1: “M.R. No. 48/2019-20”</span></li>
+<li>By an order dated 13.10.2026 the second respondent cancelled the mutation entry.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-b, pages 1–2: “Order dated 13.10.2026”</span></li>
+<li>The petitioner was given no notice before the order was made and learnt of it on 02.11.2026.<span class="ptr">→ pleading, page 2, paragraph 4</span></li>
+<li>An entry that has stood for seven years cannot be cancelled behind the back of the person it protects.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The cause of action arose in Varanhalli District and the petition is filed at the Principal Seat.<span class="ptr">→ filing-sheet, page 1: “District where the cause of action arose: Varanhalli”</span></li>
+<li>The matter was filed on 19.11.2026.<span class="ptr">→ filing-sheet, page 1: “Date of filing: 19.11.2026”</span></li>
+<li>Court fee of Rs. 500 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 500”</span></li>
+</ol><h2>What the checker found</h2>
+<p>8 of 8 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0010 <span>· civil revision petition · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0010. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person with AI assistance, for filer-cs-0010.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The respondent sued the petitioner in O.S. No. 55/2024 for possession of a shop room at 9, Potters&#x27; Street, Tamravati.<span class="ptr">→ pleading, page 1, paragraph 1</span></li>
+<li>On 03.08.2026 the petitioner could not attend court and the trial court placed him ex parte.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-c, pages 1–2: “order sheet dated 03.08.2026”</span></li>
+<li>On 24.08.2026 he filed I.A. No. 4 to set the ex parte order aside, with a medical certificate for 29.07.2026 to 12.08.2026.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-b, pages 1–3: “medical certificate for 29.07.2026 to 12.08.2026”</span></li>
+<li>By an order dated 19.10.2026 the trial court rejected I.A. No. 4.<span class="ptr">→ pleading, page 2, paragraph 4</span><span class="ptr">→ annexure-a, pages 1–4: “order dated 19.10.2026”</span></li>
+<li>The application was made within three weeks and the respondent did not dispute the illness; the petitioner should not lose his shop without a hearing on the merits.<span class="ptr">→ pleading, page 3, paragraph 5</span></li>
+<li>The order is dated 19.10.2026 and the petition is presented on 30.11.2026, within the time allowed.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Date of filing: 30.11.2026”</span></li>
+<li>Court fee of Rs. 300 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 300”</span></li>
+</ol><h2>What the checker found</h2>
+<p>7 of 7 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0011 <span>· regular first appeal · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0011. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-cs-0011.</p>
+<p>It carries a mandate from filer-cs-0011 to a filing agent (run by an invented agent operator), in force from 2026-11-07 to 2027-05-06, to claim against Hosakere Housing Co-operative Society Limited before hc-navapura/principal-seat in this matter: An appeal against the decree dated 28.09.2026 dismissing the suit O.S. No. 164/2022 for refund of a deposit of Rs. 6,00,000.</p><p>The agent may claim no more than 600,000 INR; it may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>On 09.06.2019 the appellant paid the respondent society Rs. 6,00,000 as a deposit for a house site in its College Road layout.<span class="ptr">→ pleading, page 1, paragraph 1</span><span class="ptr">→ annexure-b, page 1: “Rs. 6,00,000”</span></li>
+<li>No site was allotted, and the appellant sued for refund of the deposit in O.S. No. 164/2022.<span class="ptr">→ pleading, page 1, paragraph 2</span></li>
+<li>By judgment and decree dated 28.09.2026 the trial court dismissed the suit as premature.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-a, pages 1–13: “suit dismissed as premature”</span></li>
+<li>The society&#x27;s own bye-laws allow a member to withdraw a deposit at any time before allotment.<span class="ptr">→ pleading, page 2, paragraph 4</span></li>
+<li>The decree is dated 28.09.2026 and the appeal is presented on 07.12.2026, within the time allowed.<span class="ptr">→ pleading, page 3, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Date of filing: 07.12.2026”</span></li>
+<li>The appeal is valued at Rs. 6,00,000, the amount claimed in the suit, and court fee is paid on that value.<span class="ptr">→ pleading, page 4, paragraph 7</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 6,00,000”</span></li>
+<li>Court fee of Rs. 6,000 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 6,000”</span></li>
+</ol><h2>What the checker found</h2>
+<p>7 of 7 assertions can be followed to the page they cite.</p>
+<p>Mandate signature: valid. The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<details><summary>CS-0012 <span>· regular first appeal · nothing found</span></summary>
+<div class="body">
+<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0012. The court, the parties and every fact are invented.</p>
+<h2>Who prepared it, and on what authority</h2>
+<p>Prepared by a person, for filer-cs-0012.</p>
+<p class="soft">No mandate: none is needed unless an agent files.</p>
+<h2>What it asserts, and where each assertion points</h2><ol>
+<li>The respondent association sued the appellant in O.S. No. 91/2020 for Rs. 4,50,000 said to be arrears of rent for Godown No. 6.<span class="ptr">→ pleading, page 1, paragraph 1</span></li>
+<li>By judgment and decree dated 20.07.2026 the trial court decreed the suit for Rs. 4,50,000 with costs.<span class="ptr">→ pleading, page 1, paragraph 2</span><span class="ptr">→ annexure-a, pages 1–14: “suit decreed for Rs. 4,50,000 with costs”</span></li>
+<li>The association&#x27;s own rent ledger records payments by the appellant that the trial court did not give credit for.<span class="ptr">→ pleading, page 2, paragraph 3</span><span class="ptr">→ annexure-b, pages 1–2</span></li>
+<li>The trial court treated the whole period as one of default, although the godown was closed for repairs by the association for part of it.<span class="ptr">→ pleading, page 2, paragraph 4</span></li>
+<li>The appeal is presented on 30.11.2026, 43 days late, and I.A. No. 1 of 2026 is filed with it to condone the delay.<span class="ptr">→ pleading, page 3, paragraph 5</span><span class="ptr">→ i-a-no-1-of-2026, pages 1–4: “Application to condone a delay of 43 days”</span></li>
+<li>The appellant was in hospital from 02.10.2026 to 06.11.2026 and could not instruct counsel.<span class="ptr">→ pleading, page 3, paragraph 5</span><span class="ptr">→ annexure-c, pages 1–2: “admitted on 02.10.2026 and discharged on 06.11.2026”</span></li>
+<li>The appeal is valued at Rs. 4,50,000, the amount decreed, and court fee is paid on that value and on the application.<span class="ptr">→ pleading, page 4, paragraph 6</span><span class="ptr">→ filing-sheet, page 1: “Valuation: Rs. 4,50,000”</span></li>
+<li>Court fee of Rs. 4,600 has been paid.<span class="ptr">→ filing-sheet, page 1: “Court fee paid: Rs. 4,600”</span></li>
+</ol><h2>What the checker found</h2>
+<p>8 of 8 assertions can be followed to the page they cite.</p>
+<p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
+</div></details>
+<p class="soft">This is a check of structure only. It does not read the documents for meaning, does not apply the forum&#x27;s rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide. Every finding is something for a person to look at. None is a ground for turning a filing away automatically.</p>
+<p class="soft">Generated by scripts/build_demo.py from examples/packets. Early prototype, December 2026.</p>
+</main></body></html>
