@@ -128,7 +128,7 @@ class Validator(PacketCase):
         self.assertEqual(result["findings"], [])
         self.assertEqual((result["traceable"], result["assertions"]), (2, 2))
         self.assertEqual(result["traceability"], 1.0)
-        self.assertEqual(result["not_checked"], {"quotes": 0, "hashes": 0})
+        self.assertEqual(result["not_checked"], {"quotes": 0, "hashes": 0, "mandate_dates": 0, "ceiling": 0})
         self.assertIn("2 of 2 assertions", render(self.packet, result))
 
     def test_quote_match_ignores_line_breaks_but_is_otherwise_exact(self):
@@ -200,7 +200,7 @@ class Validator(PacketCase):
         self.packet["assertions"][0]["evidence"][0]["quote"] = "words that are nowhere"
         result = validate(check(self.packet))
         self.assertEqual(result["findings"], [])
-        self.assertEqual(result["not_checked"], {"quotes": 1, "hashes": 1})
+        self.assertEqual(result["not_checked"], {"quotes": 1, "hashes": 1, "mandate_dates": 0, "ceiling": 0})
         self.assertIn("Not checked", render(self.packet, result))
 
     def test_paper_filing_without_a_hash_is_still_a_packet(self):
@@ -572,7 +572,7 @@ class ExamplePackets(unittest.TestCase):
             result = validate(packet, os.path.join(self.folder(bundle), "docs"))
             found = {kind: count for kind, count in result["counts"].items() if count}
             self.assertEqual(found, EXPECTED[bundle], bundle)
-            self.assertEqual(result["not_checked"], {"quotes": 0, "hashes": 0}, bundle)
+            self.assertEqual(result["not_checked"], {"quotes": 0, "hashes": 0, "mandate_dates": 0, "ceiling": 0}, bundle)
             if EXPECTED_SCORE[bundle]:
                 self.assertEqual((result["traceable"], result["assertions"]), EXPECTED_SCORE[bundle])
             else:

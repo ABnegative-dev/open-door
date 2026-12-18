@@ -149,15 +149,15 @@ def _check_mandate(packet, as_of, add, not_checked):
             "only: " + ", ".join(scope["forums"]) + ".")
     ceiling = scope.get("ceiling")
     if ceiling:
-        claimed = {}
+        claimed, left_out = {}, False
         for assertion in packet["assertions"]:
             value = assertion.get("value") or {}
             if value.get("name") == ceiling["of"] and "amount" in value:
                 if ceiling.get("currency") and value.get("currency") not in (None, ceiling["currency"]):
-                    not_checked["ceiling"] = 1
+                    left_out = True  # an amount in another currency is not compared
                     continue
                 claimed.setdefault(amount_of(value["amount"]), []).append(assertion["id"])
-        if not claimed and "ceiling" not in not_checked:
+        if left_out or not claimed:
             not_checked["ceiling"] = 1
         for amount, ids in sorted(claimed.items()):
             if amount > amount_of(ceiling["amount"]):
@@ -208,7 +208,9 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None, pages=None, d
         papers = _look_at_papers(packet["documents"], docs_dir) if docs_dir else {}
     supplied = bool(docs_dir) or pages is not None
     findings = []
-    not_checked = {"quotes": 0, "hashes": 0}
+    # What could not be checked here. `quotes` and `hashes` count pointers and documents;
+    # `mandate_dates` and `ceiling` are 1 when the mandate has one and it was not compared.
+    not_checked = {"quotes": 0, "hashes": 0, "mandate_dates": 0, "ceiling": 0}
 
     def add(kind, message, assertion=None, checklist_item=None, document_id=None):
         findings.append({
@@ -394,10 +396,10 @@ def render(packet, result):
         if result["not_checked"]["quotes"]:
             skipped.append(f"{result['not_checked']['quotes']} quote(s) could not be looked for "
                            "because no text of the page was available")
-    if result["not_checked"].get("mandate_dates"):
+    if result["not_checked"]["mandate_dates"]:
         skipped.append("the packet gives no filing date and none was given with --as-of, so the "
                        "mandate's dates were not compared")
-    if result["not_checked"].get("ceiling"):
+    if result["not_checked"]["ceiling"]:
         skipped.append("no assertion states an amount, in the ceiling's currency, under the name "
                        "the mandate's ceiling refers to, so the ceiling was not compared")
     if result["declared_checks"]:

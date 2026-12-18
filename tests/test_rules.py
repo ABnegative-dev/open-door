@@ -239,7 +239,7 @@ class PapersInHand(unittest.TestCase):
         self.assertEqual(result["findings"], [])
         self.assertTrue(result["papers_supplied"])
         # No digest was given, so the one document's hash was not compared.
-        self.assertEqual(result["not_checked"], {"quotes": 0, "hashes": 1})
+        self.assertEqual(result["not_checked"], {"quotes": 0, "hashes": 1, "mandate_dates": 0, "ceiling": 0})
 
     def test_a_digest_is_compared_when_given(self):
         packet = check(clean_packet())
