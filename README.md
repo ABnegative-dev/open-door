@@ -1,47 +1,27 @@
 # Open Door
 
-Public rails for claims filed by AI agents: an open layer a court or
-regulator can own and run, so that it can keep its door open when machine-made
-claims start to arrive in volume.
+An open protocol for claims filed by AI agents. It sets out what an agent
+hands over with a claim, so that the court or regulator receiving it can check
+the filing cheaply, and can keep its door open when machine-made claims start
+to arrive in volume.
 
-**Status: early prototype, December 2026.** It runs, it is tested, and it has
-not yet been used by a live court or regulator.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/packet-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/figures/packet-flow-light.svg">
+  <img src="docs/figures/packet-flow-light.svg" width="880" alt="A person signs a mandate. Their agent puts it in a claim packet, points every assertion at a page, and seals the packet. The receiving counter checks the signature, the seal, each pointer and the limits of the mandate, and lists what it finds for an officer.">
+</picture>
 
-## What it does, in one example
+**[File a claim in your browser.](https://abnegative-dev.github.io/open-door/)**
+The page files a small claim in front of you and lets you interfere with it:
+raise the amount past what the person authorised, quote words that are not in
+the bank statement, change the packet after it was sealed. The checker runs in
+the page and shows what a registry officer would be told.
 
-A supplier tells its agent to recover an unpaid invoice of Rs. 3,57,000. The
-agent files a claim for Rs. 3,75,000, cites the invoice for that figure, and
-declares that it checked its own quotes. The claim arrives as a packet
-(`examples/packets/M-03`, synthetic). The validator prints:
+**Status:** working draft 0.2, December 2026. Two implementations that share
+no code agree on 87 conformance vectors. No court or regulator has used it
+yet.
 
-    Traceability: 8 of 9 assertions can be followed to the page they cite (89%).
-
-    Quote not found on that page: 1
-      - Assertion a2 cites page 1 of 'annexure-a' (Annexure A) for the words "Rs. 3,75,000". Those words are not there.
-
-    Outside the mandate: 1
-      - The packet claims 375,000 INR as 'invoice_amount' (in a2, a6). The mandate allows no more than 357,000 INR.
-
-    Declared check contradicted: 1
-      - The packet declares that the check 'quotes_on_cited_pages' was run by agent with the result 'pass'. Run again here, the result is 'fail' (1 finding above).
-
-    Mandate signature: valid
-      - The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.
-
-    Packet seal: valid
-      - The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.
-
-It has not decided who is owed what. It has told a registry officer which page
-to open, that the agent claimed more than it was authorised to, and that the
-agent's own account of its checking does not hold. None of this turns the
-filing away. It is something for a person to look at.
-
-The same examples can be read without running anything: open
-[docs/index.html](docs/index.html) in a browser. It is one static page, built
-by `scripts/build_demo.py` from the example packets and the validator's own
-output.
-
-## The idea
+## The problem
 
 Soon many people will have an AI agent that can write and file a complaint or
 a court claim for them. An institution that receives far more claims than
@@ -49,376 +29,256 @@ before, many of them machine-made, will be tempted to answer with friction:
 logins, fees, fraud flags. Friction of that kind falls hardest on the ordinary
 person filing by hand.
 
-Open Door is the alternative: make every claim cheap to check, and keep
-measuring whether the checking still works. It has three parts.
+Open Door takes the other course. Every claim arrives with what is needed to
+check it cheaply, and the institution keeps measuring whether its checking
+still works. There are three parts.
 
-| Part | What it is | Status |
+| Part | What it is | Where it stands |
 |---|---|---|
-| **Claim packet** | An open format that says, for each thing a filing asserts, which document and page supports it; and, when an agent filed, what the agent was authorised to do, which checks its side says it ran, and who answers for errors. See [SPEC.md](SPEC.md). | Working draft 0.2, with a validator (`opendoor/`) |
-| **Canary** | Planted test claims with known defects, to measure whether the checker, human or AI, still catches errors. See [MANUAL.md](MANUAL.md). | Working prototype (`canary/`) |
+| **Claim packet** | An open format that travels with a filing and says what it asserts, where each assertion is supported, and what the agent was authorised to do. [SPEC.md](SPEC.md) | Draft 0.2, two checkers, 87 vectors |
+| **Canary** | Planted test filings with known defects, to measure whether review, by people or by software, still catches errors. [MANUAL.md](MANUAL.md) | Working prototype |
 | **Observatory** | A public record of how many machine-made claims institutions receive and what becomes of them. | Planned; nothing built |
 
-Everything here is for the institution to run itself. It works with any
-vendor's AI system, or with none. It needs Python 3 and nothing else. Three
-extras are optional and the rest works without them: signing, sealing and
-checking either need the `cryptography` library, checking a packet against
-the JSON Schema needs the `jsonschema` library, and the experimental MCP
-server needs the `mcp` library.
+All of it is for the institution to run itself, with any vendor's AI system or
+with none.
 
-## Quick start
+## What travels with a filing
 
-From this folder, with Python 3.9 or later (tested on 3.9, 3.11 and 3.13).
-Nothing has to be installed. `pip install -e .` adds the commands `opendoor`
-and `canary`, which do the same as `python -m opendoor` and
-`python -m canary`, and `pip install -e ".[signing,schema,agent]"` adds the
-optional libraries as well.
+A claim packet is a JSON document that goes with the filing. It holds four
+things.
 
-Check a claim packet, and describe it for a registry officer:
+- **Assertions.** Each thing the claim says, one at a time, with a pointer to
+  the document and page that supports it and, if the filer wishes, the words
+  relied on.
+- **A mandate**, when an agent files. It is a power of attorney for an agent,
+  and it can be filled in by hand: who gave the authority, to which agent, for
+  which matter and forum, up to what amount, from when to when, whether the
+  agent may settle, and who answers if the packet is wrong. The person may
+  sign it.
+- **Declared checks.** What the filer's side says it checked before filing,
+  and with what result.
+- **A seal.** The signature of the agent's operator over the whole packet, the
+  signed mandate included. Any later change breaks it.
 
-```
-python -m opendoor validate examples/packets/M-03/packet.json --docs examples/packets/M-03/docs
-python -m opendoor summary examples/packets/M-03/packet.json
-```
+Signatures are Ed25519 over the RFC 8785 canonical form of what is signed,
+with a line of context in front, so that a signed mandate can never be passed
+off as a seal. [SPEC.md](SPEC.md) is the full draft. Its first six sections
+are for anyone who files or receives a packet, and the rest are for people who
+write a checker.
 
-Plan a Canary audit, report on it, and ask how many canaries a claim needs:
+## What the receiving side learns
 
-```
-python -m canary plan --queue-size 240 --canaries 12 --seed my-secret-seed --days 10 --answer-key checkslip/sample/answer_key.json
-python -m canary report --plan plan.json --results examples/results.csv
-python -m canary howmany --target-miss-rate 0.05 --confidence 0.95
-```
-
-## The claim packet
-
-A packet is a JSON document that travels with a filing. It lists the filer's
-assertions and, for each one, a pointer: document, page and, if the filer
-wishes, the words relied on. It also records who the claim is for, how the
-packet was prepared (by a person, by a person with AI assistance, or by an
-agent on instruction), what is asked for, and a manifest of the documents.
-[SPEC.md](SPEC.md) is the full draft. Its first six sections are for anyone
-who files or receives a packet, and the rest is for people who write a
-checker.
-
-`validate` checks structure only, and groups what it finds under these
-headings:
-
-- **can't be traced**: an assertion gives no pointer;
-- **points somewhere that doesn't exist**: a document that is not in the
-  manifest, a page beyond its page count, or a file that is missing or is not
-  the one the manifest describes;
-- **quote not found on that page**: the quoted words are not on the cited page;
-- **internally inconsistent**: one named amount or date is given two values;
-- **outside the mandate**: a packet filed by an agent carries no mandate, or
-  steps outside the one it carries (wrong principal, filed before it was
-  issued or after it expired, a forum it does not cover, an amount above its
-  ceiling);
-- **declared check contradicted**: the packet says a check was run and
-  passed, and the same check run here fails (or the reverse).
-
-The mandate is a power of attorney for an agent, fillable by hand: who gave
-the authority, to which agent and operator, for which matter and forum, up to
-what amount, whether the agent may settle and whether it may release any
-other claim, from when to when, how to check it has not been revoked, and who
-answers if the packet is wrong.
-
-A mandate may be signed (Ed25519). `validate` then reports the signature as
-valid, as not matching (the mandate was changed after it was signed), as
-unsigned, or as not checked when the `cryptography` library is missing. A
-signature shows that the mandate was not altered after signing and which key
-signed it. It does not show who holds the key. Tying a key to a person, for
-example through a national e-signature service, is not done; it is on the
-roadmap.
-
-A packet may also be sealed. The seal is a second signature, made by the
-agent side over the whole packet, the signed mandate included. The mandate may
-name the key the principal expects the packet to be sealed with. `validate`
-reports the seal as valid, as not matching (the packet was changed after it
-was sealed), as sealed by a key the mandate does not name, as unsealed, or as
-not checked. The mandate is signed first and the packet sealed afterwards.
+A supplier tells its agent to recover an unpaid invoice of Rs. 3,57,000. The
+agent files a claim for Rs. 3,75,000, cites the invoice for that figure, and
+declares that it checked its own quotes. This is `examples/packets/M-03`. Like
+every example here, it is invented.
 
 ```
-python -m opendoor keygen --out my-keys --name principal
-python -m opendoor keygen --out my-keys --name operator
-python -m opendoor sign-mandate packet.json --key my-keys/principal.private --agent-key my-keys/operator.public --out packet.json
-python -m opendoor seal packet.json --key my-keys/operator.private --out packet.json
-python -m opendoor validate packet.json --trusted-keys my-keys/principal.public
+$ opendoor validate examples/packets/M-03/packet.json --docs examples/packets/M-03/docs
+
+Traceability: 8 of 9 assertions can be followed to the page they cite (89%).
+
+Quote not found on that page: 1
+  - Assertion a2 cites page 1 of 'annexure-a' (Annexure A) for the words "Rs. 3,75,000". Those words are not there.
+
+Outside the mandate: 1
+  - The packet claims 375,000 INR as 'invoice_amount' (in a2, a6). The mandate allows no more than 357,000 INR.
+
+Declared check contradicted: 1
+  - The packet declares that the check 'quotes_on_cited_pages' was run by agent with the result 'pass'. Run again here, the result is 'fail' (1 finding above).
+
+Mandate signature: valid
+  - The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.
+
+Packet seal: valid
+  - The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.
 ```
 
-The examples are signed and sealed with the Ed25519 test keys printed in
-RFC 8032, which are public knowledge and protect nothing. See
-[examples/keys/](examples/keys/README.md).
+The checker has not decided who is owed what. It has told a registry officer
+which page to open, that the agent claimed more than it was authorised to, and
+that the agent's account of its own checking does not hold. None of this turns
+the filing away. A finding is something for a person to look at.
 
-It also gives a traceability score: the share of assertions that can be
-followed to the page they cite. On the sample packet `CS-0006` it prints:
+There are eight kinds of finding: an assertion with no pointer; a pointer to a
+document or page that does not exist; quoted words that are not on the cited
+page; one named amount or date given two values; a step outside the mandate; a
+declared check that fails when it is run again; a mandate changed after it was
+signed; and a packet changed after it was sealed, or sealed with a key the
+mandate does not name.
 
-> Traceability: 8 of 9 assertions can be followed to the page they cite (89%).
->
-> Quote not found on that page: 1
->   - Assertion a2 cites page 1 of 'annexure-a' (Annexure A) for the words "Rs. 3,75,000". Those words are not there.
+What structure cannot see matters as much. On the twelve CheckSlip sample
+bundles the checker reports two of the eight planted defects. A short court
+fee, a late appeal, the wrong bench, an unattested affidavit, an unsigned
+vakalatnama and broken page numbering still need a person, or the
+institution's own rules. Whether that review still works is the question
+Canary answers.
 
-The plaint says the invoice was for Rs. 3,75,000. The invoice says
-Rs. 3,57,000. The validator does not know which is right. It knows the words
-are not where the packet says they are, and that is enough to send a person
-to the right page.
+## Two checkers, one set of vectors
 
-`validate` exits with a non-zero status only when the file is not a
-well-formed packet. A low score is never an error, because a packet is an aid
-and not a gate: an institution must not refuse a filing for lacking a packet,
-or for having a poor one.
+A format with one implementation is described by that implementation's
+accidents. So there are two.
 
-| Command | What it does |
+- [`opendoor/`](opendoor) is the reference checker, in Python, on the standard
+  library alone.
+- [`js/`](js/README.md) is a second checker, in JavaScript, which shares no
+  code with the first. It runs in a browser, and it is what the page above
+  runs.
+- [`conformance/`](conformance/README.md) holds 87 vectors. Each is a packet,
+  the papers that go with it, and the result a conforming checker must reach.
+  The page beside them says exactly what is compared, in enough detail to
+  write a runner for a third checker from that page alone.
+- `scripts/fuzz_checkers.py` damages the example packets at random, signs and
+  seals some of them again, and puts every case to both checkers. They must
+  give the same answer to every case, say the same thing about every
+  well-formed packet word for word, and never crash.
+
+Writing the second checker found six places where the draft had left a
+decision to the programming language, among them what counts as white space,
+what counts as a date and how forgiving base64 may be. It also found a
+malformed mandate that crashed the reference. Each is now a rule in the
+specification, with a vector. [js/README.md](js/README.md) has the list.
+
+A packet is written by one side of a dispute and read on someone else's
+screen, so neither checker prints anything from a packet that a terminal would
+act on. Control characters and direction overrides are written out, in the
+form `<U+202E>`.
+
+## Canary: does review still catch anything?
+
+When software starts checking filings, the people who review its work tend to
+agree with it more and look less. Nobody sees this happen, because a mistake
+that is missed leaves no trace.
+
+Canary makes it visible. The registry slips a small number of dummy filings,
+each with a known defect, into its ordinary review queue at positions drawn at
+random. Reviewers do not know which files they are. Every dummy is taken out
+again before it can reach a judge, and the count of those caught becomes one
+sentence:
+
+> With 95% confidence, reviewers miss fewer than 47.07% of defects of this kind.
+
+That is the headline of the worked example in [`examples/`](examples), where
+reviewers caught seven of eight. Seven of eight sounds good. The bound says
+that eight canaries prove very little, which is the reason for having a bound.
+It takes 59 canaries, all of them caught, to support "fewer than 5%".
+
+The reviewer under audit can be a person, an AI system, or a person working
+behind one. [MANUAL.md](MANUAL.md) is written for a registrar.
+[docs/statistics.md](docs/statistics.md) gives the arithmetic: the exact
+binomial bound, why the plan has to be fixed before the audit starts, and the
+sequential test behind `canary watch`, with the error rates it really has.
+
+CheckSlip ([`checkslip/`](checkslip)) is the companion test set: synthetic
+filings with planted defects and an answer key. A sample of twelve is
+included.
+
+## Try it
+
+```
+python -m pip install -e ".[signing]"
+opendoor validate examples/packets/M-03/packet.json --docs examples/packets/M-03/docs
+opendoor summary examples/packets/M-03/packet.json
+canary howmany --target-miss-rate 0.05 --confidence 0.95
+
+node js/cli.mjs examples/packets/M-05/packet.json --docs examples/packets/M-05/docs
+```
+
+The Python needs version 3.9 or later and nothing else. The `signing` extra
+adds the `cryptography` library, which is needed only to sign, seal and check
+signatures. The JavaScript needs Node 22 and has nothing to install.
+[docs/commands.md](docs/commands.md) lists every command, including the
+experimental tools that let an agent check its own packet before it files. To
+read the examples without running anything, open
+[docs/index.html](docs/index.html).
+
+The tests:
+
+```
+python -m unittest
+python -m opendoor.conformance
+node js/conformance.mjs
+python scripts/fuzz_checkers.py --sentences
+```
+
+## In this repository
+
+| Where | What |
 |---|---|
-| `validate packet.json [--docs DIR] [--as-of YYYY-MM-DD] [--trusted-keys FILE] [--json]` | The structural checks above. With `--docs` it also compares file hashes and looks for quoted words. With `--as-of` it also asks whether the mandate is in force on that day. With `--trusted-keys` it says when a mandate was signed by a key the forum has not been told about. |
-| `keygen --out DIR [--name NAME]` | Makes an Ed25519 key pair: two text files, each the raw key in base64. Needs `cryptography`. |
-| `sign-mandate packet.json --key PRIVATE [--agent-key PUBLIC] --out FILE` | Signs the mandate in a packet. With `--agent-key` the mandate first names that key as the agent key. Needs `cryptography`. |
-| `seal packet.json --key PRIVATE --out FILE` | Seals a packet whose mandate is already signed. Needs `cryptography`. |
-| `summary packet.json` | One paragraph describing the packet for a registry officer. It repeats what the packet says and checks nothing. |
-| `make-packet --bundle B --assertions A --out DIR [--sign-key PRIVATE]` | Builds a packet for a CheckSlip sample bundle from a hand-written assertions file. |
-| `mcp-server` | Offers the checks to an agent as tools (experimental, see below). Needs `mcp`. |
+| [SPEC.md](SPEC.md) | The claim packet, draft 0.2. |
+| [`schema/`](schema) | The shape of a packet as a JSON Schema, for anyone who would rather check packets with their own tools. |
+| [`opendoor/`](opendoor) | The reference checker and its command line. |
+| [`js/`](js/README.md) | The second checker. |
+| [`conformance/`](conformance/README.md) | The vectors both must agree on. |
+| [`site/`](site) | The page that files a claim in the reader's browser. |
+| [`canary/`](canary), [MANUAL.md](MANUAL.md), [docs/statistics.md](docs/statistics.md) | The audit, its manual, and the statistics behind it. |
+| [`checkslip/`](checkslip) | The test set of synthetic filings with planted defects. |
+| [`examples/`](examples/packets/README.md) | Eighteen packets with what the checker says about each, and one audit worked from plan to report. |
+| [CHANGELOG.md](CHANGELOG.md) | What has changed, and what each change breaks. |
 
-The shape of a packet is also written down as a JSON Schema (2020-12) in
-[`schema/claim-packet-0.2.schema.json`](schema/claim-packet-0.2.schema.json),
-for anyone who would rather check packets with their own tools.
+## What it does not do
 
-[conformance/](conformance/README.md) holds 87 test cases for anyone writing
-a checker of their own: each is a packet with the result a checker should
-reach. `python -m opendoor.conformance` runs the reference checker against
-them.
+- **It does not judge claims.** The checker looks at structure and
+  traceability. It never says whether an assertion is true or whether a claim
+  should succeed. Canary never judges what an AI system produced. It measures
+  the review around it.
+- **It does not prove authority.** The checker compares a packet with the
+  mandate it carries. A valid signature shows which key signed, and nothing
+  about who holds that key.
+- **It is not a gate.** Nothing here is meant to give an institution a new
+  reason to turn a filing away, and a filing with no packet at all must still
+  be accepted.
+- **It does not detect AI.** A packet records what the filer says about how it
+  was prepared. That record is for understanding what is arriving, never for
+  penalising it.
+- **It does not score staff.** Canary reports on a process.
+- **It belongs to no vendor.** It neither knows nor cares which system the
+  institution or the filer uses.
 
-[examples/packets/](examples/packets/README.md) holds the twelve CheckSlip
-sample bundles as packets, and six mandate examples, with a table of what
-`validate` reports for each. On the twelve bundles
-it reports two of the eight planted defects and is silent on the other six:
-a short court fee, a late appeal, the wrong bench, an unattested affidavit,
-an unsigned vakalatnama and broken page numbering are not things structure
-can see. Those still need a person, or the institution's own checks. Whether
-that checking still works is what Canary measures.
+## Limits
 
-### How this differs from existing e-filing standards
+- The format is a first draft, written without a court, a regulator or a
+  litigant in the room. [SPEC.md](SPEC.md) lists the open questions on
+  identity, privacy, languages and revocation.
+- Nothing ties a signing key to a person yet. Doing that, for example through
+  a national e-signature service, is on the roadmap.
+- A quote check is only as good as the page text. The sample documents are
+  short typed descriptions and not scanned paper.
+- The Canary bound holds only if reviewers cannot tell canaries from real
+  filings, and only for defects like the ones planted. The sample bundles are
+  plain text and would not pass for real paper.
+- Nothing has been tested in a live court. The examples use invented filings
+  and invented reviewer outcomes.
 
-Court e-filing standards already exist. OASIS LegalXML Electronic Court Filing
-is the best known. They standardise the envelope of a filing: who is filing
-what, in which case, with which documents and fees. They assume that a
-professional wrote what is inside.
+## Beside existing standards
 
-A claim packet describes the inside, and is meant to travel within whatever
-envelope a forum already uses. It replaces none of them.
+Court e-filing standards already exist, and OASIS LegalXML Electronic Court
+Filing is the best known. They standardise the envelope of a filing: who is
+filing what, in which case, with which documents and fees. They assume that a
+professional wrote what is inside. A claim packet describes the inside, and is
+meant to travel within whatever envelope a forum already uses.
 
 Protocols for payments made by agents have begun to use signed mandates to
 record what an agent may spend. A claim packet applies the same idea to a
 claim brought before a court or a regulator.
 
-### Using it from an agent (experimental)
-
-The same checks are offered as tools over the Model Context Protocol, so that
-an agent can check its own packet before it files. This needs the `mcp`
-library and is experimental.
-
-```
-python -m opendoor.mcp_server
-```
-
-An MCP client is pointed at it with a configuration like this, where the
-folder is wherever this repository was cloned:
-
-```json
-{
-  "mcpServers": {
-    "opendoor": {
-      "command": "python",
-      "args": ["-m", "opendoor.mcp_server"],
-      "cwd": "/path/to/this/repository"
-    }
-  }
-}
-```
-
-After `pip install -e ".[agent]"` the command is `opendoor` with the single
-argument `mcp-server`, and no folder is needed.
-
-| Tool | What it does |
-|---|---|
-| `validate_packet` | Takes a packet (and optionally a folder of documents) and returns the same findings as `validate --json`. |
-| `summarise_packet` | Returns the one-paragraph description. |
-| `packet_schema` | Returns the JSON Schema. |
-
-The tools check structure and traceability, as the command line does. They
-never say whether a claim is true.
-
-## Canary
-
-When software starts checking filings for defects, the people who review its
-work tend to agree with it more and look less. Nobody can see this happening,
-because a mistake that is missed leaves no trace.
-
-Canary makes it visible. The registry slips a small number of dummy filings
-with a known defect ("canaries") into its normal review queue. Reviewers do
-not know which files are canaries. Canary records which were caught and
-reports how high the miss rate could be.
-
-1. Prepare a few dummy filings, each with one known defect.
-2. Put them into the ordinary review queue at positions drawn at random.
-3. Let reviewers work as usual, without telling them which files are dummies.
-4. Take every dummy out again before it can reach a judge, and count how many were caught.
-5. Turn the count into one sentence: "With 95% confidence, reviewers miss fewer than X% of defects of this kind."
-
-The report and the manual ([MANUAL.md](MANUAL.md)) are written for a
-registrar, not an engineer.
-
-The companion, **CheckSlip** (`checkslip/`), is a public test set of synthetic
-filings with planted defects and an answer key. A twelve-bundle sample is
-included.
-
-`examples/` holds a full worked run on the twelve sample bundles, with made-up
-reviewer outcomes. Its headline reads:
-
-> With 95% confidence, reviewers miss fewer than 47.07% of defects of this kind.
->
-> Reviewers caught 7 of the 8 defective canaries they were shown.
-
-Seven out of eight sounds good. The bound says that eight canaries prove very
-little, which is the point of having a bound.
-
-### The commands
-
-| Command | What it does |
-|---|---|
-| `plan` | Draws which queue positions (and days) get a canary. The same seed always gives the same plan. Refuses more canaries than files. |
-| `record` | Matches a CSV of reviewer outcomes to the plan and writes the matched record. |
-| `report` | Writes the report: seeded, caught, missed, catch rate, upper bound on the miss rate, breakdown by defect type, share of canaries where the reviewer opened the underlying documents. |
-| `howmany` | Says how many canaries are needed to support a target miss rate, with 0, 1 or 2 misses. |
-| `watch` | A running check as outcomes come in. Says `keep going`, `oversight holding`, or `catch rate has slipped: review before trusting further automation`. |
-
-Run `python -m canary <command> --help` for the options.
-
-#### The results file
-
-One row per reviewed file. Only `file_id` and `flagged` are required.
-
-```
-file_id,flagged,items,seconds,evidence_opened
-CS-0003,yes,5,188,yes
-CS-0006,no,,142,no
-```
-
-`items` lists the checklist items the reviewer objected under, separated by
-semicolons. `evidence_opened` records whether the reviewer opened the
-underlying documents instead of relying on a summary. Rows for files that are
-not in the plan are ignored.
-
-A defective canary counts as **caught** only if the reviewer flagged it and,
-where checklist items were recorded, flagged the item that matches the planted
-defect. Clean canaries are controls: flagging one is counted separately as a
-false alarm.
-
-### The arithmetic, in two sentences
-
-If reviewers really missed a share *p* of defects, the chance of their
-catching all *n* canaries would be (1 − *p*)ⁿ, so the bound is the largest *p*
-for which that chance is still 5%: 4.87% when 60 out of 60 are caught, 0.99%
-when 300 out of 300 are. When some canaries are missed, the same reasoning
-uses the exact binomial distribution (the Clopper–Pearson bound), worked out
-in `canary/stats.py` with no approximation and no outside library.
-
-`watch` uses Wald's sequential probability ratio test, so a registry can stop
-as soon as the evidence is clear either way.
-
-### Canary packets: auditing an AI reviewer as well as a human one
-
-A canary does not have to be a paper bundle. Where filings arrive as packets,
-the canary is a packet with a known defect, and the reviewer under audit can
-be a person, an AI system, or a person working behind one.
-
-```
-python -m canary plan --queue-size 240 --canaries 12 --seed my-secret-seed --days 10 \
-    --answer-key checkslip/sample/answer_key.json --packets examples/packets
-```
-
-`--packets DIR` records, for each canary in the plan, the packet at
-`DIR/<canary id>/packet.json`, and refuses to draw the plan if any canary has
-none. The rest of the audit is unchanged. The results file has one row for
-each file the reviewer dealt with, whoever or whatever the reviewer was, and
-`--label` on `report` can say which reviewer was audited.
-
-Three cautions:
-
-- Plant the defects that structure cannot see. A canary packet whose only
-  fault is a broken pointer tests the validator, not the reviewer.
-- An AI reviewer may give the same answer to the same packet every time. Use
-  many different canaries, not one canary many times, or the count means
-  nothing.
-- The sample packets are marked SYNTHETIC in every file, so any reviewer can
-  tell them apart. They show the mechanics. They are not usable canaries.
-
-## What it is not
-
-- **Not a judge of claims or of AI output.** The validator checks structure
-  and traceability. It never says whether an assertion is true or a claim
-  should succeed. Canary never reads or judges what an AI system produced; it
-  measures the review around it.
-- **Not proof of authority.** The validator compares a packet with the
-  mandate it carries. It does not know whether the mandate is genuine. A
-  valid signature shows which key signed a mandate, not who holds that key.
-- **Not a gate.** Nothing here is meant to give an institution a new reason to
-  turn a filing away.
-- **Not an AI detector.** A packet records what the filer says about how it
-  was prepared. That record is for understanding what is arriving, never for
-  penalising it.
-- **Not tied to any vendor.** It does not know or care which system, if any,
-  the institution or the filer uses.
-- **Not tested in a live court yet.** The examples use invented filings and
-  invented reviewer outcomes.
-- **Not a way to score individual staff.** Canary reports on the process. See
-  the manual.
-
-## Limits you should know about
-
-- The packet format is a first draft written without a court, a regulator or
-  a litigant in the room. [SPEC.md](SPEC.md) lists open questions on identity,
-  signatures, privacy and languages.
-- A quote check is only as good as the page text. The sample documents are
-  short descriptions, not scanned paper.
-- The Canary bound only holds if reviewers cannot tell canaries from real
-  filings. The sample bundles are plain text and would not pass for real paper.
-- It speaks only about defects like the ones planted.
-- It treats each canary as an independent trial. Reviewers who talk to each
-  other about a suspicious file break that assumption.
-- Results are keyed by canary id. Linking a canary to the diary number it was
-  given in the queue is, for now, a list the audit officer keeps by hand.
-
-## Tests
-
-```
-python -m unittest -v
-```
-
-The tests check the bound against known values and against a brute-force
-binomial sum, check that plans are reproducible, run both command lines end to
-end, exercise every kind of validator finding, run the conformance vectors,
-and regenerate every file in `examples/` to confirm it is real output. Tests
-that need `cryptography`, `jsonschema` or `mcp` are skipped when the library
-is not installed. [CHANGELOG.md](CHANGELOG.md) lists what has changed.
-
 ## Roadmap
 
-1. **Packet draft 0.3.** Take the draft to registry staff, legal aid lawyers
-   and people who have filed for themselves, and change it.
+1. **Draft 0.3.** Take the draft to registry staff, legal aid lawyers and
+   people who have filed for themselves, and change it.
 2. **Reviewer study.** Find out, with real reviewers and CheckSlip bundles,
-   whether canaries can be made indistinguishable and what catch rates look
+   whether canaries can be made indistinguishable, and what catch rates look
    like with and without AI assistance.
-3. **Manual in English and the registry's working language.** Finish [MANUAL.md](MANUAL.md) with
-   registry staff and translate it.
-4. **First registry trial.** One registry, one audit, published method and
-   results.
+3. **The manual in the registry's working language.** Finish
+   [MANUAL.md](MANUAL.md) with registry staff and translate it.
+4. **A first registry trial.** One registry, one audit, with the method and
+   the results published.
 5. **Keys tied to people.** Work out, with one forum, how a signing key is
-   bound to the person who gave the mandate, for example through a national
-   e-signature service, and how a mandate is revoked.
-6. **Observatory.** Agree with one institution what it is willing to count
-   and publish about machine-made claims.
+   bound to the person who gave the mandate, and how a mandate is revoked.
+6. **Observatory.** Agree with one institution what it is willing to count and
+   publish about machine-made claims.
 
 ## Licence
 
-Code: [Apache License 2.0](LICENSE).
-The CheckSlip sample data in `checkslip/`, and the example packets built from
-it in `examples/packets/`, are released under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code: [Apache License 2.0](LICENSE). The CheckSlip sample data in `checkslip/`
+and the example packets built from it in `examples/packets/` are released
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -40,6 +40,23 @@ SPEC.md and the conformance vectors alone.
   with the result a checker should reach, and a runner:
   `python -m opendoor.conformance`. `conformance/README.md` says how a result
   is compared, so that a runner can be written in another language.
+- A second checker, in JavaScript, in `js/`. It shares no code with the
+  reference, has no dependencies, and runs in a browser or in Node 22.
+  `node js/conformance.mjs` runs it against the same vectors, and
+  `node js/cli.mjs` prints what `validate --json` prints.
+- `scripts/fuzz_checkers.py`, which damages the example packets at random,
+  signs and seals some of them again, and puts every case to both checkers.
+  They must give the same answer and, with `--sentences`, word it the same
+  way. This is how the `TypeError` under "Fixed" was found.
+- A page that files a small claim in the reader's browser and lets the reader
+  interfere with it, in `site/`. It runs the JavaScript checker and is served
+  at abnegative-dev.github.io/open-door. `scripts/build_site.py` puts the
+  pages together.
+- `docs/statistics.md`, a note on the statistics behind a Canary audit: the
+  exact bound, the sequential test behind `watch` and the error rates it
+  really has, with two figures drawn by `scripts/make_figures.py`.
+- `docs/commands.md`, every command in one place, and a diagram of what
+  travels with a filing at the top of the README.
 - Two examples, M-05 (a packet changed after it was sealed) and M-06 (a packet
   sealed with a key the mandate does not name).
 - `pyproject.toml`, so that `pip install -e .` gives the commands `opendoor`
@@ -98,8 +115,16 @@ SPEC.md and the conformance vectors alone.
   checker already read and the draft did not mention. It calls a mandate
   "expected" for a packet filed by an agent, because a missing mandate is a
   finding and the packet is still well formed.
-- README.md says Python 3.9 or later, the oldest version the tests are run
-  on. It said 3.8.
+- README.md is rewritten and much shorter. The tables of commands, the
+  results file and the notes on canaries that are packets have moved to
+  `docs/commands.md`. It says Python 3.9 or later, the oldest version the
+  tests are run on. It said 3.8.
+- MANUAL.md says to choose the number of canaries, and how many may be
+  missed, before the audit starts. An audit that is extended after a miss
+  reports "fewer than 5%" nearly twice as often as it should. It also says
+  that `oversight holding` is a smaller claim than the bound.
+- `docs/index.html`, the plain page of examples, is set in the same type and
+  colours as the page that files a claim. It still loads nothing.
 
 ### Fixed
 

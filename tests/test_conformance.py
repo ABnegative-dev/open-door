@@ -167,7 +167,7 @@ class Vectors(unittest.TestCase):
             self.assertIn(f"the {len(words)} characters  {words}  and a line feed", spec)
 
     def test_top_readme_and_changelog_count_the_vectors(self):
-        for file_name, sentence in (("README.md", "holds {} test cases"),
+        for file_name, sentence in (("README.md", "holds {} vectors"),
                                     ("CHANGELOG.md", "`conformance/vectors/`, {} of them")):
             with open(os.path.join(ROOT, file_name), encoding="utf-8") as handle:
                 self.assertIn(sentence.format(len(self.vectors)), handle.read(), file_name)
