@@ -19,6 +19,7 @@ from scripts import build_conformance
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VECTORS = os.path.join(ROOT, "conformance", "vectors")
 README = os.path.join(ROOT, "conformance", "README.md")
+SPEC = os.path.join(ROOT, "SPEC.md")
 
 KINDS = {kind for kind, _ in HEADINGS}
 SIGNATURE_STATUSES = {signing.UNSIGNED, signing.VALID, signing.NO_MATCH, signing.UNLISTED}
@@ -152,6 +153,18 @@ class Vectors(unittest.TestCase):
         identifiers |= set(conformance.NOT_CHECKED) | MEMBERS | (EXPECTED - {"well_formed"})
         for identifier in identifiers:
             self.assertIn(f"`{identifier}", readme, identifier)
+
+    def test_spec_counts_the_vectors_and_names_every_identifier(self):
+        with open(SPEC, encoding="utf-8") as handle:
+            spec = handle.read()
+        self.assertIn(f"There are {len(self.vectors)}.", spec)
+        for identifier in KINDS | SIGNATURE_STATUSES | SEAL_STATUSES | {signing.NOT_CHECKED}:
+            self.assertIn(f"`{identifier}`", spec, identifier)
+        for count in conformance.NOT_CHECKED:
+            self.assertIn(f"`not_checked.{count}`", spec, count)
+        for context in (signing.MANDATE_CONTEXT, signing.SEAL_CONTEXT):
+            words = context.decode("ascii").rstrip("\n")
+            self.assertIn(f"the {len(words)} characters  {words}  and a line feed", spec)
 
 
 class Runner(unittest.TestCase):
