@@ -1,0 +1,155 @@
+{
+  "name": "signed-01-signed-and-sealed",
+  "description": "The principal signed the mandate and the agent's operator sealed the packet with the key the mandate names. The forum has been told about the principal's key. 'signed_text' gives the exact text each signature was made over.",
+  "packet": {
+    "packet_version": "0.2",
+    "filer": {
+      "id": "filer-vector",
+      "jurisdiction": "Navapura (fictional)"
+    },
+    "prepared_by": {
+      "mode": "agent_on_instruction",
+      "tool": "a filing agent"
+    },
+    "human_review": {
+      "reviewed": true
+    },
+    "forum": {
+      "id": "consumer-forum/navapura",
+      "case_type": "consumer_complaint"
+    },
+    "relief_sought": [
+      "Refund the second charge of Rs. 1,499."
+    ],
+    "assertions": [
+      {
+        "id": "a1",
+        "type": "amount",
+        "statement": "The merchant took Rs. 1,499 a second time on 03.11.2026.",
+        "value": {
+          "name": "refund_claimed",
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "evidence": [
+          {
+            "document_id": "statement",
+            "page": 1,
+            "quote": "03.11.2026 QUICKMART SUBSCRIPTION 1,499.00"
+          }
+        ]
+      },
+      {
+        "id": "a2",
+        "type": "date",
+        "statement": "The filer asked the merchant for a refund on 04.11.2026.",
+        "value": {
+          "name": "refund_requested",
+          "date": "2026-11-04"
+        },
+        "evidence": [
+          {
+            "document_id": "letter",
+            "page": 1,
+            "quote": "Please refund the second charge of Rs. 1,499 made on 03.11.2026."
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "statement",
+        "title": "Card statement",
+        "page_count": 2
+      },
+      {
+        "id": "letter",
+        "title": "Letter to the merchant",
+        "page_count": 1
+      }
+    ],
+    "filed_on": "2026-11-09",
+    "mandate": {
+      "principal": "filer-vector",
+      "agent": {
+        "name": "a filing agent",
+        "operator": "an invented agent operator",
+        "key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
+      },
+      "scope": {
+        "forums": [
+          "consumer-forum/navapura"
+        ],
+        "respondent": "Quickmart",
+        "matter": "Recover the second charge of Rs. 1,499 made on 03.11.2026.",
+        "ceiling": {
+          "amount": 1499,
+          "currency": "INR",
+          "of": "refund_claimed"
+        }
+      },
+      "may_settle": {
+        "allowed": true,
+        "floor": {
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "may_release_other_claims": false
+      },
+      "issued": "2026-11-05",
+      "expires": "2027-02-05",
+      "revocation": "Ask the principal. This vector has no register of withdrawn mandates.",
+      "answerable": {
+        "who": "principal"
+      },
+      "signature": {
+        "alg": "Ed25519",
+        "public_key": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+        "value": "Mp+9FajrEIxdFebyxWK4IIzMBQxuYaTnNlu2b5RJF5ELis23x5yWh5MsbBS1nwZmZkSvhGbVgv4QTajVA6rkDA=="
+      }
+    },
+    "seal": {
+      "alg": "Ed25519",
+      "public_key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw=",
+      "value": "0mgS3+YKSkOwY9AoqwrzM0SG3cjvvKYYy4VUCR5CSSNT3wTbczDwhcYd4XWLH0HAHay4yUfN44ad2t4sK1piAg=="
+    }
+  },
+  "documents": {
+    "statement": [
+      "Card statement (synthetic)\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00",
+      "Closing balance 20,312.00"
+    ],
+    "letter": [
+      "04.11.2026\nPlease refund the second charge of Rs. 1,499 made on 03.11.2026."
+    ]
+  },
+  "options": {
+    "trusted_keys": [
+      "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo="
+    ]
+  },
+  "signed_text": {
+    "mandate": "open-door/mandate/0.2\n{\"agent\":{\"key\":\"PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw=\",\"name\":\"a filing agent\",\"operator\":\"an invented agent operator\"},\"answerable\":{\"who\":\"principal\"},\"expires\":\"2027-02-05\",\"issued\":\"2026-11-05\",\"may_settle\":{\"allowed\":true,\"floor\":{\"amount\":1499,\"currency\":\"INR\"},\"may_release_other_claims\":false},\"principal\":\"filer-vector\",\"revocation\":\"Ask the principal. This vector has no register of withdrawn mandates.\",\"scope\":{\"ceiling\":{\"amount\":1499,\"currency\":\"INR\",\"of\":\"refund_claimed\"},\"forums\":[\"consumer-forum/navapura\"],\"matter\":\"Recover the second charge of Rs. 1,499 made on 03.11.2026.\",\"respondent\":\"Quickmart\"}}",
+    "seal": "open-door/seal/0.2\n{\"assertions\":[{\"evidence\":[{\"document_id\":\"statement\",\"page\":1,\"quote\":\"03.11.2026 QUICKMART SUBSCRIPTION 1,499.00\"}],\"id\":\"a1\",\"statement\":\"The merchant took Rs. 1,499 a second time on 03.11.2026.\",\"type\":\"amount\",\"value\":{\"amount\":1499,\"currency\":\"INR\",\"name\":\"refund_claimed\"}},{\"evidence\":[{\"document_id\":\"letter\",\"page\":1,\"quote\":\"Please refund the second charge of Rs. 1,499 made on 03.11.2026.\"}],\"id\":\"a2\",\"statement\":\"The filer asked the merchant for a refund on 04.11.2026.\",\"type\":\"date\",\"value\":{\"date\":\"2026-11-04\",\"name\":\"refund_requested\"}}],\"documents\":[{\"id\":\"statement\",\"page_count\":2,\"title\":\"Card statement\"},{\"id\":\"letter\",\"page_count\":1,\"title\":\"Letter to the merchant\"}],\"filed_on\":\"2026-11-09\",\"filer\":{\"id\":\"filer-vector\",\"jurisdiction\":\"Navapura (fictional)\"},\"forum\":{\"case_type\":\"consumer_complaint\",\"id\":\"consumer-forum/navapura\"},\"human_review\":{\"reviewed\":true},\"mandate\":{\"agent\":{\"key\":\"PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw=\",\"name\":\"a filing agent\",\"operator\":\"an invented agent operator\"},\"answerable\":{\"who\":\"principal\"},\"expires\":\"2027-02-05\",\"issued\":\"2026-11-05\",\"may_settle\":{\"allowed\":true,\"floor\":{\"amount\":1499,\"currency\":\"INR\"},\"may_release_other_claims\":false},\"principal\":\"filer-vector\",\"revocation\":\"Ask the principal. This vector has no register of withdrawn mandates.\",\"scope\":{\"ceiling\":{\"amount\":1499,\"currency\":\"INR\",\"of\":\"refund_claimed\"},\"forums\":[\"consumer-forum/navapura\"],\"matter\":\"Recover the second charge of Rs. 1,499 made on 03.11.2026.\",\"respondent\":\"Quickmart\"},\"signature\":{\"alg\":\"Ed25519\",\"public_key\":\"11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=\",\"value\":\"Mp+9FajrEIxdFebyxWK4IIzMBQxuYaTnNlu2b5RJF5ELis23x5yWh5MsbBS1nwZmZkSvhGbVgv4QTajVA6rkDA==\"}},\"packet_version\":\"0.2\",\"prepared_by\":{\"mode\":\"agent_on_instruction\",\"tool\":\"a filing agent\"},\"relief_sought\":[\"Refund the second charge of Rs. 1,499.\"]}"
+  },
+  "expected": {
+    "well_formed": true,
+    "assertions": 2,
+    "traceable": 2,
+    "untraceable": [],
+    "findings": [],
+    "mandate_signature": {
+      "status": "valid"
+    },
+    "seal": {
+      "status": "valid"
+    },
+    "declared_checks": [],
+    "not_checked": {
+      "quotes": 0,
+      "hashes": 2,
+      "mandate_dates": 0,
+      "ceiling": 0
+    }
+  }
+}

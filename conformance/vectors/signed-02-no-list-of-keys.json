@@ -1,0 +1,146 @@
+{
+  "name": "signed-02-no-list-of-keys",
+  "description": "The same packet, and the forum gives no list of keys. The signature is reported as valid: the mandate is the mandate that was signed. Whose key it is, nobody has said.",
+  "packet": {
+    "packet_version": "0.2",
+    "filer": {
+      "id": "filer-vector",
+      "jurisdiction": "Navapura (fictional)"
+    },
+    "prepared_by": {
+      "mode": "agent_on_instruction",
+      "tool": "a filing agent"
+    },
+    "human_review": {
+      "reviewed": true
+    },
+    "forum": {
+      "id": "consumer-forum/navapura",
+      "case_type": "consumer_complaint"
+    },
+    "relief_sought": [
+      "Refund the second charge of Rs. 1,499."
+    ],
+    "assertions": [
+      {
+        "id": "a1",
+        "type": "amount",
+        "statement": "The merchant took Rs. 1,499 a second time on 03.11.2026.",
+        "value": {
+          "name": "refund_claimed",
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "evidence": [
+          {
+            "document_id": "statement",
+            "page": 1,
+            "quote": "03.11.2026 QUICKMART SUBSCRIPTION 1,499.00"
+          }
+        ]
+      },
+      {
+        "id": "a2",
+        "type": "date",
+        "statement": "The filer asked the merchant for a refund on 04.11.2026.",
+        "value": {
+          "name": "refund_requested",
+          "date": "2026-11-04"
+        },
+        "evidence": [
+          {
+            "document_id": "letter",
+            "page": 1,
+            "quote": "Please refund the second charge of Rs. 1,499 made on 03.11.2026."
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "statement",
+        "title": "Card statement",
+        "page_count": 2
+      },
+      {
+        "id": "letter",
+        "title": "Letter to the merchant",
+        "page_count": 1
+      }
+    ],
+    "filed_on": "2026-11-09",
+    "mandate": {
+      "principal": "filer-vector",
+      "agent": {
+        "name": "a filing agent",
+        "operator": "an invented agent operator",
+        "key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
+      },
+      "scope": {
+        "forums": [
+          "consumer-forum/navapura"
+        ],
+        "respondent": "Quickmart",
+        "matter": "Recover the second charge of Rs. 1,499 made on 03.11.2026.",
+        "ceiling": {
+          "amount": 1499,
+          "currency": "INR",
+          "of": "refund_claimed"
+        }
+      },
+      "may_settle": {
+        "allowed": true,
+        "floor": {
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "may_release_other_claims": false
+      },
+      "issued": "2026-11-05",
+      "expires": "2027-02-05",
+      "revocation": "Ask the principal. This vector has no register of withdrawn mandates.",
+      "answerable": {
+        "who": "principal"
+      },
+      "signature": {
+        "alg": "Ed25519",
+        "public_key": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+        "value": "Mp+9FajrEIxdFebyxWK4IIzMBQxuYaTnNlu2b5RJF5ELis23x5yWh5MsbBS1nwZmZkSvhGbVgv4QTajVA6rkDA=="
+      }
+    },
+    "seal": {
+      "alg": "Ed25519",
+      "public_key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw=",
+      "value": "0mgS3+YKSkOwY9AoqwrzM0SG3cjvvKYYy4VUCR5CSSNT3wTbczDwhcYd4XWLH0HAHay4yUfN44ad2t4sK1piAg=="
+    }
+  },
+  "documents": {
+    "statement": [
+      "Card statement (synthetic)\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00",
+      "Closing balance 20,312.00"
+    ],
+    "letter": [
+      "04.11.2026\nPlease refund the second charge of Rs. 1,499 made on 03.11.2026."
+    ]
+  },
+  "expected": {
+    "well_formed": true,
+    "assertions": 2,
+    "traceable": 2,
+    "untraceable": [],
+    "findings": [],
+    "mandate_signature": {
+      "status": "valid"
+    },
+    "seal": {
+      "status": "valid"
+    },
+    "declared_checks": [],
+    "not_checked": {
+      "quotes": 0,
+      "hashes": 2,
+      "mandate_dates": 0,
+      "ceiling": 0
+    }
+  }
+}

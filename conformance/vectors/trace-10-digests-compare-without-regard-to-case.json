@@ -1,0 +1,103 @@
+{
+  "name": "trace-10-digests-compare-without-regard-to-case",
+  "description": "The packet writes one SHA-256 in capital letters and the receiving system writes it in small letters. They are the same digest. The letter's digest was not supplied, so one file was not compared.",
+  "packet": {
+    "packet_version": "0.2",
+    "filer": {
+      "id": "filer-vector",
+      "jurisdiction": "Navapura (fictional)"
+    },
+    "prepared_by": {
+      "mode": "person"
+    },
+    "human_review": {
+      "reviewed": true
+    },
+    "forum": {
+      "id": "consumer-forum/navapura",
+      "case_type": "consumer_complaint"
+    },
+    "relief_sought": [
+      "Refund the second charge of Rs. 1,499."
+    ],
+    "assertions": [
+      {
+        "id": "a1",
+        "type": "amount",
+        "statement": "The merchant took Rs. 1,499 a second time on 03.11.2026.",
+        "value": {
+          "name": "refund_claimed",
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "evidence": [
+          {
+            "document_id": "statement",
+            "page": 1,
+            "quote": "03.11.2026 QUICKMART SUBSCRIPTION 1,499.00"
+          }
+        ]
+      },
+      {
+        "id": "a2",
+        "type": "date",
+        "statement": "The filer asked the merchant for a refund on 04.11.2026.",
+        "value": {
+          "name": "refund_requested",
+          "date": "2026-11-04"
+        },
+        "evidence": [
+          {
+            "document_id": "letter",
+            "page": 1,
+            "quote": "Please refund the second charge of Rs. 1,499 made on 03.11.2026."
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "statement",
+        "title": "Card statement",
+        "page_count": 2,
+        "sha256": "3B2A91AA6234CE76A65000BFC59855012C25C55FC83D94C9E2754586E7C690DD"
+      },
+      {
+        "id": "letter",
+        "title": "Letter to the merchant",
+        "page_count": 1,
+        "sha256": "bc5551f736eccd77181d8cd9c3a9f909d338c74e4eb6de67b401d2a013428ddf"
+      }
+    ]
+  },
+  "documents": {
+    "statement": [
+      "Card statement (synthetic)\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00",
+      "Closing balance 20,312.00"
+    ],
+    "letter": [
+      "04.11.2026\nPlease refund the second charge of Rs. 1,499 made on 03.11.2026."
+    ]
+  },
+  "digests": {
+    "statement": "3b2a91aa6234ce76a65000bfc59855012c25c55fc83d94c9e2754586e7c690dd"
+  },
+  "expected": {
+    "well_formed": true,
+    "assertions": 2,
+    "traceable": 2,
+    "untraceable": [],
+    "findings": [],
+    "mandate_signature": null,
+    "seal": {
+      "status": "unsealed"
+    },
+    "declared_checks": [],
+    "not_checked": {
+      "quotes": 0,
+      "hashes": 1,
+      "mandate_dates": 0,
+      "ceiling": 0
+    }
+  }
+}

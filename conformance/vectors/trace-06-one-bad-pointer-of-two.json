@@ -1,0 +1,111 @@
+{
+  "name": "trace-06-one-bad-pointer-of-two",
+  "description": "An assertion with one pointer that resolves and one that does not. It counts as traceable only if every pointer resolves.",
+  "packet": {
+    "packet_version": "0.2",
+    "filer": {
+      "id": "filer-vector",
+      "jurisdiction": "Navapura (fictional)"
+    },
+    "prepared_by": {
+      "mode": "person"
+    },
+    "human_review": {
+      "reviewed": true
+    },
+    "forum": {
+      "id": "consumer-forum/navapura",
+      "case_type": "consumer_complaint"
+    },
+    "relief_sought": [
+      "Refund the second charge of Rs. 1,499."
+    ],
+    "assertions": [
+      {
+        "id": "a1",
+        "type": "amount",
+        "statement": "The merchant took Rs. 1,499 a second time on 03.11.2026.",
+        "value": {
+          "name": "refund_claimed",
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "evidence": [
+          {
+            "document_id": "statement",
+            "page": 1,
+            "quote": "03.11.2026 QUICKMART SUBSCRIPTION 1,499.00"
+          },
+          {
+            "document_id": "letter",
+            "page": 4
+          }
+        ]
+      },
+      {
+        "id": "a2",
+        "type": "date",
+        "statement": "The filer asked the merchant for a refund on 04.11.2026.",
+        "value": {
+          "name": "refund_requested",
+          "date": "2026-11-04"
+        },
+        "evidence": [
+          {
+            "document_id": "letter",
+            "page": 1,
+            "quote": "Please refund the second charge of Rs. 1,499 made on 03.11.2026."
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "statement",
+        "title": "Card statement",
+        "page_count": 2
+      },
+      {
+        "id": "letter",
+        "title": "Letter to the merchant",
+        "page_count": 1
+      }
+    ]
+  },
+  "documents": {
+    "statement": [
+      "Card statement (synthetic)\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00\n03.11.2026 QUICKMART SUBSCRIPTION 1,499.00",
+      "Closing balance 20,312.00"
+    ],
+    "letter": [
+      "04.11.2026\nPlease refund the second charge of Rs. 1,499 made on 03.11.2026."
+    ]
+  },
+  "expected": {
+    "well_formed": true,
+    "assertions": 2,
+    "traceable": 1,
+    "untraceable": [
+      "a1"
+    ],
+    "findings": [
+      {
+        "kind": "points_nowhere",
+        "assertion": "a1",
+        "checklist_item": null,
+        "document_id": "letter"
+      }
+    ],
+    "mandate_signature": null,
+    "seal": {
+      "status": "unsealed"
+    },
+    "declared_checks": [],
+    "not_checked": {
+      "quotes": 0,
+      "hashes": 2,
+      "mandate_dates": 0,
+      "ceiling": 0
+    }
+  }
+}

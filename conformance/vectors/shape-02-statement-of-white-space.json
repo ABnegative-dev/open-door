@@ -1,0 +1,74 @@
+{
+  "name": "shape-02-statement-of-white-space",
+  "description": "A statement made only of white space (a space, U+00A0, U+2003 and a line feed) is no statement.",
+  "packet": {
+    "packet_version": "0.2",
+    "filer": {
+      "id": "filer-vector",
+      "jurisdiction": "Navapura (fictional)"
+    },
+    "prepared_by": {
+      "mode": "person"
+    },
+    "human_review": {
+      "reviewed": true
+    },
+    "forum": {
+      "id": "consumer-forum/navapura",
+      "case_type": "consumer_complaint"
+    },
+    "relief_sought": [
+      "Refund the second charge of Rs. 1,499."
+    ],
+    "assertions": [
+      {
+        "id": "a1",
+        "type": "amount",
+        "statement": " \u00a0\u2003\n",
+        "value": {
+          "name": "refund_claimed",
+          "amount": 1499,
+          "currency": "INR"
+        },
+        "evidence": [
+          {
+            "document_id": "statement",
+            "page": 1,
+            "quote": "03.11.2026 QUICKMART SUBSCRIPTION 1,499.00"
+          }
+        ]
+      },
+      {
+        "id": "a2",
+        "type": "date",
+        "statement": "The filer asked the merchant for a refund on 04.11.2026.",
+        "value": {
+          "name": "refund_requested",
+          "date": "2026-11-04"
+        },
+        "evidence": [
+          {
+            "document_id": "letter",
+            "page": 1,
+            "quote": "Please refund the second charge of Rs. 1,499 made on 03.11.2026."
+          }
+        ]
+      }
+    ],
+    "documents": [
+      {
+        "id": "statement",
+        "title": "Card statement",
+        "page_count": 2
+      },
+      {
+        "id": "letter",
+        "title": "Letter to the merchant",
+        "page_count": 1
+      }
+    ]
+  },
+  "expected": {
+    "well_formed": false
+  }
+}
