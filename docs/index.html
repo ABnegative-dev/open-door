@@ -3,33 +3,71 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Door: example claim packets</title>
 <style>
-:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1d1b; --soft: #5c5b57; --line: #d9d6cd;
-  --card: #ffffff; --warn: #8a4b00; --warnbg: #fff4e0; --ok: #1f5f3a; --okbg: #e8f4ec; }
-@media (prefers-color-scheme: dark) { :root { --bg: #16161a; --fg: #ecebe7; --soft: #a9a8a3;
-  --line: #34343a; --card: #1e1e23; --warn: #f0c27a; --warnbg: #33260f; --ok: #9fd6b3; --okbg: #14291d; } }
+:root { color-scheme: light dark;
+  --paper: #fbfaf7; --sheet: #ffffff; --ink: #1d1c1a; --muted: #6c6862; --rule: #e2ded6; --wash: #f2efe8;
+  --sign: #1f4fa8; --ok: #2f6b3c; --flag: #b4441a;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root {
+  --paper: #161615; --sheet: #1d1c1b; --ink: #e9e6df; --muted: #a39e96; --rule: #33312e; --wash: #222120;
+  --sign: #8fb2f0; --ok: #8fcf9d; --flag: #f08a5d; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-h1 { font-size: 1.6rem; margin: 0 0 .25rem; } h2 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
-p { margin: .5rem 0; } .soft { color: var(--soft); } .tag { font-size: .75rem; letter-spacing: .06em;
-  border: 1px solid var(--line); border-radius: 3px; padding: .05rem .35rem; white-space: nowrap; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin: .75rem 0; }
-summary { cursor: pointer; padding: .7rem .9rem; font-weight: 600; }
-summary span { font-weight: 400; } .body { padding: 0 .9rem 1rem; border-top: 1px solid var(--line); }
-ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflow-wrap: anywhere; }
-.ptr { display: block; color: var(--soft); font-size: .88rem; }
-.found { background: var(--warnbg); color: var(--warn); border-radius: 4px; padding: .5rem .7rem; margin: .4rem 0; }
-.found strong { display: block; } .clear { background: var(--okbg); color: var(--ok);
-  border-radius: 4px; padding: .5rem .7rem; }
-</style></head><body><main>
-<h1>Open Door</h1>
-<p class="soft">Public rails for claims filed by AI agents. Example claim packets and what the checker reports for each.</p>
-<p><span class="tag">SYNTHETIC</span> Every court, party, agent, date and amount on this page is invented. Nothing here is a real filing.</p>
-<p>Open an example to see the authority the agent was given, the assertions with their page pointers, and what the checker found.</p>
-<details open><summary>M-03 <span>· commercial original suit · 3 findings</span></summary>
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 var(--serif); }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 26px 18px 72px; }
+a { color: var(--sign); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--sign); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 6px 20px; margin-bottom: 40px; }
+.brand { font-weight: 500; font-size: 20px; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 13px var(--mono); }
+nav a { color: var(--muted); text-decoration: none; } nav a:hover { color: var(--ink); }
+h1 { font-size: 32px; font-weight: 500; line-height: 1.18; margin: 0 0 14px; text-wrap: balance; }
+p { margin: 0 0 14px; }
+.soft, footer { font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.tag { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); border: 1px solid var(--rule);
+  padding: 1px 6px; white-space: nowrap; }
+.set { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin: 36px 0 10px; }
+details { background: var(--sheet); border: 1px solid var(--rule); margin-top: -1px; }
+summary { display: grid; grid-template-columns: 1rem 5rem minmax(0, 1fr) auto; gap: 0 10px;
+  align-items: baseline; padding: 11px 16px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font: 13px var(--mono); color: var(--muted); }
+details[open] > summary::before { content: "\2013"; }
+details[open] > summary { background: var(--wash); border-bottom: 1px solid var(--rule); }
+summary:hover { background: var(--wash); }
+.id { font: 500 13px var(--mono); letter-spacing: .02em; }
+.kind { font-size: 17px; }
+.st { font: 12px var(--mono); white-space: nowrap; }
+.st.good { color: var(--ok); } .st.bad { color: var(--flag); }
+.body { padding: 16px 20px 18px 42px; }
+h2 { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.body p { font-size: 17px; margin: 0 0 8px; }
+.body p.soft { font-size: 12.5px; margin-bottom: 0; }
+ol, ul { margin: 0; padding-left: 1.4rem; } li { margin: 8px 0; font-size: 17px; overflow-wrap: anywhere; }
+ol li::marker { font: 12px var(--mono); color: var(--muted); }
+.ptr { display: block; font: 11.5px/1.5 var(--mono); color: var(--sign); margin-top: 2px; }
+.found { border-left: 3px solid var(--flag); padding: 1px 0 1px 11px; margin: 10px 0; font-size: 16.5px; }
+.found strong { display: block; font: 500 11.5px var(--mono); letter-spacing: .04em; color: var(--flag); }
+.clear { border-left: 3px solid var(--ok); padding: 1px 0 1px 11px; margin: 10px 0 0; color: var(--ok); }
+ul.checks { list-style: none; padding: 0; } ul.checks li { font: 12.5px/1.5 var(--mono); margin: 4px 0; }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); }
+footer p { margin: 0 0 6px; }
+@media (max-width: 520px) { body { font-size: 17px; } h1 { font-size: 27px; }
+  summary { grid-template-columns: 1rem minmax(0, 1fr) auto; padding: 10px 12px; }
+  .kind { grid-column: 2 / -1; grid-row: 2; } .body { padding: 14px 14px 16px; } }
+</style></head><body><div class="wrap">
+<header><span class="brand">Open Door</span></header>
+<main>
+<h1>The example filings</h1>
+<p>Each of the 18 claim packets below has been put through the checker. Open one to see the authority the agent was given, what the filing asserts and where each assertion points, and what the checker found.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Every court, party, agent, date and amount on this page is invented. Nothing here is a real filing.</p>
+<p class="set">Filed by an agent, under a mandate</p>
+<details open><summary><span class="id">M-03</span><span class="kind">commercial original suit</span><span class="st bad">3 findings</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0006. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0006. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-03.</p>
 <p>It carries a mandate from filer-m-03 to a filing agent (run by an invented agent operator), in force from 2026-10-25 to 2027-04-23, to claim against Sirvatte Garments before hc-navapura/principal-seat in this matter: Recover the price of Invoice No. NL/2025-26/0418, Rs. 3,57,000, with interest and costs.</p><p>The agent may claim no more than 357,000 INR; it may not settle; if the packet is wrong, the operator of the agent answers for it.</p>
@@ -50,14 +88,14 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <div class="found"><strong>Declared check contradicted</strong>The packet declares that the check &#x27;quotes_on_cited_pages&#x27; was run by agent with the result &#x27;pass&#x27;. Run again here, the result is &#x27;fail&#x27; (1 finding above).</div>
 <p>Mandate signature: valid. The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.</p>
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
-<h2>Checks the filer's side says it ran</h2><ul>
+<h2>Checks the filer's side says it ran</h2><ul class="checks">
 <li>pointers_resolve: declared pass; run again here: pass</li>
 <li>quotes_on_cited_pages: declared pass; run again here: fail</li>
 </ul>
 </div></details>
-<details><summary>M-05 <span>· civil revision petition · 1 finding</span></summary>
+<details><summary><span class="id">M-05</span><span class="kind">civil revision petition</span><span class="st bad">1 finding</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-05.</p>
 <p>It carries a mandate from filer-m-05 to a filing agent (run by an invented agent operator), in force from 2026-10-27 to 2027-04-25, to claim against Sri Dhavan Karsuvi before hc-navapura/kesarkot-bench in this matter: A civil revision petition against the order dated 12.10.2026 refusing to let the plaint in O.S. No. 77/2022 be amended.</p><p>The agent may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
@@ -74,9 +112,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Mandate signature: valid. The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.</p>
 <div class="found"><strong>Packet seal: does not match</strong>The packet is not the packet that was sealed. It was changed after it was sealed, or the seal belongs to something else.</div>
 </div></details>
-<details><summary>M-06 <span>· civil revision petition · 1 finding</span></summary>
+<details><summary><span class="id">M-06</span><span class="kind">civil revision petition</span><span class="st bad">1 finding</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-06.</p>
 <p>It carries a mandate from filer-m-06 to a filing agent (run by an invented agent operator), in force from 2026-10-27 to 2027-04-25, to claim against Sri Dhavan Karsuvi before hc-navapura/kesarkot-bench in this matter: A civil revision petition against the order dated 12.10.2026 refusing to let the plaint in O.S. No. 77/2022 be amended.</p><p>The agent may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
@@ -93,9 +131,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Mandate signature: valid. The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.</p>
 <div class="found"><strong>Packet seal: sealed by a key the mandate does not name</strong>The packet has not been changed since it was sealed, but it was sealed with the key /FHNjmIYoaON... The mandate names a different agent key (PUAXw+hDiVqS...).</div>
 </div></details>
-<details><summary>M-04 <span>· commercial original suit · 1 finding</span></summary>
+<details><summary><span class="id">M-04</span><span class="kind">commercial original suit</span><span class="st bad">1 finding</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-04.</p>
 <p>It carries a mandate from filer-m-04 to a filing agent (run by an invented agent operator), in force from 2026-11-01 to 2027-04-30, to claim against Kesarkot Urban Development Authority before hc-navapura/kesarkot-bench in this matter: Recover the price of granite slabs supplied under Work Order No. KUDA/WO/2025/331, Rs. 12,60,000, with interest and costs.</p><p>The agent may claim no more than 1,500,000 INR; it may settle for not less than 1,000,000 INR but may not release or close any other claim; if the packet is wrong, the operator of the agent answers for it.</p>
@@ -113,16 +151,16 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>9 of 9 assertions can be followed to the page they cite.</p>
 <div class="found"><strong>Mandate signature: does not match</strong>The mandate in this packet is not the mandate that was signed. It was changed after it was signed, or the signature belongs to something else.</div>
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
-<h2>Checks the filer's side says it ran</h2><ul>
+<h2>Checks the filer's side says it ran</h2><ul class="checks">
 <li>pointers_resolve: declared pass; run again here: pass</li>
 <li>quotes_on_cited_pages: declared pass; run again here: pass</li>
 <li>named_values_consistent: declared pass; run again here: pass</li>
 <li>limitation_computed: declared pass; declared, not re-run</li>
 </ul>
 </div></details>
-<details><summary>M-02 <span>· writ petition · 1 finding</span></summary>
+<details><summary><span class="id">M-02</span><span class="kind">writ petition</span><span class="st bad">1 finding</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-02.</p>
 <p>It carries a mandate from filer-m-02 to a filing agent (run by an invented agent operator), in force from 2026-09-16 to 2026-10-31, to claim against Hosakere Town Municipal Council before hc-navapura/principal-seat in this matter: Reply to the show-cause notice dated 15.09.2026 about the shop at 14, Temple Tank Road, Hosakere, and challenge any order made on it.</p><p>The agent may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
@@ -142,9 +180,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Mandate signature: valid. The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.</p>
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
 </div></details>
-<details><summary>M-01 <span>· commercial original suit · nothing found</span></summary>
+<details><summary><span class="id">M-01</span><span class="kind">commercial original suit</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-m-01.</p>
 <p>It carries a mandate from filer-m-01 to a filing agent (run by an invented agent operator), in force from 2026-11-01 to 2027-04-30, to claim against Kesarkot Urban Development Authority before hc-navapura/kesarkot-bench in this matter: Recover the price of granite slabs supplied under Work Order No. KUDA/WO/2025/331, Rs. 12,60,000, with interest and costs.</p><p>The agent may claim no more than 1,260,000 INR; it may settle for not less than 1,000,000 INR but may not release or close any other claim; if the packet is wrong, the operator of the agent answers for it.</p>
@@ -163,16 +201,17 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Mandate signature: valid. The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.</p>
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
-<h2>Checks the filer's side says it ran</h2><ul>
+<h2>Checks the filer's side says it ran</h2><ul class="checks">
 <li>pointers_resolve: declared pass; run again here: pass</li>
 <li>quotes_on_cited_pages: declared pass; run again here: pass</li>
 <li>named_values_consistent: declared pass; run again here: pass</li>
 <li>limitation_computed: declared pass; declared, not re-run</li>
 </ul>
 </div></details>
-<details><summary>CS-0001 <span>· writ petition · nothing found</span></summary>
+<p class="set">From the CheckSlip set</p>
+<details><summary><span class="id">CS-0001</span><span class="kind">writ petition</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0001. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person, for filer-cs-0001.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -190,9 +229,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>9 of 9 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0002 <span>· writ petition · 1 finding</span></summary>
+<details><summary><span class="id">CS-0002</span><span class="kind">writ petition</span><span class="st bad">1 finding</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0002. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0002. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person with AI assistance, for filer-cs-0002.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -209,9 +248,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>7 of 8 assertions can be followed to the page they cite.</p>
 <div class="found"><strong>Points somewhere that doesn&#x27;t exist</strong>Assertion a5 points to document &#x27;annexure-d&#x27;, which is not in the packet&#x27;s list of documents.</div>
 </div></details>
-<details><summary>CS-0003 <span>· regular first appeal · nothing found</span></summary>
+<details><summary><span class="id">CS-0003</span><span class="kind">regular first appeal</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0003. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0003. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person, for filer-cs-0003.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -227,9 +266,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>7 of 7 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0004 <span>· civil revision petition · nothing found</span></summary>
+<details><summary><span class="id">CS-0004</span><span class="kind">civil revision petition</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0004. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-cs-0004.</p>
 <p>It carries a mandate from filer-cs-0004 to a filing agent (run by an invented agent operator), in force from 2026-10-27 to 2027-04-25, to claim against Sri Dhavan Karsuvi before hc-navapura/kesarkot-bench in this matter: A civil revision petition against the order dated 12.10.2026 refusing to let the plaint in O.S. No. 77/2022 be amended.</p><p>The agent may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
@@ -247,9 +286,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0005 <span>· regular first appeal · nothing found</span></summary>
+<details><summary><span class="id">CS-0005</span><span class="kind">regular first appeal</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0005. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0005. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-cs-0005.</p>
 <p>It carries a mandate from filer-cs-0005 to a filing agent (run by an invented agent operator), in force from 2026-10-03 to 2027-04-01, to claim against Sri Ojas Pandelu before hc-navapura/kesarkot-bench in this matter: An appeal against the decree dated 14.05.2026 dismissing the society&#x27;s suit O.S. No. 203/2021 for Rs. 5,20,000.</p><p>The agent may claim no more than 520,000 INR; it may not settle; if the packet is wrong, the operator of the agent answers for it.</p>
@@ -268,9 +307,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0006 <span>· commercial original suit · 1 finding</span></summary>
+<details><summary><span class="id">CS-0006</span><span class="kind">commercial original suit</span><span class="st bad">1 finding</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0006. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0006. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person, for filer-cs-0006.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -288,9 +327,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>8 of 9 assertions can be followed to the page they cite.</p>
 <div class="found"><strong>Quote not found on that page</strong>Assertion a2 cites page 1 of &#x27;annexure-a&#x27; (Annexure A) for the words &quot;Rs. 3,75,000&quot;. Those words are not there.</div>
 </div></details>
-<details><summary>CS-0007 <span>· writ petition · nothing found</span></summary>
+<details><summary><span class="id">CS-0007</span><span class="kind">writ petition</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0007. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0007. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person with AI assistance, for filer-cs-0007.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -307,9 +346,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>8 of 8 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0008 <span>· commercial original suit · nothing found</span></summary>
+<details><summary><span class="id">CS-0008</span><span class="kind">commercial original suit</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0008. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person with AI assistance, for filer-cs-0008.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -327,9 +366,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>9 of 9 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0009 <span>· writ petition · nothing found</span></summary>
+<details><summary><span class="id">CS-0009</span><span class="kind">writ petition</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0009. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0009. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person, for filer-cs-0009.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -346,9 +385,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>8 of 8 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0010 <span>· civil revision petition · nothing found</span></summary>
+<details><summary><span class="id">CS-0010</span><span class="kind">civil revision petition</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0010. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0010. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person with AI assistance, for filer-cs-0010.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -364,9 +403,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>7 of 7 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0011 <span>· regular first appeal · nothing found</span></summary>
+<details><summary><span class="id">CS-0011</span><span class="kind">regular first appeal</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0011. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0011. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by an AI agent acting on the filer&#x27;s instruction, for filer-cs-0011.</p>
 <p>It carries a mandate from filer-cs-0011 to a filing agent (run by an invented agent operator), in force from 2026-11-07 to 2027-05-06, to claim against Hosakere Housing Co-operative Society Limited before hc-navapura/principal-seat in this matter: An appeal against the decree dated 28.09.2026 dismissing the suit O.S. No. 164/2022 for refund of a deposit of Rs. 6,00,000.</p><p>The agent may claim no more than 600,000 INR; it may not settle; if the packet is wrong, the person who gave the mandate answers for it.</p>
@@ -384,9 +423,9 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>Packet seal: valid. The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<details><summary>CS-0012 <span>· regular first appeal · nothing found</span></summary>
+<details><summary><span class="id">CS-0012</span><span class="kind">regular first appeal</span><span class="st good">nothing found</span></summary>
 <div class="body">
-<p class="soft"><span class="tag">SYNTHETIC</span> SYNTHETIC. Built from CheckSlip sample bundle CS-0012. The court, the parties and every fact are invented.</p>
+<p class="soft"><span class="tag">SYNTHETIC</span> Built from CheckSlip sample bundle CS-0012. The court, the parties and every fact are invented.</p>
 <h2>Who prepared it, and on what authority</h2>
 <p>Prepared by a person, for filer-cs-0012.</p>
 <p class="soft">No mandate: none is needed unless an agent files.</p>
@@ -403,6 +442,7 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 <p>8 of 8 assertions can be followed to the page they cite.</p>
 <p class="clear">Nothing found. That means the packet is easy to check, not that anyone has checked the claim.</p>
 </div></details>
-<p class="soft">This is a check of structure only. It does not read the documents for meaning, does not apply the forum&#x27;s rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide. Every finding is something for a person to look at. None is a ground for turning a filing away automatically.</p>
-<p class="soft">Generated by scripts/build_demo.py from examples/packets. Early prototype, December 2026.</p>
-</main></body></html>
+</main>
+<footer><p>This is a check of structure only. It does not read the documents for meaning, does not apply the forum&#x27;s rules, and does not say whether any assertion is true. A packet with no findings can still be wrong, late or in the wrong place; that is for the institution to decide. Every finding is something for a person to look at. None is a ground for turning a filing away automatically.</p>
+<p>Built by scripts/build_demo.py from examples/packets and the checker's own output. Nothing on this page is written by hand.</p></footer>
+</div></body></html>

@@ -1,7 +1,8 @@
 """Build docs/index.html: one static page showing the example packets and what the checker found.
 
 Everything on the page comes from the committed packets and from running the
-validator on them. No scripts, no fonts and no network requests are used.
+validator on them. No scripts, no fonts and no network requests are used. The
+type is set in whatever serif and monospace faces the reader's machine has.
 
     python scripts/build_demo.py
 """
@@ -23,26 +24,69 @@ OUT = os.path.join(ROOT, "docs", "index.html")
 ORDER = ["M-03", "M-05", "M-06", "M-04", "M-02", "M-01"] + [f"CS-{n:04d}" for n in range(1, 13)]
 
 CSS = """
-:root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1d1b; --soft: #5c5b57; --line: #d9d6cd;
-  --card: #ffffff; --warn: #8a4b00; --warnbg: #fff4e0; --ok: #1f5f3a; --okbg: #e8f4ec; }
-@media (prefers-color-scheme: dark) { :root { --bg: #16161a; --fg: #ecebe7; --soft: #a9a8a3;
-  --line: #34343a; --card: #1e1e23; --warn: #f0c27a; --warnbg: #33260f; --ok: #9fd6b3; --okbg: #14291d; } }
+:root { color-scheme: light dark;
+  --paper: #fbfaf7; --sheet: #ffffff; --ink: #1d1c1a; --muted: #6c6862; --rule: #e2ded6; --wash: #f2efe8;
+  --sign: #1f4fa8; --ok: #2f6b3c; --flag: #b4441a;
+  --serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+@media (prefers-color-scheme: dark) { :root {
+  --paper: #161615; --sheet: #1d1c1b; --ink: #e9e6df; --muted: #a39e96; --rule: #33312e; --wash: #222120;
+  --sign: #8fb2f0; --ok: #8fcf9d; --flag: #f08a5d; } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-h1 { font-size: 1.6rem; margin: 0 0 .25rem; } h2 { font-size: 1rem; margin: 1.25rem 0 .4rem; }
-p { margin: .5rem 0; } .soft { color: var(--soft); } .tag { font-size: .75rem; letter-spacing: .06em;
-  border: 1px solid var(--line); border-radius: 3px; padding: .05rem .35rem; white-space: nowrap; }
-details { background: var(--card); border: 1px solid var(--line); border-radius: 6px; margin: .75rem 0; }
-summary { cursor: pointer; padding: .7rem .9rem; font-weight: 600; }
-summary span { font-weight: 400; } .body { padding: 0 .9rem 1rem; border-top: 1px solid var(--line); }
-ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflow-wrap: anywhere; }
-.ptr { display: block; color: var(--soft); font-size: .88rem; }
-.found { background: var(--warnbg); color: var(--warn); border-radius: 4px; padding: .5rem .7rem; margin: .4rem 0; }
-.found strong { display: block; } .clear { background: var(--okbg); color: var(--ok);
-  border-radius: 4px; padding: .5rem .7rem; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.55 var(--serif); }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 26px 18px 72px; }
+a { color: var(--sign); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--sign); outline-offset: 2px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 6px 20px; margin-bottom: 40px; }
+.brand { font-weight: 500; font-size: 20px; color: var(--ink); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 13px var(--mono); }
+nav a { color: var(--muted); text-decoration: none; } nav a:hover { color: var(--ink); }
+h1 { font-size: 32px; font-weight: 500; line-height: 1.18; margin: 0 0 14px; text-wrap: balance; }
+p { margin: 0 0 14px; }
+.soft, footer { font: 12.5px/1.5 var(--mono); color: var(--muted); }
+.tag { font: 11px var(--mono); letter-spacing: .08em; color: var(--muted); border: 1px solid var(--rule);
+  padding: 1px 6px; white-space: nowrap; }
+.set { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin: 36px 0 10px; }
+details { background: var(--sheet); border: 1px solid var(--rule); margin-top: -1px; }
+summary { display: grid; grid-template-columns: 1rem 5rem minmax(0, 1fr) auto; gap: 0 10px;
+  align-items: baseline; padding: 11px 16px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; font: 13px var(--mono); color: var(--muted); }
+details[open] > summary::before { content: "\\2013"; }
+details[open] > summary { background: var(--wash); border-bottom: 1px solid var(--rule); }
+summary:hover { background: var(--wash); }
+.id { font: 500 13px var(--mono); letter-spacing: .02em; }
+.kind { font-size: 17px; }
+.st { font: 12px var(--mono); white-space: nowrap; }
+.st.good { color: var(--ok); } .st.bad { color: var(--flag); }
+.body { padding: 16px 20px 18px 42px; }
+h2 { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  margin: 22px 0 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.body p { font-size: 17px; margin: 0 0 8px; }
+.body p.soft { font-size: 12.5px; margin-bottom: 0; }
+ol, ul { margin: 0; padding-left: 1.4rem; } li { margin: 8px 0; font-size: 17px; overflow-wrap: anywhere; }
+ol li::marker { font: 12px var(--mono); color: var(--muted); }
+.ptr { display: block; font: 11.5px/1.5 var(--mono); color: var(--sign); margin-top: 2px; }
+.found { border-left: 3px solid var(--flag); padding: 1px 0 1px 11px; margin: 10px 0; font-size: 16.5px; }
+.found strong { display: block; font: 500 11.5px var(--mono); letter-spacing: .04em; color: var(--flag); }
+.clear { border-left: 3px solid var(--ok); padding: 1px 0 1px 11px; margin: 10px 0 0; color: var(--ok); }
+ul.checks { list-style: none; padding: 0; } ul.checks li { font: 12.5px/1.5 var(--mono); margin: 4px 0; }
+footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); }
+footer p { margin: 0 0 6px; }
+@media (max-width: 520px) { body { font-size: 17px; } h1 { font-size: 27px; }
+  summary { grid-template-columns: 1rem minmax(0, 1fr) auto; padding: 10px 12px; }
+  .kind { grid-column: 2 / -1; grid-row: 2; } .body { padding: 14px 14px 16px; } }
 """
+
+SOURCE = "https://github.com/ABnegative-dev/open-door"
+LABEL = "SYNTHETIC. "
+SETS = (
+    ("M-", "Filed by an agent, under a mandate"),
+    ("CS-", "From the CheckSlip set"),
+)
 
 
 def esc(text):
@@ -63,13 +107,18 @@ def example(name):
     folder = os.path.join(PACKETS, name)
     packet = load_packet(os.path.join(folder, "packet.json"))
     result = validate(packet, os.path.join(folder, "docs"))
+    note = packet["note"]
+    if note.startswith(LABEL):  # the tag beside it already says so
+        note = note[len(LABEL):]
     count = len(result["findings"])
     found = f"{count} finding{'s' if count != 1 else ''}" if count else "nothing found"
     out = [
-        f"<details{' open' if name == ORDER[0] else ''}><summary>{esc(name)} "
-        f"<span>· {esc(packet['forum']['case_type'].replace('_', ' '))} · {found}</span></summary>",
+        f"<details{' open' if name == ORDER[0] else ''}><summary>"
+        f'<span class="id">{esc(name)}</span>'
+        f'<span class="kind">{esc(packet["forum"]["case_type"].replace("_", " "))}</span>'
+        f'<span class="st {"bad" if count else "good"}">{found}</span></summary>',
         '<div class="body">',
-        f'<p class="soft"><span class="tag">SYNTHETIC</span> {esc(packet["note"])}</p>',
+        f'<p class="soft"><span class="tag">SYNTHETIC</span> {esc(note)}</p>',
         "<h2>Who prepared it, and on what authority</h2>",
         f"<p>Prepared by {esc(PREPARED_BY[packet['prepared_by']['mode']])}, for {esc(packet['filer']['id'])}.</p>",
     ]
@@ -101,7 +150,7 @@ def example(name):
         out.append('<p class="clear">Nothing found. That means the packet is easy to check, '
                    "not that anyone has checked the claim.</p>")
     if result["declared_checks"]:
-        out.append("<h2>Checks the filer's side says it ran</h2><ul>")
+        out.append('<h2>Checks the filer\'s side says it ran</h2><ul class="checks">')
         for check in result["declared_checks"]:
             again = f"run again here: {check['rerun']}" if check["rerun"] else "declared, not re-run"
             out.append(f"<li>{esc(check['check'])}: declared {esc(check['declared'])}; {esc(again)}</li>")
@@ -110,26 +159,41 @@ def example(name):
     return "\n".join(out)
 
 
-def build():
+def build(on_site=False):
+    """The page as text. `on_site` adds the links it carries when it is served beside the other pages.
+
+    The committed docs/index.html is built without them: it makes no network
+    request and leads nowhere, so it can be opened from a copy of the repository
+    with no connection.
+    """
+    nav = ""
+    if on_site:
+        nav = (f'<nav><a href="./">A claim at the counter</a><a href="{SOURCE}/blob/main/SPEC.md">Specification</a>'
+               f'<a href="{SOURCE}/tree/main/conformance">Conformance</a><a href="{SOURCE}">Source</a></nav>')
+    brand = f'<a class="brand" href="{SOURCE}">Open Door</a>' if on_site else '<span class="brand">Open Door</span>'
     parts = [
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         "<title>Open Door: example claim packets</title>",
-        f"<style>{CSS}</style></head><body><main>",
-        "<h1>Open Door</h1>",
-        '<p class="soft">Public rails for claims filed by AI agents. Example claim packets and '
-        "what the checker reports for each.</p>",
-        '<p><span class="tag">SYNTHETIC</span> Every court, party, agent, date and amount on this '
+        f'<style>{CSS}</style></head><body><div class="wrap">',
+        f"<header>{brand}{nav}</header>",
+        "<main>",
+        "<h1>The example filings</h1>",
+        f"<p>Each of the {len(ORDER)} claim packets below has been put through the checker. Open one to "
+        "see the authority the agent was given, what the filing asserts and where each assertion "
+        "points, and what the checker found.</p>",
+        '<p class="soft"><span class="tag">SYNTHETIC</span> Every court, party, agent, date and amount on this '
         "page is invented. Nothing here is a real filing.</p>",
-        "<p>Open an example to see the authority the agent was given, the assertions with their "
-        "page pointers, and what the checker found.</p>",
     ]
-    parts += [example(name) for name in ORDER]
+    for prefix, heading in SETS:
+        parts.append(f'<p class="set">{esc(heading)}</p>')
+        parts += [example(name) for name in ORDER if name.startswith(prefix)]
     parts += [
-        f'<p class="soft">{esc(DISCLAIMER)}</p>',
-        '<p class="soft">Generated by scripts/build_demo.py from examples/packets. '
-        "Early prototype, December 2026.</p>",
-        "</main></body></html>",
+        "</main>",
+        f"<footer><p>{esc(DISCLAIMER)}</p>",
+        "<p>Built by scripts/build_demo.py from examples/packets and the checker's own output. "
+        "Nothing on this page is written by hand.</p></footer>",
+        "</div></body></html>",
     ]
     return "\n".join(parts) + "\n"
 
