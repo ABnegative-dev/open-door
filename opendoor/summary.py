@@ -1,6 +1,6 @@
 """One paragraph that tells a registry officer what a packet says. It repeats; it does not check."""
 
-from .packet import AGENT_MODE, ANSWERABLE, ASSERTION_TYPES, PREPARED_BY
+from .packet import AGENT_MODE, ANSWERABLE, ASSERTION_TYPES, PREPARED_BY, money
 
 _TYPE_WORDS = {
     "fact": ("fact", "facts"), "date": ("date", "dates"), "amount": ("amount", "amounts"),
@@ -29,7 +29,7 @@ def mandate_sentences(packet):
     second = []
     ceiling = scope.get("ceiling")
     if ceiling:
-        limit = f"{ceiling['amount']:,} {ceiling.get('currency', '')}".strip()
+        limit = money(ceiling["amount"], ceiling.get("currency"))
         second.append(f"The agent may claim no more than {limit}")
     if not settle["allowed"]:
         second.append("it may not settle" if second else "The agent may not settle")
@@ -37,7 +37,7 @@ def mandate_sentences(packet):
         can = "it may settle" if second else "The agent may settle"
         if "floor" in settle:
             floor = settle["floor"]
-            can += f" for not less than {floor['amount']:,} {floor.get('currency', '')}".rstrip()
+            can += f" for not less than {money(floor['amount'], floor.get('currency'))}"
         can += (" and may release other claims" if settle.get("may_release_other_claims")
                 else " but may not release or close any other claim")
         second.append(can)

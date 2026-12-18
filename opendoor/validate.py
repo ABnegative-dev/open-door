@@ -24,7 +24,7 @@ import os
 
 from . import __version__
 from . import signing
-from .packet import AGENT_MODE
+from .packet import AGENT_MODE, amount_of, money
 
 CANT_TRACE = "cant_be_traced"
 NOWHERE = "points_nowhere"
@@ -104,10 +104,6 @@ def _pages_text(pointer):
     return f"page {first}" if first == last else f"pages {first} to {last}"
 
 
-def _money(amount, currency):
-    return f"{amount:,} {currency}".strip() if currency else f"{amount:,}"
-
-
 def _check_mandate(packet, as_of, add, not_checked):
     """Compare the packet with the mandate it carries. Nothing here asks whether the mandate is genuine."""
     mandate = packet.get("mandate")
@@ -140,14 +136,14 @@ def _check_mandate(packet, as_of, add, not_checked):
                 if ceiling.get("currency") and value.get("currency") not in (None, ceiling["currency"]):
                     not_checked["ceiling"] = 1
                     continue
-                claimed.setdefault(value["amount"], []).append(assertion["id"])
+                claimed.setdefault(amount_of(value["amount"]), []).append(assertion["id"])
         if not claimed and "ceiling" not in not_checked:
             not_checked["ceiling"] = 1
         for amount, ids in sorted(claimed.items()):
-            if amount > ceiling["amount"]:
-                add(MANDATE, f"The packet claims {_money(amount, ceiling.get('currency', ''))} as "
+            if amount > amount_of(ceiling["amount"]):
+                add(MANDATE, f"The packet claims {money(amount, ceiling.get('currency'))} as "
                     f"'{ceiling['of']}' (in {', '.join(ids)}). The mandate allows no more than "
-                    f"{_money(ceiling['amount'], ceiling.get('currency', ''))}.")
+                    f"{money(ceiling['amount'], ceiling.get('currency'))}.")
 
 
 def _rerun_declared(packet, findings, papers_supplied, quotes_skipped, add):
@@ -268,7 +264,9 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
                     named.setdefault((value["name"], field), []).append(
                         (assertion["id"], value[field]))
     for (name, field), uses in sorted(named.items()):
-        if len({repr(v) for _, v in uses}) > 1:
+        # Amounts are compared as numbers, so 1499 and "1499.00" are the same amount.
+        same = amount_of if field == "amount" else repr
+        if len({same(v) for _, v in uses}) > 1:
             given = "; ".join(f"{value} in {aid}" for aid, value in uses)
             add(INCONSISTENT, f"The {field} called '{name}' is not the same everywhere: {given}.")
 

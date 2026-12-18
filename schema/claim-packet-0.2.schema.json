@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "claim-packet-0.2.schema.json",
   "title": "Open Door claim packet, draft 0.2",
-  "description": "Shape of a claim packet. A working draft. SPEC.md is the text; where the two differ, SPEC.md governs. A few rules cannot be written here and are checked by the validator instead: ids are unique, and a mandate's expiry is not before its issue.",
+  "description": "Shape of a claim packet. A working draft. SPEC.md is the text; where the two differ, SPEC.md governs. A few rules cannot be written here and are checked by the reference checker instead: ids are unique; a mandate's expiry is not before its issue; no object gives a key twice; and every number, anywhere in a packet, is a whole number between -(2^53 - 1) and 2^53 - 1, written without a fraction or an exponent.",
   "type": "object",
   "required": [
     "packet_version",
@@ -181,6 +181,18 @@
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
+    "amount": {
+      "description": "A whole number, or a decimal number written as text, such as \"1499.50\". A number with a fraction is not allowed anywhere in a packet.",
+      "oneOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "string",
+          "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$"
+        }
+      ]
+    },
     "pointer": {
       "type": "object",
       "required": [
@@ -267,7 +279,7 @@
               "minLength": 1
             },
             "amount": {
-              "type": "number"
+              "$ref": "#/$defs/amount"
             },
             "currency": {
               "type": "string"
@@ -387,7 +399,7 @@
               ],
               "properties": {
                 "amount": {
-                  "type": "number"
+                  "$ref": "#/$defs/amount"
                 },
                 "currency": {
                   "type": "string",
@@ -417,7 +429,7 @@
               ],
               "properties": {
                 "amount": {
-                  "type": "number"
+                  "$ref": "#/$defs/amount"
                 },
                 "currency": {
                   "type": "string",

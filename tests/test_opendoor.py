@@ -232,6 +232,59 @@ class Validator(PacketCase):
         self.assertEqual(problems_in(clean_packet()), [])
         self.assertTrue(problems_in([1, 2, 3]))
 
+    def test_a_number_with_a_fraction_anywhere_makes_the_packet_malformed(self):
+        places = {
+            "an amount": lambda p: p["assertions"][0]["value"].update(amount=5000.5),
+            "an amount that happens to be whole": lambda p: p["assertions"][0]["value"].update(amount=5000.0),
+            "a page": lambda p: p["assertions"][0]["evidence"][0].update(page=1.0),
+            "a field this draft does not define": lambda p: p.update(extra={"weight": [0.5]}),
+            "a number too large to carry exactly": lambda p: p.update(extra=2 ** 53),
+        }
+        for name, breakage in places.items():
+            packet = clean_packet()
+            breakage(packet)
+            self.assertTrue(problems_in(packet), name)
+        problems = problems_in({**clean_packet(), "extra": {"weight": [0.5]}})
+        self.assertEqual(len(problems), 1)
+        self.assertIn("'extra.weight[0]' is 0.5", problems[0])
+        self.assertIn("whole number", problems[0])
+        text = json.dumps(clean_packet()).replace('"amount": 5000', '"amount": 5000.50')
+        code, out, err = run_cli("validate", self.write(text))
+        self.assertEqual((code, out), (MALFORMED, ""))
+        self.assertIn("'assertions[0].value.amount' is 5000.5", err)
+        self.assertEqual(err.count("  - "), 1)  # reported once, with the rule
+
+    def test_an_amount_with_a_fraction_is_written_as_text(self):
+        self.packet["assertions"][0]["value"]["amount"] = "5000.00"
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(result["findings"], [])
+        for bad in ("5,000.00", "Rs. 5000", "5000.", ".50", "05000", "5e3", "", " 5000"):
+            self.packet["assertions"][0]["value"]["amount"] = bad
+            self.assertTrue(problems_in(self.packet), bad)
+
+    def test_amounts_are_compared_as_numbers(self):
+        # 5000, "5000" and "5000.00" are one amount; "5000.50" is another.
+        self.packet["assertions"][1]["value"] = {"name": "sum_due", "amount": "5000.00", "currency": "INR"}
+        self.assertEqual(validate(check(self.packet), self.docs)["findings"], [])
+        self.packet["assertions"][1]["value"]["amount"] = "5000.50"
+        result = validate(check(self.packet), self.docs)
+        self.assertEqual(self.kinds(result), {INCONSISTENT: 1})
+        self.assertIn("5000 in a1; 5000.50 in a2", result["findings"][0]["message"])
+
+    def test_json_is_read_strictly(self):
+        text = json.dumps(clean_packet())
+        twice = text.replace('"packet_version": "0.2"', '"packet_version": "0.1", "packet_version": "0.2"')
+        self.assertNotEqual(twice, text)
+        for name, bad in (("a key given twice", twice),
+                          ("NaN", text.replace('"amount": 5000', '"amount": NaN')),
+                          ("nested too deeply", "[" * 100000 + "]" * 100000)):
+            code, _, err = run_cli("validate", self.write(bad))
+            self.assertEqual(code, MALFORMED, name)
+            self.assertIn("not a well-formed packet", err, name)
+        with self.assertRaises(PacketError) as caught:
+            load_packet(self.write(twice))
+        self.assertIn("'packet_version' is given twice", str(caught.exception))
+
     def test_exit_status_is_nonzero_only_for_malformed_packets(self):
         untraceable = clean_packet()
         for assertion in untraceable["assertions"]:
@@ -351,6 +404,24 @@ class Mandate(PacketCase):
         self.assertIn("5,000 INR as 'sum_due' (in a1)", words)
         self.assertIn("no more than 4,999 INR", words)
 
+    def test_amount_equal_to_the_ceiling_is_within_it(self):
+        self.assertEqual(self.packet["mandate"]["scope"]["ceiling"]["amount"], 5000)
+        self.assertEqual(self.found(), ({}, ""))
+        self.packet["mandate"]["scope"]["ceiling"]["amount"] = "5000.00"
+        self.assertEqual(self.found(), ({}, ""))
+
+    def test_ceiling_and_amounts_with_fractions(self):
+        self.packet["mandate"]["scope"]["ceiling"]["amount"] = "4999.99"
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("no more than 4,999.99 INR", words)
+        self.assertIn("no more than 4,999.99 INR; it may not settle", summarise(self.packet))
+        self.packet["mandate"]["scope"]["ceiling"]["amount"] = 5000
+        self.packet["assertions"][0]["value"]["amount"] = "5000.01"
+        kinds, words = self.found()
+        self.assertEqual(kinds, {MANDATE: 1})
+        self.assertIn("5,000.01 INR as 'sum_due'", words)
+
     def test_ceiling_on_a_name_no_assertion_uses_is_not_compared(self):
         self.packet["mandate"]["scope"]["ceiling"]["of"] = "total_claimed"
         result = validate(check(self.packet), self.docs)
@@ -376,6 +447,8 @@ class Mandate(PacketCase):
             "no forums": lambda m: m["scope"].update(forums=[]),
             "no matter": lambda m: m["scope"].pop("matter"),
             "ceiling without a name": lambda m: m["scope"]["ceiling"].pop("of"),
+            "ceiling that is not an amount": lambda m: m["scope"]["ceiling"].update(amount="a lot"),
+            "floor that is not an amount": lambda m: m["may_settle"].update(allowed=True, floor={"amount": True}),
             "settle not boolean": lambda m: m["may_settle"].update(allowed="no"),
             "release without settling": lambda m: m["may_settle"].update(may_release_other_claims=True),
             "bad date": lambda m: m.update(issued="1 January"),

@@ -6,10 +6,11 @@ claim is true is nobody's business here.
 """
 
 import datetime
+import decimal
 import json
 import re
 
-from . import PACKET_VERSION, READABLE_VERSIONS
+from . import PACKET_VERSION, READABLE_VERSIONS, canonical
 
 PREPARED_BY = {
     "person": "a person",
@@ -26,6 +27,8 @@ ANSWERABLE = {
 CHECK_RESULTS = ("pass", "fail")
 _SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 _FILE_NAME = re.compile(r"^[^/\\]+$")
+_DECIMAL = re.compile(r"^-?(0|[1-9][0-9]*)(\.[0-9]+)?$")
+AMOUNT_RULE = 'a whole number, or a decimal written as text such as "1499.50"'
 
 
 class PacketError(ValueError):
@@ -52,8 +55,25 @@ def is_date(value):
         return False
 
 
-def _number(value):
+def is_amount(value):
+    """True for a whole number, or for text holding a decimal number such as "1499.50".
+
+    A number with a fraction is let through here because problems_in() has
+    already reported it, once, with the rule about numbers.
+    """
+    if isinstance(value, str):
+        return bool(_DECIMAL.match(value))
     return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def amount_of(value):
+    """An amount as an exact decimal, so that 1499, "1499" and "1499.00" compare as equal."""
+    return decimal.Decimal(value)
+
+
+def money(amount, currency=""):
+    """An amount as it is shown to a reader: 357,000 INR."""
+    return f"{amount_of(amount):,} {currency or ''}".strip()
 
 
 def _check_mandate(mandate, problems):
@@ -77,11 +97,11 @@ def _check_mandate(mandate, problems):
                 problems.append(f"'mandate.scope.{field}' is missing")
         if "ceiling" in scope:
             ceiling = scope["ceiling"]
-            if not (isinstance(ceiling, dict) and _number(ceiling.get("amount"))
+            if not (isinstance(ceiling, dict) and is_amount(ceiling.get("amount"))
                     and _text(ceiling.get("of"))
                     and ("currency" not in ceiling or _text(ceiling["currency"]))):
                 problems.append(
-                    "'mandate.scope.ceiling' needs an 'amount' (a number) and 'of' "
+                    f"'mandate.scope.ceiling' needs an 'amount' ({AMOUNT_RULE}) and 'of' "
                     "(the name of the amount it limits)"
                 )
     settle = mandate.get("may_settle")
@@ -94,8 +114,8 @@ def _check_mandate(mandate, problems):
         elif release and not settle["allowed"]:
             problems.append("'mandate.may_settle' cannot release other claims when settling is not allowed")
         if "floor" in settle and not (
-                isinstance(settle["floor"], dict) and _number(settle["floor"].get("amount"))):
-            problems.append("'mandate.may_settle.floor' needs an 'amount' (a number)")
+                isinstance(settle["floor"], dict) and is_amount(settle["floor"].get("amount"))):
+            problems.append(f"'mandate.may_settle.floor' needs an 'amount' ({AMOUNT_RULE})")
     dates_ok = True
     for field in ("issued", "expires"):
         if not is_date(mandate.get(field)):
@@ -154,9 +174,8 @@ def _check_value(value, where, problems):
         return
     if "name" in value and not _text(value["name"]):
         problems.append(f"{where}: 'value.name' must be some text")
-    if "amount" in value and (isinstance(value["amount"], bool)
-                              or not isinstance(value["amount"], (int, float))):
-        problems.append(f"{where}: 'value.amount' must be a number")
+    if "amount" in value and not is_amount(value["amount"]):
+        problems.append(f"{where}: 'value.amount' must be {AMOUNT_RULE}")
     if "date" in value and not is_date(value["date"]):
         problems.append(f"{where}: 'value.date' must be a date written YYYY-MM-DD")
 
@@ -185,7 +204,12 @@ def problems_in(packet):
     """Return a list of plain-language faults; empty when the packet is well formed."""
     if not isinstance(packet, dict):
         return ["the packet must be a JSON object"]
-    problems = []
+    # Numbers with a fraction, numbers too large to carry exactly, and text that is not Unicode:
+    # none of these has a canonical form, so none can be signed or sealed. See canonical.py.
+    try:
+        problems = canonical.faults(packet)
+    except RecursionError:
+        return ["the packet is nested too deeply to read"]
     if packet.get("packet_version") not in READABLE_VERSIONS:
         problems.append(
             f"'packet_version' must be \"{PACKET_VERSION}\" (this tool reads drafts "
@@ -287,11 +311,39 @@ def check(packet):
     return packet
 
 
+def _no_repeated_keys(pairs):
+    seen = {}
+    for key, value in pairs:
+        if key in seen:
+            raise ValueError(f"the key '{key}' is given twice in one object")
+        seen[key] = value
+    return seen
+
+
+def _not_json(name):
+    raise ValueError(f"{name} is not a JSON value")
+
+
+def read_json(text):
+    """Parse JSON strictly: no key twice in one object, and no NaN or Infinity.
+
+    Python's own reader accepts both. A second reader might keep the first of
+    two values where this one keeps the last, and the two would then be
+    checking different packets.
+    """
+    try:
+        return json.loads(text, object_pairs_hook=_no_repeated_keys, parse_constant=_not_json)
+    except ValueError as error:  # json.JSONDecodeError is a ValueError
+        raise PacketError([f"the file is not valid JSON ({error})"]) from None
+    except RecursionError:
+        raise PacketError(["the file is nested too deeply to read"]) from None
+
+
 def load_packet(path):
     """Read and shape-check a packet. Raises PacketError if it is malformed."""
     try:
         with open(path, encoding="utf-8") as handle:
-            packet = json.load(handle)
-    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+            text = handle.read()
+    except UnicodeDecodeError as error:
         raise PacketError([f"the file is not valid JSON ({error})"]) from None
-    return check(packet)
+    return check(read_json(text))

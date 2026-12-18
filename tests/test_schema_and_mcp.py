@@ -48,8 +48,13 @@ class Schema(unittest.TestCase):
             lambda p: p["documents"][0].update(file="../letter.txt"),
             lambda p: p.update(mandate={"principal": "x"}),
             lambda p: p.update(checks_declared=[{"check": "x", "result": "maybe"}]),
+            lambda p: p["assertions"][0]["value"].update(amount=5000.5),
+            lambda p: p["assertions"][0]["value"].update(amount="5,000.50"),
         ]
         self.assertEqual(list(checker.iter_errors(clean_packet())), [])
+        with_fraction = clean_packet()
+        with_fraction["assertions"][0]["value"]["amount"] = "5000.50"
+        self.assertEqual(list(checker.iter_errors(with_fraction)), [])
         for number, breakage in enumerate(breakages):
             packet = clean_packet()
             breakage(packet)
