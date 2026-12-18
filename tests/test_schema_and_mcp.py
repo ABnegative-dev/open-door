@@ -1,6 +1,7 @@
 """The JSON Schema and the experimental MCP server. Both tests skip when their library is missing."""
 
 import asyncio
+import copy
 import importlib.util
 import json
 import os
@@ -10,7 +11,8 @@ from unittest import mock
 from opendoor import mcp_server, signing
 from opendoor.packet import problems_in
 from opendoor.validate import CONTRADICTED, MANDATE, QUOTE, SEAL
-from tests.test_opendoor import EXAMPLES, PACKETS, clean_packet
+from tests.test_never_crashes import WRONG, full_packet, places
+from tests.test_opendoor import EXAMPLES, PACKETS, agent_packet, clean_packet
 
 HAVE_JSONSCHEMA = importlib.util.find_spec("jsonschema") is not None
 HAVE_MCP = importlib.util.find_spec("mcp") is not None
@@ -72,6 +74,65 @@ class Schema(unittest.TestCase):
             breakage(packet)
             self.assertTrue(list(checker.iter_errors(packet)), number)
             self.assertTrue(problems_in(packet), number)
+
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "the jsonschema library is not installed")
+    def test_schema_and_checker_agree_on_values_of_the_wrong_kind(self):
+        """Every third case of: each member the draft defines, set to each of ten wrong values."""
+        import jsonschema
+        checker = jsonschema.Draft202012Validator(mcp_server.packet_schema())
+        packet = full_packet()
+        self.assertEqual((problems_in(packet), list(checker.iter_errors(packet))), ([], []))
+        case = 0
+        for holder, key, path, _ in list(places(packet)):
+            original = holder[key]
+            for wrong in WRONG:
+                case += 1
+                if case % 3:
+                    continue
+                holder[key] = copy.deepcopy(wrong)
+                self.assertEqual(not problems_in(packet), not list(checker.iter_errors(packet)),
+                                 f"{path} set to {wrong!r}")
+            holder[key] = original
+        self.assertGreater(case, 1000)
+
+    @unittest.skipUnless(HAVE_JSONSCHEMA, "the jsonschema library is not installed")
+    def test_schema_and_checker_agree_on_rules_about_more_than_one_member(self):
+        import jsonschema
+        schema = mcp_server.packet_schema()
+        checker = jsonschema.Draft202012Validator(schema)
+        both_refuse = [
+            lambda p: p["documents"][0].update(file=".."),
+            lambda p: p["documents"][0].update(file=" "),
+            lambda p: p["mandate"]["may_settle"].update(may_release_other_claims=True),
+            lambda p: p["mandate"].update(answerable={"who": "named_person"}),
+            lambda p: p["mandate"]["answerable"].update(name=5),
+            lambda p: p["mandate"]["scope"].update(forums=[]),
+            lambda p: p["mandate"]["agent"].update(key="11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo="),
+            lambda p: p["assertions"][0]["evidence"][0].update(pages=[1, 2]),
+            lambda p: p["assertions"][0]["evidence"][0].update(paragraph=""),
+            lambda p: p["checklist_claims"][0].update(item=""),
+            lambda p: p.update(packet_version="0.3"),
+        ]
+        for number, change in enumerate(both_refuse):
+            packet = agent_packet()
+            change(packet)
+            self.assertTrue(problems_in(packet), number)
+            self.assertTrue(list(checker.iter_errors(packet)), number)
+        # Rules a schema cannot state. The checker has them, and the schema says it has not.
+        only_the_checker = {
+            "ids are unique": lambda p: p["assertions"][1].update(id="a1"),
+            "a date is a real day": lambda p: p.update(filed_on="2026-02-30"),
+            "expiry is not before its issue": lambda p: p["mandate"].update(issued="2026-07-01"),
+            "the first is not greater than the last":
+                lambda p: p["assertions"][1]["evidence"][0].update(pages=[2, 1]),
+        }
+        for rule, change in only_the_checker.items():
+            packet = agent_packet()
+            change(packet)
+            self.assertTrue(problems_in(packet), rule)
+            self.assertEqual(list(checker.iter_errors(packet)), [], rule)
+            self.assertIn(rule, schema["description"])
 
 
 class Tools(unittest.TestCase):

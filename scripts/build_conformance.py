@@ -855,6 +855,23 @@ def build():
            "means.",
            filing, MALFORMED)
 
+    filing = agent_packet()
+    filing["mandate"]["answerable"] = {"who": "principal", "name": 5}
+    vector("shape-09-a-member-nobody-reads-is-still-checked",
+           "The principal answers for the packet, so 'answerable.name' is not needed. It is "
+           "given all the same, as a number. A member this draft defines must be of its kind "
+           "wherever it is present.",
+           filing, MALFORMED)
+
+    filing = packet()
+    filing["note"] = ""
+    filing["prepared_by"]["tool"] = ""
+    filing["human_review"]["statement"] = ""
+    vector("shape-10-a-remark-may-be-empty",
+           "Three members for remarks hold empty strings. That is allowed. Members that name "
+           "or state something must hold some text, and these do neither.",
+           filing, result(), papers())
+
     names = [entry["name"] for entry in built]
     assert len(names) == len(set(names)), "two vectors share a name"
     return built

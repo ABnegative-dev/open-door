@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "claim-packet-0.2.schema.json",
   "title": "Open Door claim packet, draft 0.2",
-  "description": "Shape of a claim packet. A working draft. SPEC.md is the text; where the two differ, SPEC.md governs. A few rules cannot be written here and are checked by the reference checker instead: ids are unique; a date is a real day; a mandate's expiry is not before its issue; no object gives a key twice; and every number, anywhere in a packet, is a whole number between -(2^53 - 1) and 2^53 - 1, written without a fraction or an exponent.",
+  "description": "Shape of a claim packet. A working draft. SPEC.md is the text; where the two differ, SPEC.md governs. A few rules cannot be written here and are checked by the reference checker instead: ids are unique; a date is a real day; a mandate's expiry is not before its issue; in a pointer's 'pages' the first is not greater than the last; no object gives a name twice; and every number, anywhere in a packet, is a whole number between -(2^53 - 1) and 2^53 - 1, written without a fraction or an exponent.",
   "type": "object",
   "required": [
     "packet_version",
@@ -123,9 +123,13 @@
         ],
         "properties": {
           "item": {
-            "type": [
-              "string",
-              "integer"
+            "anyOf": [
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "type": "integer"
+              }
             ]
           },
           "answer": {
@@ -236,9 +240,13 @@
           "maxItems": 2
         },
         "paragraph": {
-          "type": [
-            "string",
-            "integer"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "integer"
+            }
           ]
         },
         "quote": {
@@ -312,8 +320,15 @@
           "$ref": "#/$defs/text"
         },
         "file": {
-          "type": "string",
-          "pattern": "^[^/\\\\]+$"
+          "description": "A plain file name, with no folder.",
+          "$ref": "#/$defs/text",
+          "pattern": "^[^/\\\\]+$",
+          "not": {
+            "enum": [
+              ".",
+              ".."
+            ]
+          }
         },
         "page_count": {
           "type": "integer",
@@ -454,6 +469,23 @@
             },
             "note": {
               "type": "string"
+            }
+          },
+          "if": {
+            "properties": {
+              "may_release_other_claims": {
+                "const": true
+              }
+            },
+            "required": [
+              "may_release_other_claims"
+            ]
+          },
+          "then": {
+            "properties": {
+              "allowed": {
+                "const": true
+              }
             }
           }
         },

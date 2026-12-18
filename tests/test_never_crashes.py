@@ -19,11 +19,33 @@ import unittest
 from opendoor.packet import PacketError, check
 from opendoor.summary import summarise
 from opendoor.validate import render, validate
-from tests.test_opendoor import EXAMPLES, PACKETS
+from tests.test_opendoor import EXAMPLES, PACKETS, agent_packet
 
 WRONG = (None, True, 0, 1.5, "", "x", [], {}, [1], {"a": 1})
 # 53 shares no factor with the ten wrong values, so the value used moves on from place to place.
 STRIDE = 53
+
+
+def full_packet():
+    """A well-formed packet that uses every member the draft defines, the optional ones included."""
+    key = "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo="
+    packet = agent_packet()
+    packet["note"] = "A note."
+    packet["forum"]["checklist"] = "the forum's checklist"
+    packet["human_review"]["statement"] = "I have read this."
+    packet["assertions"][0]["value"].update(text="Order 1", date="2026-02-01")
+    packet["assertions"][0]["evidence"][0]["paragraph"] = "4(b)"
+    packet["checklist_claims"][0]["note"] = "A note."
+    packet["checklist_claims"].append({"item": "7(b)", "answer": "in_order"})
+    packet["checks_declared"] = [{"check": "pointers_resolve", "result": "pass", "by": "agent"}]
+    mandate = packet["mandate"]
+    mandate["agent"]["key"] = key
+    mandate["may_settle"] = {"allowed": True, "floor": {"amount": "4000.50", "currency": "INR"},
+                             "may_release_other_claims": True, "note": "A note."}
+    mandate["answerable"] = {"who": "named_person", "name": "A person", "statement": "I answer for it."}
+    mandate["signature"] = {"alg": "Ed25519", "public_key": key, "value": "not a signature"}
+    packet["seal"] = {"alg": "Ed25519", "public_key": key, "value": "not a signature"}
+    return packet
 
 
 def example(name):
@@ -65,7 +87,8 @@ class NeverCrashes(unittest.TestCase):
             except PacketError:
                 self.malformed += 1
                 return
-            result = validate(packet, os.path.join(PACKETS, name, "docs"))
+            docs = os.path.join(PACKETS, name, "docs")
+            result = validate(packet, docs if os.path.isdir(docs) else None)
             render(packet, result)
             summarise(packet)
             self.checked += 1
@@ -92,6 +115,29 @@ class NeverCrashes(unittest.TestCase):
         # Both outcomes were reached, so neither half of put() went unused.
         self.assertGreater(self.malformed, 500)
         self.assertGreater(self.checked, 50)
+
+    def test_every_member_the_draft_defines_with_every_wrong_value(self):
+        # The examples leave a few optional members out. This packet has them all.
+        packet = check(full_packet())
+        kinds = set()
+        for holder, key, path, kind in list(places(packet)):
+            kinds.add(kind)
+            for wrong in WRONG:
+                self.put("a packet with every member", packet, holder, key, path, wrong)
+        for kind in ("note", "forum.checklist", "human_review.statement", "assertions[].value.text",
+                     "assertions[].evidence[].paragraph", "checklist_claims[].note",
+                     "mandate.may_settle.floor.currency", "mandate.may_settle.note",
+                     "mandate.answerable.name", "mandate.answerable.statement", "seal.value"):
+            self.assertIn(kind, kinds)
+        self.assertGreater(self.malformed, 500)
+        self.assertGreater(self.checked, 50)
+        self.assertEqual(packet, check(full_packet()))
+
+    def test_a_file_name_the_system_cannot_open(self):
+        packet = example("CS-0001")
+        packet["documents"][0]["file"] = "a\u0000b.txt"
+        result = validate(check(packet), os.path.join(PACKETS, "CS-0001", "docs"))
+        self.assertEqual(result["counts"]["points_nowhere"], 1)
 
     def test_every_place_in_every_example_at_a_fixed_stride(self):
         case = 0

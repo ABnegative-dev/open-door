@@ -49,7 +49,7 @@ class Vectors(unittest.TestCase):
                 continue
             self.assertEqual(conformance.differences(vector), [], vector["name"])
             ran += 1
-        self.assertGreaterEqual(ran, 70)
+        self.assertGreaterEqual(ran, 72)
 
     def test_signed_text_is_the_text_this_checker_signs(self):
         # Needs no signature library, so the canonical form is tested on every machine.
@@ -213,7 +213,7 @@ class Runner(unittest.TestCase):
         with mock.patch.object(signing, "_ed25519", lambda: None):
             code, out, _ = run_runner(VECTORS)
         self.assertEqual(code, 0)
-        self.assertIn("70 agree, 0 differ, 15 skipped", out)
+        self.assertIn("72 agree, 0 differ, 15 skipped", out)
         self.assertIn("cryptography", out)
 
     def test_what_is_compared(self):

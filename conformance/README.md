@@ -1,6 +1,6 @@
 # Conformance vectors
 
-This folder holds 85 small test cases for a program that checks claim packets.
+This folder holds 87 small test cases for a program that checks claim packets.
 Each one is a packet, the papers and options that go with it, and the result a
 conforming checker must reach. They cover the places where two careful readers
 of [SPEC.md](../SPEC.md) could otherwise build checkers that disagree: what
@@ -171,7 +171,7 @@ reached.
 | `date-*` | 4 | What a date is. |
 | `number-*` | 6 | Numbers refused because of how they are written. All use `packet_text`. |
 | `json-*` | 10 | Reading the JSON text: repeated names, a byte order mark, nesting. All use `packet_text`. |
-| `shape-*` | 8 | The shape of a packet: required members, what counts as some text, members a reader does not know. |
+| `shape-*` | 10 | The shape of a packet: required members, what counts as some text, members a reader does not know. |
 
 ## What the vectors do not cover
 

@@ -168,7 +168,9 @@ def _check_mandate(mandate, problems):
     answerable = mandate.get("answerable")
     if not isinstance(answerable, dict) or not _one_of(answerable.get("who"), ANSWERABLE):
         problems.append("'mandate.answerable.who' must be one of: " + ", ".join(ANSWERABLE))
-    elif answerable["who"] == "named_person" and not _text(answerable.get("name")):
+    elif "name" in answerable and not _text(answerable["name"]):
+        problems.append("'mandate.answerable.name', when given, must be some text")
+    elif answerable["who"] == "named_person" and "name" not in answerable:
         problems.append("'mandate.answerable.name' is needed when a named person answers")
     _free_text(answerable, ("statement",), "'mandate.answerable': ", problems)
 
