@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>The sequential test on three simulated audits</title>
+<desc>The evidence score starts at zero, falls a little with each canary caught and jumps with each one missed. The audit simulated with a 5% miss rate crosses the lower threshold (oversight holding) after 36 canaries. The audit simulated with a 20% miss rate crosses the upper threshold (catch rate has slipped) after 16 canaries. The audit simulated with a 10% miss rate is still between the thresholds (keep going) after 60 canaries.</desc>
+<text x="8.0" y="20.0" fill="#9c9c9c" font-size="14" text-anchor="start">Evidence score (log-likelihood ratio) in three simulated audits</text>
+<line x1="44.0" y1="348.0" x2="700.0" y2="348.0" stroke="#303030" stroke-width="1"/>
+<text x="36.0" y="353.0" fill="#9c9c9c" font-size="14" text-anchor="end">−4</text>
+<line x1="44.0" y1="275.5" x2="700.0" y2="275.5" stroke="#303030" stroke-width="1"/>
+<text x="36.0" y="280.5" fill="#9c9c9c" font-size="14" text-anchor="end">−2</text>
+<line x1="44.0" y1="203.1" x2="700.0" y2="203.1" stroke="#474747" stroke-width="1"/>
+<text x="36.0" y="208.1" fill="#9c9c9c" font-size="14" text-anchor="end">0</text>
+<line x1="44.0" y1="130.6" x2="700.0" y2="130.6" stroke="#303030" stroke-width="1"/>
+<text x="36.0" y="135.6" fill="#9c9c9c" font-size="14" text-anchor="end">+2</text>
+<line x1="44.0" y1="58.1" x2="700.0" y2="58.1" stroke="#303030" stroke-width="1"/>
+<text x="36.0" y="63.1" fill="#9c9c9c" font-size="14" text-anchor="end">+4</text>
+<line x1="44.0" y1="348.0" x2="44.0" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="44.0" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">0</text>
+<line x1="153.3" y1="348.0" x2="153.3" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="153.3" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">10</text>
+<line x1="262.7" y1="348.0" x2="262.7" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="262.7" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">20</text>
+<line x1="372.0" y1="348.0" x2="372.0" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="372.0" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">30</text>
+<line x1="481.3" y1="348.0" x2="481.3" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="481.3" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">40</text>
+<line x1="590.7" y1="348.0" x2="590.7" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="590.7" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">50</text>
+<line x1="700.0" y1="348.0" x2="700.0" y2="353.0" stroke="#474747" stroke-width="1"/>
+<text x="700.0" y="370.0" fill="#9c9c9c" font-size="14" text-anchor="middle">60</text>
+<text x="372.0" y="392.0" fill="#9c9c9c" font-size="14" text-anchor="middle">Canaries reviewed</text>
+<line x1="44.0" y1="96.4" x2="700.0" y2="96.4" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="44.0" y1="309.8" x2="700.0" y2="309.8" stroke="#9c9c9c" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="700.0" y="88.4" fill="#9c9c9c" font-size="14" text-anchor="end">catch rate has slipped (+2.94 or above)</text>
+<text x="700.0" y="115.4" fill="#9c9c9c" font-size="14" text-anchor="end">keep going</text>
+<text x="700.0" y="328.8" fill="#9c9c9c" font-size="14" text-anchor="end">oversight holding (−2.94 or below)</text>
+<polyline points="44.0,203.1 54.9,209.3 65.9,215.5 76.8,221.7 87.7,228.0 98.7,234.2 109.6,240.4 120.5,246.6 131.5,252.9 142.4,259.1 153.3,265.3 164.3,271.6 175.2,277.8 186.1,227.6 197.1,233.8 208.0,240.0 218.9,246.2 229.9,252.5 240.8,258.7 251.7,264.9 262.7,271.1 273.6,277.4 284.5,283.6 295.5,289.8 306.4,296.0 317.3,245.8 328.3,252.0 339.2,258.3 350.1,264.5 361.1,270.7 372.0,277.0 382.9,283.2 393.9,289.4 404.8,295.6 415.7,301.9 426.7,308.1 437.6,314.3" fill="none" stroke="#338ced" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="437.6" cy="314.3" r="4.5" fill="#338ced"/>
+<text x="448.6" y="300.8" fill="#efefef" font-size="15" text-anchor="start">true miss rate 5%</text>
+<polyline points="44.0,203.1 54.9,152.8 65.9,159.1 76.8,165.3 87.7,171.5 98.7,177.7 109.6,184.0 120.5,190.2 131.5,196.4 142.4,202.6 153.3,208.9 164.3,215.1 175.2,221.3 186.1,227.6 197.1,177.3 208.0,127.1 218.9,76.9" fill="none" stroke="#e76624" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="218.9" cy="76.9" r="4.5" fill="#e76624"/>
+<text x="229.9" y="81.9" fill="#efefef" font-size="15" text-anchor="start">true miss rate 20%</text>
+<polyline points="44.0,203.1 54.9,152.8 65.9,159.1 76.8,108.8 87.7,115.0 98.7,121.3 109.6,127.5 120.5,133.7 131.5,140.0 142.4,146.2 153.3,152.4 164.3,158.6 175.2,164.9 186.1,171.1 197.1,177.3 208.0,183.5 218.9,189.8 229.9,196.0 240.8,202.2 251.7,208.5 262.7,214.7 273.6,164.4 284.5,170.7 295.5,176.9 306.4,126.7 317.3,132.9 328.3,139.1 339.2,145.3 350.1,151.6 361.1,157.8 372.0,164.0 382.9,170.3 393.9,176.5 404.8,182.7 415.7,188.9 426.7,138.7 437.6,144.9 448.5,151.2 459.5,157.4 470.4,163.6 481.3,169.8 492.3,176.1 503.2,182.3 514.1,188.5 525.1,194.7 536.0,201.0 546.9,207.2 557.9,213.4 568.8,163.2 579.7,169.4 590.7,175.7 601.6,181.9 612.5,188.1 623.5,194.3 634.4,200.6 645.3,206.8 656.3,213.0 667.2,219.2 678.1,225.5 689.1,231.7 700.0,237.9" fill="none" stroke="#00a888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="694.0" y="261.9" fill="#efefef" font-size="15" text-anchor="end">true miss rate 10%</text>
+</svg>
