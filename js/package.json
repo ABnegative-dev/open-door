@@ -1,0 +1,10 @@
+{
+  "name": "open-door-checker",
+  "version": "0.2.0",
+  "description": "A second implementation of the Open Door packet checker, for browsers and Node.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}
