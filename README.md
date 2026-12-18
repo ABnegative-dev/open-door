@@ -59,14 +59,19 @@ measuring whether the checking still works. It has three parts.
 | **Observatory** | A public record of how many machine-made claims institutions receive and what becomes of them. | Planned; nothing built |
 
 Everything here is for the institution to run itself. It works with any
-vendor's AI system, or with none. It needs Python 3 and nothing else. Two
+vendor's AI system, or with none. It needs Python 3 and nothing else. Three
 extras are optional and the rest works without them: signing, sealing and
-checking either need the `cryptography` library, and the experimental MCP
+checking either need the `cryptography` library, checking a packet against
+the JSON Schema needs the `jsonschema` library, and the experimental MCP
 server needs the `mcp` library.
 
 ## Quick start
 
-From this folder, with Python 3.8 or later (developed and tested on 3.13).
+From this folder, with Python 3.9 or later (tested on 3.9, 3.11 and 3.13).
+Nothing has to be installed. `pip install -e .` adds the commands `opendoor`
+and `canary`, which do the same as `python -m opendoor` and
+`python -m canary`, and `pip install -e ".[signing,schema,agent]"` adds the
+optional libraries as well.
 
 Check a claim packet, and describe it for a registry officer:
 
@@ -90,7 +95,9 @@ assertions and, for each one, a pointer: document, page and, if the filer
 wishes, the words relied on. It also records who the claim is for, how the
 packet was prepared (by a person, by a person with AI assistance, or by an
 agent on instruction), what is asked for, and a manifest of the documents.
-[SPEC.md](SPEC.md) is the full draft, about two pages.
+[SPEC.md](SPEC.md) is the full draft. Its first six sections are for anyone
+who files or receives a packet, and the rest is for people who write a
+checker.
 
 `validate` checks structure only, and groups what it finds under these
 headings:
@@ -167,10 +174,16 @@ or for having a poor one.
 | `seal packet.json --key PRIVATE --out FILE` | Seals a packet whose mandate is already signed. Needs `cryptography`. |
 | `summary packet.json` | One paragraph describing the packet for a registry officer. It repeats what the packet says and checks nothing. |
 | `make-packet --bundle B --assertions A --out DIR [--sign-key PRIVATE]` | Builds a packet for a CheckSlip sample bundle from a hand-written assertions file. |
+| `mcp-server` | Offers the checks to an agent as tools (experimental, see below). Needs `mcp`. |
 
 The shape of a packet is also written down as a JSON Schema (2020-12) in
 [`schema/claim-packet-0.2.schema.json`](schema/claim-packet-0.2.schema.json),
 for anyone who would rather check packets with their own tools.
+
+[conformance/](conformance/README.md) holds 87 test cases for anyone writing
+a checker of their own: each is a packet with the result a checker should
+reach. `python -m opendoor.conformance` runs the reference checker against
+them.
 
 [examples/packets/](examples/packets/README.md) holds the twelve CheckSlip
 sample bundles as packets, and six mandate examples, with a table of what
@@ -219,6 +232,9 @@ folder is wherever this repository was cloned:
   }
 }
 ```
+
+After `pip install -e ".[agent]"` the command is `opendoor` with the single
+argument `mcp-server`, and no folder is needed.
 
 | Tool | What it does |
 |---|---|
@@ -378,9 +394,10 @@ python -m unittest -v
 
 The tests check the bound against known values and against a brute-force
 binomial sum, check that plans are reproducible, run both command lines end to
-end, exercise every kind of validator finding, and regenerate every file in
-`examples/` to confirm it is real output. Tests that need `cryptography`,
-`jsonschema` or `mcp` are skipped when the library is not installed.
+end, exercise every kind of validator finding, run the conformance vectors,
+and regenerate every file in `examples/` to confirm it is real output. Tests
+that need `cryptography`, `jsonschema` or `mcp` are skipped when the library
+is not installed. [CHANGELOG.md](CHANGELOG.md) lists what has changed.
 
 ## Roadmap
 
