@@ -1,4 +1,4 @@
-"""Open Door: the packet validator, make-packet, and the twelve example packets."""
+"""Open Door: the packet checker, make-packet, and the example packets."""
 
 import contextlib
 import filecmp
@@ -18,6 +18,7 @@ from opendoor.summary import summarise
 from opendoor.validate import (
     CANT_TRACE, CONTRADICTED, INCONSISTENT, MANDATE, NOWHERE, QUOTE, SIGNATURE, render, validate,
 )
+from scripts import build_examples
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLE = os.path.join(ROOT, "checkslip", "sample")
@@ -28,7 +29,6 @@ BUNDLES = [f"CS-{n:04d}" for n in range(1, 13)]
 MANDATE_EXAMPLES = ["M-01", "M-02", "M-03", "M-04"]
 # Examples whose mandate is signed. Their committed output needs the optional `cryptography` library.
 SIGNED_EXAMPLES = ["CS-0004", "CS-0005", "CS-0011"] + MANDATE_EXAMPLES
-EXAMPLE_KEY = os.path.join(ROOT, "examples", "keys", "example-mandate-key.private")
 EXAMPLES = BUNDLES + MANDATE_EXAMPLES
 EXPECTED = {example: {} for example in EXAMPLES}
 EXPECTED["CS-0002"] = {NOWHERE: 1}
@@ -538,23 +538,31 @@ class ExamplePackets(unittest.TestCase):
         with open(os.path.join(self.folder(example), "assertions.json"), encoding="utf-8") as handle:
             return json.load(handle)["bundle"]
 
-    def test_make_packet_reproduces_every_example(self):
+    def test_build_script_reproduces_every_example(self):
+        self.assertEqual(build_examples.EXAMPLES, EXAMPLES)
         with tempfile.TemporaryDirectory() as out:
             for bundle in self.examples():
                 target = os.path.join(out, bundle)
-                code, _, err = run_cli(
-                    "make-packet", "--bundle", os.path.join(SAMPLE, self.source(bundle) + ".md"),
-                    "--assertions", os.path.join(self.folder(bundle), "assertions.json"),
-                    "--out", target, "--sign-key", EXAMPLE_KEY,
-                )
-                self.assertEqual(code, 0, err)
+                build_examples.build(bundle, target)
                 names = sorted(os.listdir(os.path.join(target, "docs")))
                 self.assertEqual(names, sorted(os.listdir(os.path.join(self.folder(bundle), "docs"))))
                 same, different, errors = filecmp.cmpfiles(
                     target, self.folder(bundle),
-                    ["packet.json"] + [os.path.join("docs", n) for n in names], shallow=False,
+                    ["packet.json", "validate.txt", "summary.txt"]
+                    + [os.path.join("docs", n) for n in names], shallow=False,
                 )
                 self.assertEqual((different, errors), ([], []), bundle)
+
+    def test_make_packet_command_builds_an_unsigned_example(self):
+        with tempfile.TemporaryDirectory() as out:
+            code, printed, err = run_cli(
+                "make-packet", "--bundle", os.path.join(SAMPLE, self.source("CS-0006") + ".md"),
+                "--assertions", os.path.join(self.folder("CS-0006"), "assertions.json"), "--out", out,
+            )
+            self.assertEqual(code, 0, err)
+            self.assertIn("9 assertions", printed)
+            self.assertTrue(filecmp.cmp(os.path.join(out, "packet.json"),
+                                        os.path.join(self.folder("CS-0006"), "packet.json"), shallow=False))
 
     def test_each_example_validates_with_the_findings_in_the_readme_table(self):
         for bundle in self.examples():

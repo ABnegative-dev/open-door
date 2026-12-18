@@ -10,21 +10,29 @@ Each folder holds:
 | File | What it is |
 |---|---|
 | `assertions.json` | Hand-written. What the bundle's own papers assert, with a pointer for each assertion. |
-| `packet.json` | The packet, built by `make-packet` from the bundle and the assertions file. |
+| `packet.json` | The packet, built by `make-packet` from the bundle and the assertions file. Where there is a mandate, it is then signed. |
 | `docs/` | The bundle's sections as separate documents with pages, also written by `make-packet`. Pages end with a form feed. |
 | `validate.txt`, `summary.txt` | What `validate --docs` and `summary` print. |
 
-To rebuild and check one, from the top of the repository:
+To rebuild all of them, from the top of the repository:
+
+```
+python scripts/build_examples.py
+```
+
+The script lists, for each example, what is done to it after `make-packet`
+has built it: which key signs the mandate, and, in M-04, what is changed
+afterwards. `tests/test_opendoor.py` rebuilds all sixteen and compares every
+file.
+
+To build and check one that has no mandate by hand:
 
 ```
 python -m opendoor make-packet --bundle checkslip/sample/CS-0006.md \
-    --assertions examples/packets/CS-0006/assertions.json --out examples/packets/CS-0006 \
-    --sign-key examples/keys/example-mandate-key.private
+    --assertions examples/packets/CS-0006/assertions.json --out examples/packets/CS-0006
 python -m opendoor validate examples/packets/CS-0006/packet.json --docs examples/packets/CS-0006/docs
 python -m opendoor summary examples/packets/CS-0006/packet.json
 ```
-
-`tests/test_opendoor.py` rebuilds all sixteen and compares every file.
 
 ## How the packets were written
 
@@ -71,13 +79,12 @@ list of checks the agent says it ran.
 | M-01 | CS-0008 (clean). Mandate covers the forum, the date and the amount. Four checks declared, one of which the validator does not know. | Nothing. Three declared checks run again and agree; `limitation_computed` is listed as declared, not re-run | 9 of 9 |
 | M-02 | CS-0001 (clean). Mandate ran from 16.09.2026 to 31.10.2026; the packet was filed on 09.11.2026. | **Outside the mandate**: filed after the mandate expired | 9 of 9 |
 | M-03 | CS-0006. Mandate allows a claim of Rs. 3,57,000, the invoice total; the packet claims Rs. 3,75,000 and declares that its quotes were checked. | **Quote not found on that page** (a2); **Outside the mandate**: claims 375,000 INR against a ceiling of 357,000 INR; **Declared check contradicted**: `quotes_on_cited_pages` declared pass, fails here | 8 of 9 |
-
 | M-04 | A copy of M-01. The mandate was signed with a ceiling of Rs. 12,60,000, and the ceiling was then raised to Rs. 15,00,000 without signing again. | **Mandate signature**: does not match; the mandate was changed after it was signed | 9 of 9 |
 
-The mandates in CS-0004, CS-0005, CS-0011 and M-01 to M-03 are signed with
-the example key in [`../keys/`](../keys/README.md), whose private half is
-published on purpose and protects nothing. For those, `validate` reports
-"Mandate signature: valid". Checking a signature needs the optional
+The mandates in CS-0004, CS-0005, CS-0011 and M-01 to M-04 are signed with
+a test key printed in RFC 8032, which is public knowledge and protects
+nothing (see [`../keys/`](../keys/README.md)). For all but M-04, `validate`
+reports "Mandate signature: valid". Checking a signature needs the optional
 `cryptography` library; without it the result reads "not checked".
 
 A finding under "outside the mandate" does not mean the claim is bad or the

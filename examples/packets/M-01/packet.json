@@ -49,9 +49,8 @@
     },
     "signature": {
       "alg": "Ed25519",
-      "public_key": "YfoBfjucI02GaYgUEjH/E/BMR6Z1/0cP8SLJihTnkGU=",
-      "value": "qybhRBtVQqcI5dwpROFKYZhUf3ELtbizpZwSB2wqPTKX5ARg5RX4hTlmR8X0n33R2wkDz7NpZVXXhqkHfCxqAg==",
-      "signed": "mandate-without-signature, canonical JSON"
+      "public_key": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+      "value": "SYxj0fEk97k9uj9P2RYo0mDFSCkSm4WBpyr8iA+1OR/loPNY3sQH4XgJoI8cKf1lkPgemrp+JZSIpDPvlurJBQ=="
     }
   },
   "forum": {

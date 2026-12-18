@@ -1,6 +1,6 @@
 """Structural checks on a well-formed packet: can each assertion be followed to a page?
 
-Four kinds of finding, and nothing else:
+Seven kinds of finding, and nothing else:
 
 * can't be traced: an assertion gives no pointer at all;
 * points somewhere that doesn't exist: a document that is not in the manifest,
@@ -328,9 +328,7 @@ def render(packet, result):
         lines += [f"  - {f['message']}" for f in found]
         lines.append("")
     if result["mandate_signature"]:
-        status = result["mandate_signature"]["status"]
-        words = ("signed by a key this forum has not been told about"
-                 if status == signing.UNLISTED else status)
+        words = signing.STATUS_WORDS[result["mandate_signature"]["status"]]
         lines += [f"Mandate signature: {words}", f"  - {result['mandate_signature']['message']}", ""]
     if clear:
         lines += ["Nothing found under: " + "; ".join(clear) + ".", ""]

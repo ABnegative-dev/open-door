@@ -26,7 +26,7 @@ declares that it checked its own quotes. The claim arrives as a packet
       - The packet declares that the check 'quotes_on_cited_pages' was run by agent with the result 'pass'. Run again here, the result is 'fail' (1 finding above).
 
     Mandate signature: valid
-      - The mandate has not been changed since it was signed with the key YfoBfjucI02G... This does not show who holds that key.
+      - The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.
 
 It has not decided who is owed what. It has told a registry officer which page
 to open, that the agent claimed more than it was authorised to, and that the
@@ -125,8 +125,9 @@ python -m opendoor sign-mandate packet.json --key my-keys/mandate-key.private --
 python -m opendoor validate packet.json --trusted-keys my-keys/mandate-key.public
 ```
 
-The example mandates are signed with the key in `examples/keys/`, whose
-private half is published on purpose and protects nothing.
+The example mandates are signed with the Ed25519 test keys printed in
+RFC 8032, which are public knowledge and protect nothing. See
+[examples/keys/](examples/keys/README.md).
 
 It also gives a traceability score: the share of assertions that can be
 followed to the page they cite. On the sample packet `CS-0006` it prints:

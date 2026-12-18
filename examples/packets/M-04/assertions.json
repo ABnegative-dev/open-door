@@ -1,6 +1,6 @@
 {
   "bundle": "CS-0008",
-  "about": "Hand-written. A copy of M-01. The mandate was signed with a ceiling of 1,260,000, and the ceiling was then raised to 1,500,000 without signing again.",
+  "about": "Hand-written. A copy of M-01. The principal signs this mandate with a ceiling of 1,260,000. scripts/build_examples.py then raises the ceiling in the packet to 1,500,000 without signing again, to show what the checker reports.",
   "filed_on": "2026-12-01",
   "filer": {
     "id": "filer-m-04",
@@ -27,7 +27,7 @@
       "respondent": "Kesarkot Urban Development Authority",
       "matter": "Recover the price of granite slabs supplied under Work Order No. KUDA/WO/2025/331, Rs. 12,60,000, with interest and costs.",
       "ceiling": {
-        "amount": 1500000,
+        "amount": 1260000,
         "currency": "INR",
         "of": "invoice_amount"
       }
@@ -46,12 +46,6 @@
     "answerable": {
       "who": "operator",
       "statement": "The operator answers for errors its agent makes in preparing the packet."
-    },
-    "signature": {
-      "alg": "Ed25519",
-      "public_key": "YfoBfjucI02GaYgUEjH/E/BMR6Z1/0cP8SLJihTnkGU=",
-      "value": "JODnv/8tUZckuefmlfTXpKZZhC+UQgdlXH7oriIjo45G4rnhBooBUXxdf6Vf/rM2Kj6zXQbUs0sN+f5HLTMJBg==",
-      "signed": "mandate-without-signature, canonical JSON"
     }
   },
   "forum": {

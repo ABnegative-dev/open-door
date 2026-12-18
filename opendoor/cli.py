@@ -31,7 +31,7 @@ def cmd_validate(args):
 
 
 def cmd_keygen(args):
-    private, public = signing.keygen(args.out)
+    private, public = signing.keygen(args.out, name=args.name)
     print(f"Wrote {private} (keep it to yourself) and {public} (safe to share).")
     print("A key shows which key signed a mandate. It does not show who holds the key.")
 
@@ -42,7 +42,7 @@ def cmd_sign_mandate(args):
     with open(args.out, "w", encoding="utf-8") as handle:
         json.dump(packet, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
-    print(f"Signed the mandate with key {packet['mandate']['signature']['public_key'][:12]}... "
+    print(f"Signed the mandate with key {signing.short(packet['mandate']['signature']['public_key'])} "
           f"and wrote {args.out}.")
 
 
@@ -85,8 +85,10 @@ def build_parser():
     make.add_argument("--sign-key", metavar="PRIVATE", help="sign the mandate, if it is not signed")
     make.set_defaults(run=cmd_make_packet)
 
-    keygen = commands.add_parser("keygen", help="make an Ed25519 key pair for signing mandates")
+    keygen = commands.add_parser("keygen", help="make an Ed25519 key pair")
     keygen.add_argument("--out", required=True, help="folder to write the two key files into")
+    keygen.add_argument("--name", default="mandate-key",
+                        help="what to call the two files (default: mandate-key)")
     keygen.set_defaults(run=cmd_keygen)
 
     sign = commands.add_parser("sign-mandate", help="sign the mandate in a packet")

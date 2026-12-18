@@ -1,2 +1,2 @@
 # EXAMPLE. Public keys a forum accepts for signed mandates: one per line, then an optional label.
-YfoBfjucI02GaYgUEjH/E/BMR6Z1/0cP8SLJihTnkGU=  example-mandate-key (protects nothing)
+11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=  example principal (RFC 8032 TEST 1; protects nothing)

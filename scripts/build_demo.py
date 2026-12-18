@@ -13,6 +13,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
+from opendoor import signing  # noqa: E402
 from opendoor.packet import PREPARED_BY, load_packet  # noqa: E402
 from opendoor.summary import mandate_sentences  # noqa: E402
 from opendoor.validate import DISCLAIMER, HEADINGS, SIGNATURE, validate  # noqa: E402
@@ -88,11 +89,12 @@ def example(name):
     for kind, heading in HEADINGS:
         for finding in (f for f in result["findings"] if f["kind"] == kind):
             if kind == SIGNATURE:
-                heading = "Mandate signature: " + result["mandate_signature"]["status"]
+                heading = "Mandate signature: " + signing.STATUS_WORDS[result["mandate_signature"]["status"]]
             out.append(f'<div class="found"><strong>{esc(heading)}</strong>{esc(finding["message"])}</div>')
     signature = result["mandate_signature"]
     if signature and not result["counts"][SIGNATURE]:
-        out.append(f"<p>Mandate signature: {esc(signature['status'])}. {esc(signature['message'])}</p>")
+        out.append(f"<p>Mandate signature: {esc(signing.STATUS_WORDS[signature['status']])}. "
+                   f"{esc(signature['message'])}</p>")
     if not count:
         out.append('<p class="clear">Nothing found. That means the packet is easy to check, '
                    "not that anyone has checked the claim.</p>")
