@@ -3,10 +3,12 @@
     python scripts/build_examples.py
 
 Each example is built from its bundle in checkslip/sample and its hand-written
-assertions.json, as `python -m opendoor make-packet` builds it. The mandates
-of the agent-filed examples are then signed with the RFC 8032 test keys (see
-example_keys.py). One example is altered afterwards on purpose, to show what
-the checker reports. STEPS lists what is done to each example, in order.
+assertions.json, as `python -m opendoor make-packet` builds it. The agent-filed
+examples are then signed and sealed with the RFC 8032 test keys (see
+example_keys.py): the principal signs the mandate, and the agent's operator
+seals the packet that contains it. Three examples are altered on purpose along
+the way, to show what the checker reports. STEPS lists what is done to each
+example, in order.
 
 Signing needs the optional `cryptography` library.
 """
@@ -35,22 +37,42 @@ def sign_mandate(packet):
     signing.sign_mandate(packet, example_keys.private("principal"))
 
 
+def seal(packet):
+    """The agent's operator seals the packet with the key the mandate names."""
+    signing.seal_packet(packet, example_keys.private("agent-operator"))
+
+
+def seal_with_another_key(packet):
+    """M-06: the packet is sealed with a key the mandate does not name."""
+    signing.seal_packet(packet, example_keys.private("unlisted"))
+
+
 def raise_ceiling(packet):
     """M-04: the ceiling is raised from Rs. 12,60,000 to Rs. 15,00,000 after the mandate was signed."""
     packet["mandate"]["scope"]["ceiling"]["amount"] = 1500000
 
 
+def change_court_fee(packet):
+    """M-05: the court fee in assertion a7 is changed from Rs. 300 to Rs. 3,000 after sealing."""
+    fee = next(a for a in packet["assertions"] if a["id"] == "a7")
+    assert fee["statement"] == "Court fee of Rs. 300 has been paid." and fee["value"]["amount"] == 300
+    fee["statement"] = "Court fee of Rs. 3,000 has been paid."
+    fee["value"]["amount"] = 3000
+
+
 # What is done to each example after make-packet has built it. Examples not listed are left as built.
 STEPS = {
-    "CS-0004": [sign_mandate],
-    "CS-0005": [sign_mandate],
-    "CS-0011": [sign_mandate],
-    "M-01": [sign_mandate],
-    "M-02": [sign_mandate],
-    "M-03": [sign_mandate],
-    "M-04": [sign_mandate, raise_ceiling],
+    "CS-0004": [sign_mandate, seal],
+    "CS-0005": [sign_mandate, seal],
+    "CS-0011": [sign_mandate, seal],
+    "M-01": [sign_mandate, seal],
+    "M-02": [sign_mandate, seal],
+    "M-03": [sign_mandate, seal],
+    "M-04": [sign_mandate, raise_ceiling, seal],
+    "M-05": [sign_mandate, seal, change_court_fee],
+    "M-06": [sign_mandate, seal_with_another_key],
 }
-EXAMPLES = [f"CS-{n:04d}" for n in range(1, 13)] + ["M-01", "M-02", "M-03", "M-04"]
+EXAMPLES = [f"CS-{n:04d}" for n in range(1, 13)] + [f"M-{n:02d}" for n in range(1, 7)]
 
 
 def _printed(*argv):

@@ -13,14 +13,13 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from opendoor import signing  # noqa: E402
 from opendoor.packet import PREPARED_BY, load_packet  # noqa: E402
 from opendoor.summary import mandate_sentences  # noqa: E402
-from opendoor.validate import DISCLAIMER, HEADINGS, SIGNATURE, validate  # noqa: E402
+from opendoor.validate import DISCLAIMER, HEADINGS, SEAL, SIGNATURE, signatures, validate  # noqa: E402
 
 PACKETS = os.path.join(ROOT, "examples", "packets")
 OUT = os.path.join(ROOT, "docs", "index.html")
-ORDER = ["M-03", "M-04", "M-02", "M-01"] + [f"CS-{n:04d}" for n in range(1, 13)]
+ORDER = ["M-03", "M-05", "M-06", "M-04", "M-02", "M-01"] + [f"CS-{n:04d}" for n in range(1, 13)]
 
 CSS = """
 :root { color-scheme: light dark; --bg: #fbfaf7; --fg: #1d1d1b; --soft: #5c5b57; --line: #d9d6cd;
@@ -87,14 +86,16 @@ def example(name):
         f"<p>{result['traceable']} of {result['assertions']} assertions can be followed to the page they cite.</p>"
     )
     for kind, heading in HEADINGS:
+        if kind in (SIGNATURE, SEAL):
+            continue
         for finding in (f for f in result["findings"] if f["kind"] == kind):
-            if kind == SIGNATURE:
-                heading = "Mandate signature: " + signing.STATUS_WORDS[result["mandate_signature"]["status"]]
             out.append(f'<div class="found"><strong>{esc(heading)}</strong>{esc(finding["message"])}</div>')
-    signature = result["mandate_signature"]
-    if signature and not result["counts"][SIGNATURE]:
-        out.append(f"<p>Mandate signature: {esc(signing.STATUS_WORDS[signature['status']])}. "
-                   f"{esc(signature['message'])}</p>")
+    # The mandate signature and the packet seal are always shown, as a finding or as a plain line.
+    for heading, words, sentence, kind in signatures(result):
+        if result["counts"][kind]:
+            out.append(f'<div class="found"><strong>{esc(heading)}: {esc(words)}</strong>{esc(sentence)}</div>')
+        else:
+            out.append(f"<p>{esc(heading)}: {esc(words)}. {esc(sentence)}</p>")
     if not count:
         out.append('<p class="clear">Nothing found. That means the packet is easy to check, '
                    "not that anyone has checked the claim.</p>")

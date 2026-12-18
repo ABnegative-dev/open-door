@@ -18,7 +18,7 @@ def load_builder():
     return module
 
 
-@unittest.skipUnless(signing.available(), "the page shows signature results; needs cryptography")
+@unittest.skipUnless(signing.available(), "the page shows signature and seal results; needs cryptography")
 class DemoPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -32,9 +32,12 @@ class DemoPage(unittest.TestCase):
         self.assertIsNone(re.search(r"https?://|<script|<link|@import|url\(|<img|<iframe", self.page))
 
     def test_page_is_labelled_synthetic_and_shows_every_example(self):
-        self.assertEqual(self.page.count("<details"), 16)
-        self.assertEqual(self.page.count('<span class="tag">SYNTHETIC</span>'), 17)
+        self.assertEqual(self.page.count("<details"), 18)
+        self.assertEqual(self.page.count('<span class="tag">SYNTHETIC</span>'), 19)
         self.assertIn("Mandate signature: does not match", self.page)
+        self.assertIn("<strong>Packet seal: does not match</strong>", self.page)
+        self.assertIn("<strong>Packet seal: sealed by a key the mandate does not name</strong>", self.page)
+        self.assertEqual(self.page.count("<p>Packet seal: valid."), 7)
         self.assertIn("The mandate allows no more than 357,000 INR.", self.page)
         self.assertIn("prefers-color-scheme: dark", self.page)
         self.assertIn('name="viewport"', self.page)

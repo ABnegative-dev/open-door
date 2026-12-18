@@ -7,8 +7,8 @@ import os
 import unittest
 from unittest import mock
 
-from opendoor import mcp_server
-from opendoor.validate import CONTRADICTED, MANDATE, QUOTE
+from opendoor import mcp_server, signing
+from opendoor.validate import CONTRADICTED, MANDATE, QUOTE, SEAL
 from tests.test_opendoor import EXAMPLES, PACKETS, clean_packet
 
 HAVE_JSONSCHEMA = importlib.util.find_spec("jsonschema") is not None
@@ -27,6 +27,8 @@ class Schema(unittest.TestCase):
         for field in ("mandate", "checks_declared", "assertions", "documents"):
             self.assertIn(field, schema["properties"])
         self.assertIn("signature", schema["$defs"]["mandate"]["properties"])
+        self.assertIn("key", schema["$defs"]["mandate"]["properties"]["agent"]["properties"])
+        self.assertEqual(schema["properties"]["seal"]["$ref"], "#/$defs/signature")
 
     @unittest.skipUnless(HAVE_JSONSCHEMA, "the jsonschema library is not installed")
     def test_every_example_packet_fits_the_schema(self):
@@ -50,6 +52,8 @@ class Schema(unittest.TestCase):
             lambda p: p.update(checks_declared=[{"check": "x", "result": "maybe"}]),
             lambda p: p["assertions"][0]["value"].update(amount=5000.5),
             lambda p: p["assertions"][0]["value"].update(amount="5,000.50"),
+            lambda p: p.update(seal={"alg": "Ed25519", "value": "x"}),
+            lambda p: p.update(seal={"alg": "RSA", "public_key": "x", "value": "x"}),
         ]
         self.assertEqual(list(checker.iter_errors(clean_packet())), [])
         with_fraction = clean_packet()
@@ -71,6 +75,17 @@ class Tools(unittest.TestCase):
             self.assertEqual(result["counts"][kind], 1)
         self.assertEqual((result["traceable"], result["assertions"]), (8, 9))
         self.assertIn("does not say whether any assertion is true", result["reminder"])
+
+    def test_validate_packet_reports_the_seal(self):
+        result = mcp_server.validate_packet(example("CS-0001"))
+        self.assertEqual(result["seal"]["status"], signing.UNSEALED)
+        result = mcp_server.validate_packet(example("M-05"), os.path.join(PACKETS, "M-05", "docs"))
+        if signing.available():
+            self.assertEqual(result["seal"]["status"], signing.NO_MATCH)
+            self.assertEqual(result["counts"][SEAL], 1)
+            self.assertEqual(result["mandate_signature"]["status"], signing.VALID)
+        else:
+            self.assertEqual(result["seal"]["status"], signing.NOT_CHECKED)
 
     def test_malformed_packet_is_reported_not_raised(self):
         result = mcp_server.validate_packet({"packet_version": "0.2"})

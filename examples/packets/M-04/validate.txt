@@ -6,6 +6,9 @@ Traceability: 9 of 9 assertions can be followed to the page they cite (100%).
 Mandate signature: does not match
   - The mandate in this packet is not the mandate that was signed. It was changed after it was signed, or the signature belongs to something else.
 
+Packet seal: valid
+  - The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.
+
 Nothing found under: can't be traced; points somewhere that doesn't exist; quote not found on that page; internally inconsistent; outside the mandate; declared check contradicted.
 
 Checks the filer's side says it ran (declarations, not findings):

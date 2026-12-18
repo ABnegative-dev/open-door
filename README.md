@@ -28,6 +28,9 @@ declares that it checked its own quotes. The claim arrives as a packet
     Mandate signature: valid
       - The mandate has not been changed since it was signed with the key 11qYAYKxCrfV... This does not show who holds that key.
 
+    Packet seal: valid
+      - The packet has not been changed since it was sealed with the key PUAXw+hDiVqS..., the agent key the mandate names. This does not show who holds that key.
+
 It has not decided who is owed what. It has told a registry officer which page
 to open, that the agent claimed more than it was authorised to, and that the
 agent's own account of its checking does not hold. None of this turns the
@@ -57,9 +60,9 @@ measuring whether the checking still works. It has three parts.
 
 Everything here is for the institution to run itself. It works with any
 vendor's AI system, or with none. It needs Python 3 and nothing else. Two
-extras are optional and the rest works without them: checking signatures on
-mandates needs the `cryptography` library, and the experimental MCP server
-needs the `mcp` library.
+extras are optional and the rest works without them: signing, sealing and
+checking either need the `cryptography` library, and the experimental MCP
+server needs the `mcp` library.
 
 ## Quick start
 
@@ -89,7 +92,7 @@ packet was prepared (by a person, by a person with AI assistance, or by an
 agent on instruction), what is asked for, and a manifest of the documents.
 [SPEC.md](SPEC.md) is the full draft, about two pages.
 
-`validate` checks structure only, and groups what it finds under four
+`validate` checks structure only, and groups what it finds under these
 headings:
 
 - **can't be traced**: an assertion gives no pointer;
@@ -119,13 +122,22 @@ signed it. It does not show who holds the key. Tying a key to a person, for
 example through a national e-signature service, is not done; it is on the
 roadmap.
 
+A packet may also be sealed. The seal is a second signature, made by the
+agent side over the whole packet, the signed mandate included. The mandate may
+name the key the principal expects the packet to be sealed with. `validate`
+reports the seal as valid, as not matching (the packet was changed after it
+was sealed), as sealed by a key the mandate does not name, as unsealed, or as
+not checked. The mandate is signed first and the packet sealed afterwards.
+
 ```
-python -m opendoor keygen --out my-keys
-python -m opendoor sign-mandate packet.json --key my-keys/mandate-key.private --out packet.json
-python -m opendoor validate packet.json --trusted-keys my-keys/mandate-key.public
+python -m opendoor keygen --out my-keys --name principal
+python -m opendoor keygen --out my-keys --name operator
+python -m opendoor sign-mandate packet.json --key my-keys/principal.private --agent-key my-keys/operator.public --out packet.json
+python -m opendoor seal packet.json --key my-keys/operator.private --out packet.json
+python -m opendoor validate packet.json --trusted-keys my-keys/principal.public
 ```
 
-The example mandates are signed with the Ed25519 test keys printed in
+The examples are signed and sealed with the Ed25519 test keys printed in
 RFC 8032, which are public knowledge and protect nothing. See
 [examples/keys/](examples/keys/README.md).
 
@@ -150,8 +162,9 @@ or for having a poor one.
 | Command | What it does |
 |---|---|
 | `validate packet.json [--docs DIR] [--as-of YYYY-MM-DD] [--trusted-keys FILE] [--json]` | The structural checks above. With `--docs` it also compares file hashes and looks for quoted words. With `--as-of` it also asks whether the mandate is in force on that day. With `--trusted-keys` it says when a mandate was signed by a key the forum has not been told about. |
-| `keygen --out DIR` | Makes an Ed25519 key pair for signing mandates: two text files, each the raw key in base64. Needs `cryptography`. |
-| `sign-mandate packet.json --key PRIVATE --out FILE` | Signs the mandate in a packet. Needs `cryptography`. |
+| `keygen --out DIR [--name NAME]` | Makes an Ed25519 key pair: two text files, each the raw key in base64. Needs `cryptography`. |
+| `sign-mandate packet.json --key PRIVATE [--agent-key PUBLIC] --out FILE` | Signs the mandate in a packet. With `--agent-key` the mandate first names that key as the agent key. Needs `cryptography`. |
+| `seal packet.json --key PRIVATE --out FILE` | Seals a packet whose mandate is already signed. Needs `cryptography`. |
 | `summary packet.json` | One paragraph describing the packet for a registry officer. It repeats what the packet says and checks nothing. |
 | `make-packet --bundle B --assertions A --out DIR [--sign-key PRIVATE]` | Builds a packet for a CheckSlip sample bundle from a hand-written assertions file. |
 
@@ -160,7 +173,7 @@ The shape of a packet is also written down as a JSON Schema (2020-12) in
 for anyone who would rather check packets with their own tools.
 
 [examples/packets/](examples/packets/README.md) holds the twelve CheckSlip
-sample bundles as packets, and four mandate examples, with a table of what
+sample bundles as packets, and six mandate examples, with a table of what
 `validate` reports for each. On the twelve bundles
 it reports two of the eight planted defects and is silent on the other six:
 a short court fee, a late appeal, the wrong bench, an unattested affidavit,

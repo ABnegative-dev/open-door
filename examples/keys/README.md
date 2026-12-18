@@ -10,8 +10,8 @@ of its own.
 | File | Key in RFC 8032 | Its part in the examples |
 |---|---|---|
 | `principal.public` | TEST 1 | The person who gives the mandate. Every example mandate is signed with it. |
-| `agent-operator.public` | TEST 2 | The operator of the agent. |
-| `unlisted.public` | TEST 3 | A key nobody has been told about. |
+| `agent-operator.public` | TEST 2 | The operator of the agent. Every example mandate names it as the agent key, and the agent-filed packets are sealed with it. |
+| `unlisted.public` | TEST 3 | A key nobody has been told about: no forum lists it and no mandate names it. Example M-06 is sealed with it. |
 
 `trusted-keys.txt` is what a forum's list of accepted keys looks like: one
 public key per line. It lists the principal's key and no other.

@@ -18,7 +18,8 @@
     "principal": "filer-cs-0005",
     "agent": {
       "name": "a filing agent",
-      "operator": "an invented agent operator"
+      "operator": "an invented agent operator",
+      "key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
     },
     "scope": {
       "forums": [

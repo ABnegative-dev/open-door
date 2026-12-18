@@ -28,9 +28,10 @@ MISSING = (
 
 def validate_packet(packet: dict, docs_dir: str = "", as_of: str = "") -> dict:
     """Check the structure of an Open Door claim packet: can each assertion be followed to the
-    page it cites, does the packet stay within its mandate, do its declared checks hold. Returns
-    the same findings as `python -m opendoor validate --json`. `docs_dir` is a folder holding the
-    documents, for hash and quote checks. Never says whether a claim is true."""
+    page it cites, does the packet stay within its mandate, do its declared checks hold, has the
+    mandate been changed since it was signed, has the packet been changed since it was sealed.
+    Returns the same findings as `python -m opendoor validate --json`. `docs_dir` is a folder
+    holding the documents, for hash and quote checks. Never says whether a claim is true."""
     problems_or_result = _checked(packet)
     if "malformed" in problems_or_result:
         return problems_or_result

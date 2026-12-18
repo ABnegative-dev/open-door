@@ -174,6 +174,10 @@
           }
         }
       }
+    },
+    "seal": {
+      "description": "Optional. The agent side's signature over the whole packet without this field.",
+      "$ref": "#/$defs/signature"
     }
   },
   "$defs": {
@@ -333,6 +337,28 @@
         }
       }
     },
+    "signature": {
+      "description": "An Ed25519 signature (RFC 8032). `public_key` is the 32-byte key and `value` the 64-byte signature, both in base64. What is signed is given in SPEC.md, section 7.",
+      "type": "object",
+      "required": [
+        "alg",
+        "public_key",
+        "value"
+      ],
+      "properties": {
+        "alg": {
+          "const": "Ed25519"
+        },
+        "public_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "mandate": {
       "type": "object",
       "required": [
@@ -364,6 +390,11 @@
             "operator": {
               "type": "string",
               "minLength": 1
+            },
+            "key": {
+              "description": "Optional. The Ed25519 public key of the agent's operator that the principal authorises: 32 bytes in base64. A sealed packet is expected to be sealed with it.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9+/]{43}=$"
             }
           }
         },
@@ -493,28 +524,7 @@
           }
         },
         "signature": {
-          "type": "object",
-          "required": [
-            "alg",
-            "public_key",
-            "value"
-          ],
-          "properties": {
-            "alg": {
-              "const": "Ed25519"
-            },
-            "public_key": {
-              "type": "string",
-              "minLength": 1
-            },
-            "value": {
-              "type": "string",
-              "minLength": 1
-            },
-            "signed": {
-              "type": "string"
-            }
-          }
+          "$ref": "#/$defs/signature"
         }
       }
     }

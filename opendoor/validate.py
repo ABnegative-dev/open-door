@@ -1,6 +1,6 @@
 """Structural checks on a well-formed packet: can each assertion be followed to a page?
 
-Seven kinds of finding, and nothing else:
+Eight kinds of finding, and nothing else:
 
 * can't be traced: an assertion gives no pointer at all;
 * points somewhere that doesn't exist: a document that is not in the manifest,
@@ -13,7 +13,9 @@ Seven kinds of finding, and nothing else:
 * declared check contradicted: the packet says a check was run and passed (or
   failed), and the same check run here gives the other answer;
 * mandate signature: the mandate was changed after it was signed, or was
-  signed by a key the forum has not been told about.
+  signed by a key the forum has not been told about;
+* packet seal: the packet was changed after it was sealed, or was sealed by a
+  key other than the agent key its mandate names.
 
 None of this says whether an assertion is true, and none of it is a ground for
 turning a filing away automatically. Findings are for a person to look at.
@@ -33,6 +35,7 @@ INCONSISTENT = "inconsistent"
 MANDATE = "outside_mandate"
 CONTRADICTED = "declared_check_contradicted"
 SIGNATURE = "mandate_signature"
+SEAL = "packet_seal"
 HEADINGS = [
     (CANT_TRACE, "Can't be traced"),
     (NOWHERE, "Points somewhere that doesn't exist"),
@@ -41,6 +44,7 @@ HEADINGS = [
     (MANDATE, "Outside the mandate"),
     (CONTRADICTED, "Declared check contradicted"),
     (SIGNATURE, "Mandate signature"),
+    (SEAL, "Packet seal"),
 ]
 # Checks a preparer may declare that can be run again here, and the findings that fail them.
 RERUNNABLE = {
@@ -173,7 +177,8 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
 
     `as_of` (YYYY-MM-DD) asks whether the mandate is in force on that day, in
     addition to the day the packet says it was filed. `trusted_keys` is a set
-    of base64 public keys the forum accepts for signing mandates.
+    of base64 public keys the forum accepts for signing mandates. The seal is
+    compared with the agent key the mandate names, not with that list.
     """
     documents = {d["id"]: d for d in packet["documents"]}
     papers = _look_at_papers(packet["documents"], docs_dir) if docs_dir else {}
@@ -278,6 +283,10 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
         signature = {"status": status, "message": sentence}
         if status in (signing.NO_MATCH, signing.UNLISTED):
             add(SIGNATURE, sentence)
+    status, sentence = signing.check_seal(packet)
+    seal = {"status": status, "message": sentence}
+    if status in (signing.NO_MATCH, signing.NOT_NAMED):
+        add(SEAL, sentence)
 
     total = len(packet["assertions"])
     traceable = total - len(untraceable)
@@ -294,9 +303,25 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None):
         "findings": findings,
         "counts": {kind: sum(1 for f in findings if f["kind"] == kind) for kind, _ in HEADINGS},
         "mandate_signature": signature,
+        "seal": seal,
         "declared_checks": declared,
         "not_checked": not_checked,
     }
+
+
+def signatures(result):
+    """The mandate signature and the packet seal as (heading, status in words, sentence, kind).
+
+    The seal of an unsealed packet is left out unless the packet has a mandate:
+    a person filing for themselves is not told that something is missing.
+    """
+    shown = []
+    if result["mandate_signature"]:
+        shown.append(("Mandate signature", result["mandate_signature"], SIGNATURE))
+    if result["seal"]["status"] != signing.UNSEALED or result["mandate_signature"]:
+        shown.append(("Packet seal", result["seal"], SEAL))
+    return [(heading, signing.STATUS_WORDS[entry["status"]], entry["message"], kind)
+            for heading, entry, kind in shown]
 
 
 def render(packet, result):
@@ -318,7 +343,7 @@ def render(packet, result):
     lines.append("")
     clear = []
     for kind, heading in HEADINGS:
-        if kind == SIGNATURE:
+        if kind in (SIGNATURE, SEAL):
             continue
         found = [f for f in result["findings"] if f["kind"] == kind]
         if not found:
@@ -327,9 +352,8 @@ def render(packet, result):
         lines.append(f"{heading}: {len(found)}")
         lines += [f"  - {f['message']}" for f in found]
         lines.append("")
-    if result["mandate_signature"]:
-        words = signing.STATUS_WORDS[result["mandate_signature"]["status"]]
-        lines += [f"Mandate signature: {words}", f"  - {result['mandate_signature']['message']}", ""]
+    for heading, words, sentence, _ in signatures(result):
+        lines += [f"{heading}: {words}", f"  - {sentence}", ""]
     if clear:
         lines += ["Nothing found under: " + "; ".join(clear) + ".", ""]
     skipped = []

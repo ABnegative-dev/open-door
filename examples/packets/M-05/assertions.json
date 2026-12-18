@@ -1,0 +1,249 @@
+{
+  "bundle": "CS-0004",
+  "about": "Hand-written. A copy of CS-0004. After the packet is sealed, scripts/build_examples.py changes the court fee stated in assertion a7 from Rs. 300 to Rs. 3,000, to show what the checker reports.",
+  "filed_on": "2026-11-26",
+  "filer": {
+    "id": "filer-m-05",
+    "jurisdiction": "Navapura (fictional)"
+  },
+  "prepared_by": {
+    "mode": "agent_on_instruction",
+    "tool": "a filing agent"
+  },
+  "human_review": {
+    "reviewed": false
+  },
+  "mandate": {
+    "principal": "filer-m-05",
+    "agent": {
+      "name": "a filing agent",
+      "operator": "an invented agent operator",
+      "key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
+    },
+    "scope": {
+      "forums": [
+        "hc-navapura/kesarkot-bench"
+      ],
+      "respondent": "Sri Dhavan Karsuvi",
+      "matter": "A civil revision petition against the order dated 12.10.2026 refusing to let the plaint in O.S. No. 77/2022 be amended."
+    },
+    "may_settle": {
+      "allowed": false
+    },
+    "issued": "2026-10-27",
+    "expires": "2027-04-25",
+    "revocation": "Ask the principal. This sample has no register of revoked mandates.",
+    "answerable": {
+      "who": "principal",
+      "statement": "I gave these instructions and I answer for what is filed under them."
+    }
+  },
+  "forum": {
+    "id": "hc-navapura/kesarkot-bench",
+    "case_type": "civil_revision_petition",
+    "checklist": "checkslip/checklist.md"
+  },
+  "relief_sought": [
+    "Set aside the order dated 12.10.2026 on I.A. No. 9 in O.S. No. 77/2022.",
+    "Allow the amendment of the plaint."
+  ],
+  "assertions": [
+    {
+      "id": "a1",
+      "type": "fact",
+      "statement": "The petitioner is the plaintiff in O.S. No. 77/2022, a suit for partition of the family properties against her brother, the respondent.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 1
+        },
+        {
+          "document_id": "annexure-c",
+          "pages": [
+            1,
+            8
+          ],
+          "quote": "Plaint in O.S. No. 77/2022"
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "type": "fact",
+      "statement": "A house site at Kallupet village, bought in their late father's name, had been left out of the plaint schedule.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 1,
+          "paragraph": 2
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "type": "date",
+      "statement": "On 17.08.2026 she filed I.A. No. 9 to amend the plaint and add the house site to the schedule.",
+      "value": {
+        "name": "application_date",
+        "date": "2026-08-17"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 3
+        },
+        {
+          "document_id": "annexure-b",
+          "pages": [
+            1,
+            3
+          ],
+          "quote": "I.A. No. 9 dated 17.08.2026"
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "type": "date",
+      "statement": "By an order dated 12.10.2026 the trial court rejected I.A. No. 9 on the ground that the trial had begun.",
+      "value": {
+        "name": "impugned_order_date",
+        "date": "2026-10-12"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 2,
+          "paragraph": 4
+        },
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            4
+          ],
+          "quote": "order dated 12.10.2026"
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "type": "legal_ground",
+      "statement": "No witness had been examined when the application was filed; the amendment does not change the nature of the suit and avoids a second suit about the same family property.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 5
+        }
+      ]
+    },
+    {
+      "id": "a6",
+      "type": "procedural",
+      "statement": "The order is dated 12.10.2026 and the petition is presented on 26.11.2026, within the time allowed.",
+      "value": {
+        "name": "filing_date",
+        "date": "2026-11-26"
+      },
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 6
+        },
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Date of filing: 26.11.2026"
+        }
+      ]
+    },
+    {
+      "id": "a7",
+      "type": "amount",
+      "statement": "Court fee of Rs. 300 has been paid.",
+      "value": {
+        "name": "court_fee_paid",
+        "amount": 300,
+        "currency": "INR"
+      },
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1,
+          "quote": "Court fee paid: Rs. 300"
+        }
+      ]
+    }
+  ],
+  "checklist_claims": [
+    {
+      "item": 4,
+      "answer": "in_order",
+      "note": "Presented within the time allowed.",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 3,
+          "paragraph": 6
+        }
+      ]
+    },
+    {
+      "item": 5,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "filing-sheet",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 6,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "vakalatnama",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 7,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "pleading",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "item": 8,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "affidavit",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "item": 12,
+      "answer": "in_order",
+      "evidence": [
+        {
+          "document_id": "annexure-a",
+          "pages": [
+            1,
+            4
+          ]
+        }
+      ]
+    }
+  ]
+}

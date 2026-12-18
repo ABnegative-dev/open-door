@@ -1,16 +1,17 @@
 # Example packets
 
 The twelve CheckSlip sample bundles, each turned into a claim packet
-([SPEC.md](../../SPEC.md), draft 0.2), and four more packets that show how a
-mandate, its signature and declared checks are handled. Everything here is synthetic: the
-court, the parties, the agents and every fact are invented.
+([SPEC.md](../../SPEC.md), draft 0.2), and six more packets that show how a
+mandate, its signature, the packet's seal and declared checks are handled.
+Everything here is synthetic: the court, the parties, the agents and every
+fact are invented.
 
 Each folder holds:
 
 | File | What it is |
 |---|---|
 | `assertions.json` | Hand-written. What the bundle's own papers assert, with a pointer for each assertion. |
-| `packet.json` | The packet, built by `make-packet` from the bundle and the assertions file. Where there is a mandate, it is then signed. |
+| `packet.json` | The packet, built by `make-packet` from the bundle and the assertions file. Where an agent filed, the mandate is then signed and the packet sealed. |
 | `docs/` | The bundle's sections as separate documents with pages, also written by `make-packet`. Pages end with a form feed. |
 | `validate.txt`, `summary.txt` | What `validate --docs` and `summary` print. |
 
@@ -21,8 +22,9 @@ python scripts/build_examples.py
 ```
 
 The script lists, for each example, what is done to it after `make-packet`
-has built it: which key signs the mandate, and, in M-04, what is changed
-afterwards. `tests/test_opendoor.py` rebuilds all sixteen and compares every
+has built it: the principal's key signs the mandate, the operator's key seals
+the packet, and in M-04, M-05 and M-06 something is altered on purpose along
+the way. `tests/test_opendoor.py` rebuilds all eighteen and compares every
 file.
 
 To build and check one that has no mandate by hand:
@@ -46,7 +48,8 @@ The mode of preparation (`person`, `person_with_ai_assistance`,
 `agent_on_instruction`) is invented for each example and spread so that it
 tells you nothing about which bundles are defective. The three written as
 prepared by an agent (CS-0004, CS-0005, CS-0011) carry a mandate that the
-packet stays within.
+packet stays within. Each of those mandates is signed, and each of those
+packets is sealed with the agent key its mandate names.
 
 ## What `validate` reports
 
@@ -70,27 +73,39 @@ findings are exercised in the tests.
 
 ## Mandate examples
 
-These reuse three of the bundles above. The assertions are unchanged; the
-packet is written as filed by an agent, with a mandate and, in two of them, a
-list of checks the agent says it ran.
+These reuse four of the bundles above. The assertions are unchanged; the
+packet is written as filed by an agent, with a mandate and, in some of them, a
+list of checks the agent says it ran. In every one the principal signs the
+mandate and the agent's operator then seals the packet.
 
 | Example | What was set up | What `validate` reports | Traceable |
 |---|---|---|---|
 | M-01 | CS-0008 (clean). Mandate covers the forum, the date and the amount. Four checks declared, one of which the validator does not know. | Nothing. Three declared checks run again and agree; `limitation_computed` is listed as declared, not re-run | 9 of 9 |
 | M-02 | CS-0001 (clean). Mandate ran from 16.09.2026 to 31.10.2026; the packet was filed on 09.11.2026. | **Outside the mandate**: filed after the mandate expired | 9 of 9 |
 | M-03 | CS-0006. Mandate allows a claim of Rs. 3,57,000, the invoice total; the packet claims Rs. 3,75,000 and declares that its quotes were checked. | **Quote not found on that page** (a2); **Outside the mandate**: claims 375,000 INR against a ceiling of 357,000 INR; **Declared check contradicted**: `quotes_on_cited_pages` declared pass, fails here | 8 of 9 |
-| M-04 | A copy of M-01. The mandate was signed with a ceiling of Rs. 12,60,000, and the ceiling was then raised to Rs. 15,00,000 without signing again. | **Mandate signature**: does not match; the mandate was changed after it was signed | 9 of 9 |
+| M-04 | A copy of M-01. The mandate was signed with a ceiling of Rs. 12,60,000. The ceiling was then raised to Rs. 15,00,000 without signing again, and the packet was sealed. | **Mandate signature**: does not match; the mandate was changed after it was signed. The seal is valid: the packet is as the agent side sealed it | 9 of 9 |
+| M-05 | A copy of CS-0004 (clean). After the packet was sealed, the court fee stated in assertion a7 was changed from Rs. 300 to Rs. 3,000. | **Packet seal**: does not match; the packet was changed after it was sealed. No other check sees the change, because the quoted words are still on the cited page | 7 of 7 |
+| M-06 | A copy of CS-0004 (clean). The packet is sealed with a key other than the agent key the mandate names. | **Packet seal**: sealed by a key the mandate does not name. The seal itself is good | 7 of 7 |
 
-The mandates in CS-0004, CS-0005, CS-0011 and M-01 to M-04 are signed with
-a test key printed in RFC 8032, which is public knowledge and protects
-nothing (see [`../keys/`](../keys/README.md)). For all but M-04, `validate`
-reports "Mandate signature: valid". Checking a signature needs the optional
-`cryptography` library; without it the result reads "not checked".
+The examples are signed and sealed with the test keys printed in RFC 8032,
+which are public knowledge and protect nothing (see
+[`../keys/`](../keys/README.md)). TEST 1 stands for the principal and signs
+every mandate. TEST 2 stands for the agent's operator: every mandate names it,
+and it seals every packet except M-06, which is sealed with TEST 3. Checking a
+signature or a seal needs the optional `cryptography` library; without it the
+result reads "not checked".
 
-A finding under "outside the mandate" does not mean the claim is bad or the
+The two signatures answer different questions. The mandate signature is the
+principal's, over what the agent may do. The seal is the agent side's, over
+the packet as filed. M-04 and M-05 show them failing separately: in M-04 the
+authority was altered and the packet is as sealed; in M-05 the authority is
+intact and the packet was altered.
+
+A finding under any of these headings does not mean the claim is bad or the
 filer dishonest. In M-02 the likeliest explanation is that nobody renewed a
-piece of paper. It is something for a person to look at, and probably to ask
-the filer about. It is not a ground for turning the filing away.
+piece of paper. In M-05 it may be that someone corrected a figure and did not
+seal again. Each is something for a person to look at, and probably to ask
+the filer about. None is a ground for turning the filing away.
 
 The validator does not know whether a mandate is genuine. It compares the
 packet with the mandate the packet carries.

@@ -11,6 +11,7 @@ import json
 import re
 
 from . import PACKET_VERSION, READABLE_VERSIONS, canonical
+from .signing import is_public_key
 
 PREPARED_BY = {
     "person": "a person",
@@ -85,6 +86,9 @@ def _check_mandate(mandate, problems):
     agent = mandate.get("agent")
     if not isinstance(agent, dict) or not _text(agent.get("name")) or not _text(agent.get("operator")):
         problems.append("'mandate.agent' needs a 'name' and an 'operator'")
+    elif "key" in agent and not is_public_key(agent["key"]):
+        problems.append("'mandate.agent.key', when given, must be an Ed25519 public key "
+                        "(32 bytes in base64)")
     scope = mandate.get("scope")
     if not isinstance(scope, dict):
         problems.append("'mandate.scope' is missing or is not an object")
@@ -126,15 +130,19 @@ def _check_mandate(mandate, problems):
     if not _text(mandate.get("revocation")):
         problems.append("'mandate.revocation' is missing (say how to check the mandate is still in force)")
     if "signature" in mandate:
-        signature = mandate["signature"]
-        if not (isinstance(signature, dict) and all(
-                _text(signature.get(field)) for field in ("alg", "public_key", "value"))):
-            problems.append("'mandate.signature' needs 'alg', 'public_key' and 'value'")
+        _check_signature(mandate["signature"], "mandate.signature", problems)
     answerable = mandate.get("answerable")
     if not isinstance(answerable, dict) or answerable.get("who") not in ANSWERABLE:
         problems.append("'mandate.answerable.who' must be one of: " + ", ".join(ANSWERABLE))
     elif answerable["who"] == "named_person" and not _text(answerable.get("name")):
         problems.append("'mandate.answerable.name' is needed when a named person answers")
+
+
+def _check_signature(signature, where, problems):
+    """Shape only. Whether the signature holds is for validate.py, and is never a malformation."""
+    if not (isinstance(signature, dict) and all(
+            _text(signature.get(field)) for field in ("alg", "public_key", "value"))):
+        problems.append(f"'{where}' needs 'alg', 'public_key' and 'value'")
 
 
 def _check_pointer(pointer, where, problems):
@@ -219,6 +227,8 @@ def problems_in(packet):
         problems.append("'filed_on', when given, must be a date written YYYY-MM-DD")
     if "mandate" in packet:
         _check_mandate(packet["mandate"], problems)
+    if "seal" in packet:
+        _check_signature(packet["seal"], "seal", problems)
     declared = packet.get("checks_declared", [])
     if not isinstance(declared, list):
         problems.append("'checks_declared', when given, must be a list")

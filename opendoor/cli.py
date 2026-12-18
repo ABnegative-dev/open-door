@@ -1,4 +1,4 @@
-"""Command line for Open Door: validate, summary, make-packet, keygen, sign-mandate."""
+"""Command line for Open Door: validate, summary, make-packet, keygen, sign-mandate, seal."""
 
 import argparse
 import json
@@ -36,14 +36,34 @@ def cmd_keygen(args):
     print("A key shows which key signed a mandate. It does not show who holds the key.")
 
 
-def cmd_sign_mandate(args):
-    packet = signing.sign_mandate(load_packet(args.packet), signing.read_key(args.key))
+def _write(packet, path):
     check(packet)
-    with open(args.out, "w", encoding="utf-8") as handle:
+    with open(path, "w", encoding="utf-8") as handle:
         json.dump(packet, handle, indent=2, ensure_ascii=False)
         handle.write("\n")
+
+
+def cmd_sign_mandate(args):
+    agent_key = signing.read_public_key(args.agent_key) if args.agent_key else None
+    packet = signing.sign_mandate(load_packet(args.packet), signing.read_key(args.key), agent_key)
+    _write(packet, args.out)
     print(f"Signed the mandate with key {signing.short(packet['mandate']['signature']['public_key'])} "
           f"and wrote {args.out}.")
+    if signing.agent_key(packet):
+        print(f"The mandate names the agent key {signing.short(signing.agent_key(packet))}")
+
+
+def cmd_seal(args):
+    packet = signing.seal_packet(load_packet(args.packet), signing.read_key(args.key))
+    _write(packet, args.out)
+    key, named = packet["seal"]["public_key"], signing.agent_key(packet)
+    print(f"Sealed the packet with key {signing.short(key)} and wrote {args.out}.")
+    if named and not signing.same_key(key, named):
+        print(f"Note: the mandate names a different agent key ({signing.short(named)}). "
+              "`validate` will say so.")
+    if "mandate" in packet and "signature" not in packet["mandate"]:
+        print("Note: the mandate is not signed. A seal covers the mandate and its signature, "
+              "so a mandate signed later will break this seal.")
 
 
 def cmd_make_packet(args):
@@ -91,11 +111,21 @@ def build_parser():
                         help="what to call the two files (default: mandate-key)")
     keygen.set_defaults(run=cmd_keygen)
 
-    sign = commands.add_parser("sign-mandate", help="sign the mandate in a packet")
+    sign = commands.add_parser(
+        "sign-mandate", help="sign the mandate in a packet (the principal does this, before sealing)")
     sign.add_argument("packet")
-    sign.add_argument("--key", required=True, help="private key file written by keygen")
+    sign.add_argument("--key", required=True, help="the principal's private key file, written by keygen")
+    sign.add_argument("--agent-key", metavar="PUBLIC",
+                      help="public key file of the agent's operator; the mandate will name it")
     sign.add_argument("--out", required=True, help="where to write the signed packet")
     sign.set_defaults(run=cmd_sign_mandate)
+
+    seal = commands.add_parser(
+        "seal", help="seal a packet (the agent side does this, after the mandate is signed)")
+    seal.add_argument("packet")
+    seal.add_argument("--key", required=True, help="the sealer's private key file, written by keygen")
+    seal.add_argument("--out", required=True, help="where to write the sealed packet")
+    seal.set_defaults(run=cmd_seal)
 
     summary = commands.add_parser("summary", help="describe a packet in one paragraph")
     summary.add_argument("packet")

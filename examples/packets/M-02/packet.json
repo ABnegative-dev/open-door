@@ -18,7 +18,8 @@
     "principal": "filer-m-02",
     "agent": {
       "name": "a filing agent",
-      "operator": "an invented agent operator"
+      "operator": "an invented agent operator",
+      "key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
     },
     "scope": {
       "forums": [
@@ -40,7 +41,7 @@
     "signature": {
       "alg": "Ed25519",
       "public_key": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
-      "value": "r0dbfnAbBq2LmVlM28TzX09XM4xWi5J+FqO6biLnUvdnea2VkK80YNf+RJ5KXoYFUqlS7L2Q2Wo+KWoOS5l4Bg=="
+      "value": "xs9+MgLQqtJkvYLpBzQSUVvZNdtPHbVuiKDMITWtjCa8trSWq4H/YKEWYcGby4r2icDbv1yPdee/4ZdrPBneCA=="
     }
   },
   "forum": {
@@ -318,5 +319,10 @@
         }
       ]
     }
-  ]
+  ],
+  "seal": {
+    "alg": "Ed25519",
+    "public_key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw=",
+    "value": "YHtmBXH3jjhzxIG6IQ5wuWv7k0A4NFRvy/hVSRKKv3HTdl/e6Dtw8pPf7LGBilILcSjTzvFiI7L1S/wOSq7wCw=="
+  }
 }

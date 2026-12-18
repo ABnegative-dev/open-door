@@ -1,20 +1,33 @@
-"""Optional: sign a mandate with Ed25519, and check the signature.
+"""Optional: sign a mandate and seal a packet with Ed25519, and check both.
 
 This needs the `cryptography` library. Without it, everything else in the
-package still works and a signature is reported as "not checked".
+package still works and a signature or a seal is reported as "not checked".
 
-What a signature shows: the mandate has not been changed since it was signed,
-and which key signed it. What it does not show: who holds that key. Tying a
-key to a person is not done here.
+There are two signatures, made by two parties.
 
-What is signed. The bytes signed are a context line followed by the canonical
-form (RFC 8785, see canonical.py) of the mandate without its `signature`:
+The mandate signature is the principal's: it covers what the agent may do. It
+shows that the mandate has not been changed since it was signed, and which key
+signed it.
+
+The seal is the agent side's: it covers the whole packet, the mandate and its
+signature included. It shows that the packet has not been changed since it was
+sealed, and which key sealed it. A mandate may name the key its principal
+expects to seal with (`mandate.agent.key`), and the seal is compared with it.
+
+Neither shows who holds a key. Tying a key to a person is not done here.
+
+What is signed. In both cases the bytes signed are a context line followed by
+a canonical form (RFC 8785, see canonical.py):
 
     b"open-door/mandate/0.2\\n" + canonical(mandate without "signature")
+    b"open-door/seal/0.2\\n"    + canonical(packet without "seal")
 
 The context line says what kind of thing was signed and under which rule, so
 that a signature made for one purpose cannot be presented as a signature for
-another. The signature is plain Ed25519 as in RFC 8032, section 5.1.
+another. The signatures are plain Ed25519 as in RFC 8032, section 5.1.
+
+Order matters. The mandate is signed first and the packet is sealed
+afterwards, because the seal covers the mandate's signature.
 
 Keys are kept as plain text files: the 32 raw bytes of the key in base64, on
 one line. Lines beginning with # are comments. Two keys are the same key when
@@ -29,17 +42,21 @@ from .canonical import canonical
 
 ALG = "Ed25519"
 MANDATE_CONTEXT = b"open-door/mandate/0.2\n"
+SEAL_CONTEXT = b"open-door/seal/0.2\n"
 
 # Status identifiers. They are part of the JSON result and of the conformance vectors; the
 # words a reader sees are in STATUS_WORDS.
 VALID, NO_MATCH, NOT_CHECKED = "valid", "does_not_match", "not_checked"
 UNSIGNED, UNLISTED = "unsigned", "key_not_listed"
+UNSEALED, NOT_NAMED = "unsealed", "key_not_named"
 STATUS_WORDS = {
     VALID: "valid",
     NO_MATCH: "does not match",
     NOT_CHECKED: "not checked",
     UNSIGNED: "unsigned",
     UNLISTED: "signed by a key this forum has not been told about",
+    UNSEALED: "unsealed",
+    NOT_NAMED: "sealed by a key the mandate does not name",
 }
 MISSING = "the 'cryptography' library is not installed (pip install cryptography)"
 
@@ -66,6 +83,12 @@ def mandate_bytes(mandate):
     return MANDATE_CONTEXT + canonical(unsigned)
 
 
+def seal_bytes(packet):
+    """The bytes that are sealed: the context line, then the packet without its seal."""
+    unsealed = {key: value for key, value in packet.items() if key != "seal"}
+    return SEAL_CONTEXT + canonical(unsealed)
+
+
 def read_key(path):
     """Return the base64 text of a key file, without comments."""
     with open(path, encoding="utf-8") as handle:
@@ -73,6 +96,19 @@ def read_key(path):
     if len(lines) != 1:
         raise SigningError(f"{path}: expected one line of base64")
     return lines[0]
+
+
+def read_public_key(path):
+    """Like read_key, but refuses a file that says it holds a private key.
+
+    A private key and a public key look the same: 32 bytes. This keeps someone
+    from writing their private key into a packet by picking the wrong file.
+    """
+    with open(path, encoding="utf-8") as handle:
+        marked = any(line.startswith("#") and "PRIVATE" in line for line in handle)
+    if marked or path.endswith(".private"):
+        raise SigningError(f"{path} looks like a private key. Give the public half")
+    return read_key(path)
 
 
 def read_trusted_keys(path):
@@ -173,15 +209,43 @@ def _holds(signature, message):
     return True
 
 
-def sign_mandate(packet, private_key):
-    """Add `mandate.signature` to the packet, signing with the base64 private key."""
+def sign_mandate(packet, private_key, agent_key=None):
+    """Add `mandate.signature` to the packet, signing with the base64 private key.
+
+    With `agent_key` (a base64 public key) the mandate first names that key as
+    the agent key the principal authorises.
+    """
     key = _private(private_key)
     if not isinstance(packet.get("mandate"), dict):
         raise SigningError("the packet has no mandate to sign")
+    if "seal" in packet:
+        raise SigningError(
+            "the packet is already sealed, and a seal covers the mandate and its signature. "
+            "Sign the mandate first, then seal the packet"
+        )
     mandate = packet["mandate"]
+    if agent_key is not None:
+        if not is_public_key(agent_key):
+            raise SigningError("the agent key is not an Ed25519 public key (32 bytes in base64)")
+        mandate["agent"]["key"] = agent_key
     mandate.pop("signature", None)
     mandate["signature"] = _signature(key, mandate_bytes(mandate))
     return packet
+
+
+def seal_packet(packet, private_key):
+    """Add `seal` to the packet, signing everything else in it with the base64 private key."""
+    key = _private(private_key)
+    packet.pop("seal", None)
+    packet["seal"] = _signature(key, seal_bytes(packet))
+    return packet
+
+
+def agent_key(packet):
+    """The agent key the packet's mandate names, or None."""
+    mandate = packet.get("mandate")
+    agent = mandate.get("agent") if isinstance(mandate, dict) else None
+    return agent.get("key") if isinstance(agent, dict) else None
 
 
 def check_signature(mandate, trusted_keys=None):
@@ -206,3 +270,33 @@ def check_signature(mandate, trusted_keys=None):
         f"The mandate has not been changed since it was signed with the key {short(key)} "
         "This does not show who holds that key."
     )
+
+
+def check_seal(packet):
+    """Return (status, sentence) for a packet's seal."""
+    seal, named = packet.get("seal"), agent_key(packet)
+    if seal is None:
+        sentence = "The packet carries no seal."
+        if named:
+            sentence += (" The mandate names an agent key, and nothing here shows that the "
+                         "packet came from the holder of that key.")
+        return UNSEALED, sentence
+    if _ed25519() is None:
+        return NOT_CHECKED, f"The packet is sealed, but {MISSING}."
+    if not _holds(seal, seal_bytes(packet)):
+        return NO_MATCH, (
+            "The packet is not the packet that was sealed. It was changed after it was "
+            "sealed, or the seal belongs to something else."
+        )
+    key = seal["public_key"]
+    if named and not same_key(key, named):
+        return NOT_NAMED, (
+            f"The packet has not been changed since it was sealed, but it was sealed with the "
+            f"key {short(key)} The mandate names a different agent key ({short(named)})."
+        )
+    unchanged = f"The packet has not been changed since it was sealed with the key {short(key)}"
+    if named:
+        unchanged += ", the agent key the mandate names."
+    elif "mandate" in packet:
+        unchanged += " The mandate names no agent key to compare it with."
+    return VALID, unchanged + " This does not show who holds that key."

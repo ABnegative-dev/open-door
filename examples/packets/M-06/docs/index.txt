@@ -1,0 +1,11 @@
+SYNTHETIC. NOT A REAL FILING. CheckSlip sample bundle CS-0004: Index (bundle pages as numbered: unnumbered).
+
+Sl. | Document | Pages
+1 | List of dates | 1
+2 | Civil revision petition with verification | 2–5
+3 | Affidavit | 6
+4 | Annexure A: Certified copy of the order dated 12.10.2026 on I.A. No. 9 in O.S. No. 77/2022 | 7–10
+5 | Annexure B: Copy of I.A. No. 9 dated 17.08.2026 | 11–13
+6 | Annexure C: Copy of the plaint in O.S. No. 77/2022 | 14–21
+7 | Vakalatnama | 22
+

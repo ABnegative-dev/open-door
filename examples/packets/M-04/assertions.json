@@ -1,6 +1,6 @@
 {
   "bundle": "CS-0008",
-  "about": "Hand-written. A copy of M-01. The principal signs this mandate with a ceiling of 1,260,000. scripts/build_examples.py then raises the ceiling in the packet to 1,500,000 without signing again, to show what the checker reports.",
+  "about": "Hand-written. A copy of M-01. The principal signs this mandate with a ceiling of 1,260,000. scripts/build_examples.py then raises the ceiling in the packet to 1,500,000 without signing again, and the agent's operator seals the result.",
   "filed_on": "2026-12-01",
   "filer": {
     "id": "filer-m-04",
@@ -18,7 +18,8 @@
     "principal": "filer-m-04",
     "agent": {
       "name": "a filing agent",
-      "operator": "an invented agent operator"
+      "operator": "an invented agent operator",
+      "key": "PUAXw+hDiVqStwqnTRt+vJyYLM8uxJaMwM1V8Sr0Zgw="
     },
     "scope": {
       "forums": [
