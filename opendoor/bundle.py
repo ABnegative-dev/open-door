@@ -114,6 +114,8 @@ def make_packet(bundle_path, assertions_path, out_dir, sign_key=None):
     bundle = read_bundle(bundle_path)
     with open(assertions_path, encoding="utf-8") as handle:
         written = json.load(handle)
+    if not isinstance(written, dict):
+        raise PacketError([f"{assertions_path} must hold a JSON object"])
     if written.get("bundle") != bundle["id"]:
         raise PacketError([
             f"{assertions_path} is written for bundle {written.get('bundle')}, not {bundle['id']}"

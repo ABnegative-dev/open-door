@@ -48,6 +48,16 @@ def _whole(value):
     return isinstance(value, int) and not isinstance(value, bool)
 
 
+def _one_of(value, choices):
+    """True if `value` is text and is one of `choices`.
+
+    The kind is looked at first. A packet may hold a list or an object where a
+    word is expected, and looking such a value up in a table is an error in
+    Python, where it ought to be a fault in the packet.
+    """
+    return isinstance(value, str) and value in choices
+
+
 def is_date(value):
     """True for a real day written YYYY-MM-DD, in ASCII digits, from year 0001 to 9999.
 
@@ -151,7 +161,7 @@ def _check_mandate(mandate, problems):
     if "signature" in mandate:
         _check_signature(mandate["signature"], "mandate.signature", problems)
     answerable = mandate.get("answerable")
-    if not isinstance(answerable, dict) or answerable.get("who") not in ANSWERABLE:
+    if not isinstance(answerable, dict) or not _one_of(answerable.get("who"), ANSWERABLE):
         problems.append("'mandate.answerable.who' must be one of: " + ", ".join(ANSWERABLE))
     elif answerable["who"] == "named_person" and not _text(answerable.get("name")):
         problems.append("'mandate.answerable.name' is needed when a named person answers")
@@ -239,7 +249,7 @@ def problems_in(packet):
         problems = canonical.faults(packet)
     except RecursionError:
         return ["the packet is nested too deeply to read"]
-    if packet.get("packet_version") not in READABLE_VERSIONS:
+    if not _one_of(packet.get("packet_version"), READABLE_VERSIONS):
         problems.append(
             f"'packet_version' must be \"{PACKET_VERSION}\" (this tool reads drafts "
             + " and ".join(READABLE_VERSIONS) + ")"
@@ -256,7 +266,7 @@ def problems_in(packet):
     else:
         for number, entry in enumerate(declared, start=1):
             if not (isinstance(entry, dict) and _text(entry.get("check"))
-                    and entry.get("result") in CHECK_RESULTS
+                    and _one_of(entry.get("result"), CHECK_RESULTS)
                     and ("by" not in entry or _text(entry["by"]))):
                 problems.append(
                     f"declared check {number} needs a 'check' name and a 'result' of "
@@ -267,7 +277,7 @@ def problems_in(packet):
     forum = _check_section(packet, "forum", ("id", "case_type"), problems)
     _free_text(forum, ("checklist",), "'forum': ", problems)
     prepared = _check_section(packet, "prepared_by", ("mode",), problems)
-    if prepared and _text(prepared.get("mode")) and prepared["mode"] not in PREPARED_BY:
+    if prepared and _text(prepared.get("mode")) and not _one_of(prepared["mode"], PREPARED_BY):
         problems.append("'prepared_by.mode' must be one of: " + ", ".join(PREPARED_BY))
     _free_text(prepared, ("tool",), "'prepared_by': ", problems)
     review = packet.get("human_review")
@@ -292,7 +302,7 @@ def problems_in(packet):
                 problems.append(f"assertion {number} has no 'id'")
             if not _text(assertion.get("statement")):
                 problems.append(f"{where} has no 'statement'")
-            if assertion.get("type") not in ASSERTION_TYPES:
+            if not _one_of(assertion.get("type"), ASSERTION_TYPES):
                 problems.append(f"{where}: 'type' must be one of: " + ", ".join(ASSERTION_TYPES))
             if "value" in assertion:
                 _check_value(assertion["value"], where, problems)
