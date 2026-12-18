@@ -19,6 +19,7 @@ import sys
 
 from . import signing
 from .packet import PacketError, problems_in, read_json
+from .text import visible
 from .validate import validate
 
 DEFAULT_DIR = os.path.join("conformance", "vectors")
@@ -140,7 +141,8 @@ def main(argv=None):
     try:
         vectors = load(args.folder)
     except (OSError, ValueError) as error:
-        print(f"conformance: cannot read the vectors in {args.folder} ({error})", file=sys.stderr)
+        print(visible(f"conformance: cannot read the vectors in {args.folder} ({error})"),
+              file=sys.stderr)
         return 2
     if not vectors:
         print(f"conformance: there are no vectors in {args.folder}", file=sys.stderr)
@@ -150,18 +152,18 @@ def main(argv=None):
         if needs_library(vector) and not signing.available():
             skipped += 1
             if args.verbose:
-                print(f"skipped  {vector['name']}")
+                print(visible(f"skipped  {vector['name']}"))
             continue
         found = differences(vector)
         if found:
             differ += 1
-            print(f"DIFFERS  {vector['name']}: {vector['description']}")
+            print(visible(f"DIFFERS  {vector['name']}: {vector['description']}"))
             for line in found:
-                print(f"           {line}")
+                print(visible(f"           {line}"))
         else:
             agree += 1
             if args.verbose:
-                print(f"agrees   {vector['name']}")
+                print(visible(f"agrees   {vector['name']}"))
     print(f"{len(vectors)} vectors: {agree} agree, {differ} differ, {skipped} skipped.")
     if skipped:
         print(f"Skipped vectors need a signature checked, and {signing.MISSING}.")

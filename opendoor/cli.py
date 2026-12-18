@@ -8,6 +8,7 @@ from . import __version__, signing
 from .bundle import make_packet
 from .packet import PacketError, check, is_date, load_packet
 from .summary import summarise
+from .text import json_safe, visible
 from .validate import render, validate
 
 MALFORMED = 2
@@ -20,8 +21,7 @@ def _day(text):
 
 
 def _print_json(result):
-    json.dump(result, sys.stdout, indent=2, ensure_ascii=False)
-    print()
+    print(json_safe(json.dumps(result, indent=2, ensure_ascii=False)))
 
 
 def cmd_validate(args):
@@ -158,5 +158,5 @@ def main(argv=None):
             print(f"  - {problem}", file=sys.stderr)
         return MALFORMED
     except (OSError, signing.SigningError) as error:
-        print(f"opendoor: {error}", file=sys.stderr)
+        print(visible(f"opendoor: {error}"), file=sys.stderr)
         return MALFORMED

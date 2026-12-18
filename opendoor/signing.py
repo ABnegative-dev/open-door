@@ -41,6 +41,7 @@ import os
 import re
 
 from .canonical import canonical
+from .text import visible
 
 ALG = "Ed25519"
 MANDATE_CONTEXT = b"open-door/mandate/0.2\n"
@@ -148,8 +149,11 @@ def same_key(one, other):
 
 
 def short(key):
-    """Enough of a key to recognise it by."""
-    return str(key)[:12] + "..."
+    """Enough of a key to recognise it by.
+
+    A key in a packet may be any text, so what is shown of it is made safe to print.
+    """
+    return visible(str(key)[:12]) + "..."
 
 
 def _encode(raw):

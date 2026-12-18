@@ -15,6 +15,7 @@ sys.path.insert(0, ROOT)
 
 from opendoor.packet import PREPARED_BY, load_packet  # noqa: E402
 from opendoor.summary import mandate_sentences  # noqa: E402
+from opendoor.text import visible  # noqa: E402
 from opendoor.validate import DISCLAIMER, HEADINGS, SEAL, SIGNATURE, signatures, validate  # noqa: E402
 
 PACKETS = os.path.join(ROOT, "examples", "packets")
@@ -45,7 +46,7 @@ ol, ul { padding-left: 1.2rem; margin: .4rem 0; } li { margin: .45rem 0; overflo
 
 
 def esc(text):
-    return html.escape(str(text))
+    return html.escape(visible(text))
 
 
 def pointer_words(pointer):

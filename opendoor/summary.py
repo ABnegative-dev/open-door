@@ -1,6 +1,7 @@
 """One paragraph that tells a registry officer what a packet says. It repeats; it does not check."""
 
 from .packet import AGENT_MODE, ANSWERABLE, ASSERTION_TYPES, PREPARED_BY, money
+from .text import visible
 
 _TYPE_WORDS = {
     "fact": ("fact", "facts"), "date": ("date", "dates"), "amount": ("amount", "amounts"),
@@ -102,4 +103,4 @@ def summarise(packet):
         "This paragraph repeats what the packet says and checks nothing; "
         "run `validate` to see whether its pointers lead anywhere."
     )
-    return " ".join(sentences) + "\n"
+    return visible(" ".join(sentences)) + "\n"

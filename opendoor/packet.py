@@ -13,6 +13,7 @@ import re
 from . import PACKET_VERSION, READABLE_VERSIONS, canonical
 from .signing import is_public_key
 from .text import has_text as _text
+from .text import visible
 
 PREPARED_BY = {
     "person": "a person",
@@ -37,10 +38,14 @@ AMOUNT_RULE = 'a whole number, or a decimal written as text such as "1499.50"'
 
 
 class PacketError(ValueError):
-    """Raised when a packet is malformed. `problems` lists every fault found."""
+    """Raised when a packet is malformed. `problems` lists every fault found.
+
+    A fault often quotes the packet (an id, a member name), so each is made
+    safe to print here, once, for every way it may later be shown.
+    """
 
     def __init__(self, problems):
-        self.problems = list(problems)
+        self.problems = [visible(problem) for problem in problems]
         super().__init__("; ".join(self.problems))
 
 

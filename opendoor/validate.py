@@ -28,7 +28,7 @@ from . import __version__
 from . import signing
 from .canonical import canonical
 from .packet import AGENT_MODE, amount_of, money
-from .text import squash
+from .text import count_unsafe, squash, visible
 
 CANT_TRACE = "cant_be_traced"
 NOWHERE = "points_nowhere"
@@ -213,9 +213,11 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None, pages=None, d
     not_checked = {"quotes": 0, "hashes": 0, "mandate_dates": 0, "ceiling": 0}
 
     def add(kind, message, assertion=None, checklist_item=None, document_id=None):
+        # The identifiers are kept exactly as the packet wrote them, for a program to match.
+        # The sentence is for a person, so nothing in it is left that a screen would act on.
         findings.append({
             "kind": kind, "assertion": assertion, "checklist_item": checklist_item,
-            "document_id": document_id, "message": message,
+            "document_id": document_id, "message": visible(message),
         })
 
     bad_documents = set()
@@ -308,11 +310,11 @@ def validate(packet, docs_dir=None, as_of=None, trusted_keys=None, pages=None, d
     signature = None
     if "mandate" in packet:
         status, sentence = signing.check_signature(packet["mandate"], trusted_keys)
-        signature = {"status": status, "message": sentence}
+        signature = {"status": status, "message": visible(sentence)}
         if status in (signing.NO_MATCH, signing.UNLISTED):
             add(SIGNATURE, sentence)
     status, sentence = signing.check_seal(packet)
-    seal = {"status": status, "message": sentence}
+    seal = {"status": status, "message": visible(sentence)}
     if status in (signing.NO_MATCH, signing.NOT_NAMED):
         add(SEAL, sentence)
 
@@ -412,5 +414,14 @@ def render(packet, result):
         lines.append("")
     if skipped:
         lines += ["Not checked: " + "; ".join(skipped) + ".", ""]
+    unsafe = count_unsafe(packet)
+    if unsafe:
+        lines += [
+            f"Characters not shown as written: {unsafe}. They are control characters, or "
+            "characters that change the direction of text or cannot be seen. Where one appears "
+            "above it is written in this form: <U+202E>.",
+            "",
+        ]
     lines.append(DISCLAIMER)
-    return "\n".join(lines) + "\n"
+    # Each line is made safe on its own, so that nothing from the packet can start a new line.
+    return "\n".join(visible(line) for line in lines) + "\n"
