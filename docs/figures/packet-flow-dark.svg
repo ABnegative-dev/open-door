@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 378" width="880" height="378" role="img" aria-label="A person signs a mandate. Their agent puts it in a claim packet, points every assertion at a page, and seals the packet. The receiving counter checks the signature, the seal, each pointer and the limits of the mandate, and lists what it finds for an officer.">
+<defs>
+<marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#e9e6df"/></marker>
+<marker id="a-sign" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8fb2f0"/></marker>
+<marker id="a-seal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#f08a5d"/></marker>
+</defs>
+<rect x="16" y="18" width="130" height="54" rx="4" fill="none" stroke="#e9e6df" stroke-width="1.3"/><text x="81.0" y="41" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e9e6df" text-anchor="middle">A person</text><text x="81.0" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#a39e96" text-anchor="middle">has a claim</text>
+<rect x="276" y="18" width="130" height="54" rx="4" fill="none" stroke="#e9e6df" stroke-width="1.3"/><text x="341.0" y="41" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e9e6df" text-anchor="middle">Their agent</text><text x="341.0" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#a39e96" text-anchor="middle">prepares, files</text>
+<rect x="536" y="18" width="130" height="54" rx="4" fill="none" stroke="#e9e6df" stroke-width="1.3"/><text x="601.0" y="41" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e9e6df" text-anchor="middle">The counter</text><text x="601.0" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#a39e96" text-anchor="middle">court, regulator</text>
+<rect x="750" y="18" width="114" height="54" rx="4" fill="none" stroke="#e9e6df" stroke-width="1.3"/><text x="807.0" y="41" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#e9e6df" text-anchor="middle">An officer</text><text x="807.0" y="59" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#a39e96" text-anchor="middle">decides</text>
+<line x1="146" y1="45" x2="272" y2="45" stroke="#8fb2f0" stroke-width="1.4" marker-end="url(#a-sign)"/>
+<text x="209" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#8fb2f0" text-anchor="middle">signs a mandate</text>
+<line x1="406" y1="45" x2="532" y2="45" stroke="#f08a5d" stroke-width="1.4" marker-end="url(#a-seal)"/>
+<text x="469" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#f08a5d" text-anchor="middle">seals a packet</text>
+<line x1="666" y1="45" x2="746" y2="45" stroke="#e9e6df" stroke-width="1.4" marker-end="url(#a-ink)"/>
+<text x="706" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#e9e6df" text-anchor="middle">findings</text>
+<rect x="16" y="112" width="420" height="250" rx="4" fill="#1b1b1a" stroke="#45433f" stroke-width="1.2"/>
+<text x="32" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#a39e96" text-anchor="start">CLAIM PACKET</text>
+<text x="420" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#a39e96" text-anchor="end">what travels with the filing</text>
+<line x1="32" y1="156" x2="420" y2="156" stroke="#45433f" stroke-width="1"/>
+<rect x="32" y="165" width="3" height="24" fill="#8fb2f0"/>
+<text x="44" y="175" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#8fb2f0" text-anchor="start">mandate</text>
+<text x="166" y="175" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">what the person authorised</text>
+<text x="166" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="400" fill="#a39e96" text-anchor="start">forum · ceiling · expiry · agent's key</text>
+<line x1="32" y1="196" x2="420" y2="196" stroke="#45433f" stroke-width="1"/>
+<rect x="32" y="205" width="3" height="24" fill="#e9e6df"/>
+<text x="44" y="215" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e6df" text-anchor="start">assertions</text>
+<text x="166" y="215" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">each thing the claim says, one by one</text>
+<text x="166" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="400" fill="#a39e96" text-anchor="start">statement → document, page, words</text>
+<line x1="32" y1="236" x2="420" y2="236" stroke="#45433f" stroke-width="1"/>
+<rect x="32" y="245" width="3" height="24" fill="#e9e6df"/>
+<text x="44" y="255" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e6df" text-anchor="start">checks declared</text>
+<text x="166" y="255" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">what the filer's side says it ran</text>
+<text x="166" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="400" fill="#a39e96" text-anchor="start">by whom, with what result</text>
+<line x1="32" y1="276" x2="420" y2="276" stroke="#45433f" stroke-width="1"/>
+<rect x="32" y="285" width="3" height="24" fill="#e9e6df"/>
+<text x="44" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#e9e6df" text-anchor="start">answerable</text>
+<text x="166" y="295" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">who answers if the packet is wrong</text>
+<text x="166" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="400" fill="#a39e96" text-anchor="start">a named person or organisation</text>
+<line x1="32" y1="316" x2="420" y2="316" stroke="#45433f" stroke-width="1"/>
+<rect x="32" y="325" width="3" height="24" fill="#f08a5d"/>
+<text x="44" y="335" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f08a5d" text-anchor="start">seal</text>
+<text x="166" y="335" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">the agent side's signature on all of it</text>
+<text x="166" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="400" fill="#a39e96" text-anchor="start">any later change breaks it</text>
+<text x="536" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#a39e96" text-anchor="start">THE COUNTER ASKS</text>
+<path d="M436 172 C 486 172, 474 162, 524 162" fill="none" stroke="#8fb2f0" stroke-width="1.1" opacity="0.75"/>
+<circle cx="526" cy="162" r="2.6" fill="#8fb2f0"/>
+<text x="536" y="166" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">Was the mandate changed after it was signed?</text>
+<path d="M436 172 C 486 172, 474 194, 524 194" fill="none" stroke="#8fb2f0" stroke-width="1.1" opacity="0.75"/>
+<circle cx="526" cy="194" r="2.6" fill="#8fb2f0"/>
+<text x="536" y="198" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">Is the claim within its forum, dates and ceiling?</text>
+<path d="M436 212 C 486 212, 474 226, 524 226" fill="none" stroke="#e9e6df" stroke-width="1.1" opacity="0.75"/>
+<circle cx="526" cy="226" r="2.6" fill="#e9e6df"/>
+<text x="536" y="230" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">Are the quoted words on the page each one cites?</text>
+<path d="M436 252 C 486 252, 474 258, 524 258" fill="none" stroke="#e9e6df" stroke-width="1.1" opacity="0.75"/>
+<circle cx="526" cy="258" r="2.6" fill="#e9e6df"/>
+<text x="536" y="262" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">Do the declared checks hold when run again here?</text>
+<path d="M436 332 C 486 332, 474 290, 524 290" fill="none" stroke="#f08a5d" stroke-width="1.1" opacity="0.75"/>
+<circle cx="526" cy="290" r="2.6" fill="#f08a5d"/>
+<text x="536" y="294" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">Was anything changed after the packet was sealed?</text>
+<path d="M436 332 C 486 332, 474 322, 524 322" fill="none" stroke="#f08a5d" stroke-width="1.1" opacity="0.75"/>
+<circle cx="526" cy="322" r="2.6" fill="#f08a5d"/>
+<text x="536" y="326" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#e9e6df" text-anchor="start">Is the sealing key the one the mandate names?</text>
+<text x="536" y="362" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="400" fill="#a39e96" text-anchor="start">None of this asks whether the claim is true.</text>
+</svg>
