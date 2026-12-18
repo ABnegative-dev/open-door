@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "open-door"
+dynamic = ["version"]
+description = "An open claim packet for filings made by AI agents, with a reference checker. It checks structure and never judges a claim."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+# The checker runs on the standard library alone. Everything below is optional.
+dependencies = []
+
+[project.optional-dependencies]
+# Sign a mandate, seal a packet, and check both.
+signing = ["cryptography"]
+# Check packets against the JSON Schema with a schema library. Used by the tests only.
+schema = ["jsonschema"]
+# Offer the checks to an agent as tools over the Model Context Protocol. Experimental.
+agent = ["mcp; python_version >= '3.10'"]
+
+[project.scripts]
+opendoor = "opendoor.cli:main"
+canary = "canary.cli:main"
+
+[tool.setuptools]
+packages = ["opendoor", "opendoor.schema", "canary"]
+
+# The JSON Schema lives in schema/ at the top of the repository, where a reader looks for it.
+# An installed copy carries it inside the package, so that the `packet_schema` tool can find it.
+[tool.setuptools.package-dir]
+"opendoor.schema" = "schema"
+
+[tool.setuptools.package-data]
+"opendoor.schema" = ["*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "opendoor.__version__" }

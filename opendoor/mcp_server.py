@@ -1,6 +1,6 @@
 """Experimental: the packet checks as tools for an agent, over the Model Context Protocol.
 
-    python -m opendoor.mcp_server
+    python -m opendoor.mcp_server        (or, once installed: opendoor mcp-server)
 
 speaks MCP on standard input and output. It needs the optional `mcp` library
 (the official Python SDK). The rest of the package does not.
@@ -17,12 +17,16 @@ from .packet import PacketError, check
 from .summary import summarise
 from .validate import DISCLAIMER, validate
 
-SCHEMA_PATH = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schema", "claim-packet-0.2.schema.json"
+SCHEMA_NAME = "claim-packet-0.2.schema.json"
+_PACKAGE = os.path.dirname(os.path.abspath(__file__))
+# An installed copy carries the schema inside the package. In a checkout it is in schema/ at the top.
+SCHEMA_PATHS = (
+    os.path.join(_PACKAGE, "schema", SCHEMA_NAME),
+    os.path.join(os.path.dirname(_PACKAGE), "schema", SCHEMA_NAME),
 )
 MISSING = (
-    "opendoor: the MCP server needs the optional 'mcp' library (pip install mcp). "
-    "Everything else in Open Door works without it."
+    "opendoor: the MCP server needs the optional 'mcp' library (pip install mcp; it needs "
+    "Python 3.10 or later). Everything else in Open Door works without it."
 )
 
 
@@ -51,7 +55,8 @@ def summarise_packet(packet: dict) -> str:
 
 def packet_schema() -> dict:
     """Return the JSON Schema (2020-12) for an Open Door claim packet, draft 0.2."""
-    with open(SCHEMA_PATH, encoding="utf-8") as handle:
+    path = next((path for path in SCHEMA_PATHS if os.path.isfile(path)), SCHEMA_PATHS[-1])
+    with open(path, encoding="utf-8") as handle:
         return json.load(handle)
 
 

@@ -1,4 +1,4 @@
-"""Command line for Open Door: validate, summary, make-packet, keygen, sign-mandate, seal."""
+"""Command line for Open Door: validate, summary, make-packet, keygen, sign-mandate, seal, mcp-server."""
 
 import argparse
 import json
@@ -93,6 +93,11 @@ def cmd_summary(args):
     print(summarise(load_packet(args.packet)), end="")
 
 
+def cmd_mcp_server(args):
+    from .mcp_server import main as serve  # imported here: nothing else needs it
+    return serve()
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="opendoor",
@@ -144,11 +149,19 @@ def build_parser():
     summary = commands.add_parser("summary", help="describe a packet in one paragraph")
     summary.add_argument("packet")
     summary.set_defaults(run=cmd_summary)
+
+    server = commands.add_parser(
+        "mcp-server", help="offer the checks to an agent over the Model Context Protocol (experimental)")
+    server.set_defaults(run=cmd_mcp_server)
     return parser
 
 
 def main(argv=None):
-    """Exit status: 0 whenever the packet could be checked, whatever was found; 2 if malformed."""
+    """Exit status: 0 whenever the packet could be checked, whatever was found; 2 if malformed.
+
+    Also 2 when a file cannot be read or a key cannot be used, and 1 when
+    `mcp-server` is asked for and the `mcp` library is not installed.
+    """
     args = build_parser().parse_args(argv)
     try:
         return args.run(args) or 0

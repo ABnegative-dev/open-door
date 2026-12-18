@@ -1,0 +1,40 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python }}, ${{ matrix.extras }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+        # The checker must run on the standard library alone, so every version is tested
+        # once with nothing else installed and once with every optional library.
+        extras: ["no extras", "all extras"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install with no extras
+        if: matrix.extras == 'no extras'
+        run: python -m pip install -e .
+      - name: Install with every extra
+        if: matrix.extras == 'all extras'
+        run: python -m pip install -e ".[signing,schema,agent]"
+      - name: Unit tests
+        run: python -m unittest
+      - name: Conformance vectors
+        run: python -m opendoor.conformance
+      - name: Installed commands
+        run: |
+          opendoor --version
+          opendoor validate examples/packets/M-03/packet.json --docs examples/packets/M-03/docs
+          canary howmany --target-miss-rate 0.05 --confidence 0.95
